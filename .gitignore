@@ -9,3 +9,8 @@ catalog.json
 .wrangler/
 .DS_Store
 *.log
+
+# Local credential notes (never commit)
+cloudflare R2*.txt
+*credentials*.txt
+*secrets*.txt

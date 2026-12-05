@@ -34,7 +34,7 @@ An Astro storefront for AliExpress affiliate deals, built to match the layout an
 
 - Custom domain `gadgetstealdeal.com` is not registered yet
 - R2 is not enabled on the account; product images currently use AliExpress hotlinks
-- **GitHub Actions is ready but not connected**: the repo/secrets still need to be added before the 6-hour sync runs automatically
+- **GitHub Actions is connected**: [sachintharukshan-mav/gadgetstealdeal](https://github.com/sachintharukshan-mav/gadgetstealdeal) runs the sync, D1 export, build and deploy every 6 hours
 - Clerk keys are missing, so account login/saved deals/alerts are dormant
 - Resend keys are missing, so newsletter/contact only write to D1
 - Air Fryers is still thin (9 products) because the affiliate feed for that keyword is dominated by liners and accessories; the current set is quality-filtered rather than padded
@@ -117,16 +117,18 @@ Create an app on the AliExpress Open Platform (Affiliate API) and copy:
 - App Secret
 - Tracking ID
 
-Add these as GitHub Actions secrets:
+The 6-hour job (`.github/workflows/sync.yml`) needs these GitHub Actions secrets, which are already set on the repo:
 
 - `ALIEXPRESS_APP_KEY`
 - `ALIEXPRESS_APP_SECRET`
 - `ALIEXPRESS_TRACKING_ID`
 - `CF_ACCOUNT_ID`
 - `CF_D1_DATABASE_ID`
-- `CF_API_TOKEN` (D1 edit + R2 edit + Pages deploy)
-- `R2_BUCKET`
-- `PAGES_DEPLOY_HOOK`
+- `CF_API_TOKEN` (D1 edit + Pages deploy)
+
+Each run queries AliExpress, upserts prices and history into D1, exports the active
+catalogue to `src/data/catalog.json`, builds the static site and deploys it to Pages.
+Trigger it manually from the Actions tab with `workflow_dispatch`.
 
 Run locally without writing to D1:
 
@@ -211,7 +213,7 @@ Run the screenshot scripts and compare at 1440 and 390. The Astro dev toolbar is
 
 ## To do before launch
 
-- Connect the GitHub repo, add the Actions secrets and run the 6-hour sync
+- Register `gadgetstealdeal.com` and attach it to the Pages project
 - Complete Clerk account integration and saved/alerts APIs
 - Add R2 image mirroring and WebP resizing to the sync job
 - Add Decap CMS for guides/homepage curation
