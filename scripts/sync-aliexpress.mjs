@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { computePriceSignals } from "./lib/price-metrics.mjs";
+import { selectProductsToWrite, shouldFullSync } from "./lib/sync-plan.mjs";
 
 if (typeof process.loadEnvFile === "function") {
   try {
@@ -957,6 +958,15 @@ const upsertProducts = async (items) => {
   }
 };
 
+const readLastFullSync = async () => {
+  try {
+    const rows = await d1Rows("SELECT value FROM settings WHERE key = 'last_full_sync'");
+    return rows[0]?.value ? String(rows[0].value) : null;
+  } catch {
+    return null;
+  }
+};
+
 const main = async () => {
   if (AUDIT) {
     await auditQueries(ONLY_COLLECTION);
@@ -1043,6 +1053,18 @@ const main = async () => {
   await writeFile(CATALOG_OUT, JSON.stringify(catalog, null, 2), "utf8");
   console.log(`Wrote ${catalog.length} products to ${CATALOG_OUT}`);
 
+  // D1's free tier caps daily row writes. One full write per UTC day refreshes
+  // every timestamp and keeps one history point per product; the other runs only
+  // persist products whose price actually changed.
+  const lastFullSync = await readLastFullSync();
+  const isFullRun = !MERGE || shouldFullSync(lastFullSync, now);
+  const toWrite = selectProductsToWrite(catalog, previousPrices, isFullRun);
+  console.log(
+    isFullRun
+      ? `Full refresh: writing all ${toWrite.length} products.`
+      : `Incremental refresh: ${toWrite.length} of ${catalog.length} products changed price.`,
+  );
+
   if (DRY) {
     console.log("Dry run complete; nothing was written to D1.");
     return;
@@ -1055,7 +1077,15 @@ const main = async () => {
   if (!MERGE) {
     await d1Query("UPDATE products SET status = 'inactive'").catch(() => undefined);
   }
-  await upsertProducts(catalog);
+  if (toWrite.length > 0) await upsertProducts(toWrite);
+  if (isFullRun) {
+    await d1Query(
+      `INSERT INTO settings (key, value) VALUES ('last_full_sync', ${sqlValue(now)})
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    ).catch((error) =>
+      console.warn("last_full_sync update failed:", String(error.message || error)),
+    );
+  }
   await d1Query(
     "UPDATE categories SET product_count = (SELECT COUNT(*) FROM products WHERE status = 'active' AND products.category_slug = categories.slug)",
   ).catch(() => undefined);
@@ -1066,7 +1096,7 @@ const main = async () => {
   await d1Query(
     `INSERT INTO sync_log (started_at, finished_at, products_seen, products_upserted) VALUES (${sqlValue(
       finishedAt,
-    )}, ${sqlValue(finishedAt)}, ${catalog.length}, ${catalog.length})`,
+    )}, ${sqlValue(finishedAt)}, ${catalog.length}, ${toWrite.length})`,
   ).catch(() => undefined);
   console.log("Sync complete.");
 };

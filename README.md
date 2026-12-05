@@ -134,6 +134,20 @@ Each run queries AliExpress, upserts prices and history into D1, exports the act
 catalogue to `src/data/catalog.json`, builds the static site and deploys it to Pages.
 Trigger it manually from the Actions tab with `workflow_dispatch`.
 
+### D1 write budget
+
+D1's free tier caps daily row writes. Each row write also maintains every index, so the
+sync keeps its footprint small:
+
+- **One full refresh per UTC day** (tracked in `settings.last_full_sync`) rewrites every
+  product, refreshes `last_checked_at` and records one history point per product.
+- The other three runs only write products whose price changed.
+- Unused indexes were dropped in `db/trim-indexes.sql`; only category, status and the
+  price-history index remain.
+
+If a run still hits the quota, it fails before the export/build/deploy steps, so a
+half-updated sync is never published.
+
 Run locally without writing to D1:
 
 ```bash
