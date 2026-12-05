@@ -23,4 +23,4 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERTS_FROM: ${{ secrets.ALERTS_FROM }}
-          SITE_URL: https://gadgetstealdeal.com
+          SITE_URL: ${{ secrets.SITE_URL || 'https://gadgetstealdeal.pages.dev' }}

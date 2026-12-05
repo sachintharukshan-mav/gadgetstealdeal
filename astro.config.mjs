@@ -11,11 +11,18 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) =>
-        !page.includes("/account") &&
-        !page.includes("/cart") &&
-        !page.includes("/search") &&
-        !page.endsWith("/404"),
+      filter: (page) => {
+        const path = new URL(page).pathname.replace(/\/+$/, "") || "/";
+        const privatePaths = ["/account", "/cart", "/search"];
+        if (
+          privatePaths.some(
+            (prefix) => path === prefix || path.startsWith(`${prefix}/`),
+          )
+        ) {
+          return false;
+        }
+        return !path.endsWith("/404");
+      },
       serialize: (item) => ({
         ...item,
         url:
