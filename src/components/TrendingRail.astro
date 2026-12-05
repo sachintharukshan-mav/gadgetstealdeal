@@ -1,0 +1,21 @@
+---
+import { trendingDeals, formatMoney } from "../data/site";
+---
+
+<div class="wrap trending">
+  <h2>More trending deals</h2>
+  <div class="trending-grid">
+    {trendingDeals.map((item) => (
+      <a class="trending-item" href="/special-offers">
+        <span class="trending-pct">{item.discount}%</span>
+        <span class="trending-img">
+          <img src={item.image} alt="" width="44" height="44" loading="lazy" />
+        </span>
+        <span class="trending-text">
+          <span class="name">{item.title}</span>
+          <span class="price" data-price-usd={item.price}>{formatMoney(item.price)}</span>
+        </span>
+      </a>
+    ))}
+  </div>
+</div>

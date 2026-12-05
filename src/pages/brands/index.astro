@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { brands } from "../../data/site";
+---
+
+<BaseLayout
+  title="All Brands"
+  description="Browse AliExpress brands tracked by GadgetStealDeal."
+>
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>All Brands</h1>
+      <p>The names we see most often in the categories we track.</p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section" aria-labelledby="brands-heading">
+      <h2 id="brands-heading" class="sr-only">All Brands</h2>
+      <div class="brand-grid">
+        {brands.map((brand) => (
+          <a class="brand-card" href={`/brands/${brand.slug}`}>
+            <div>
+              <h3>{brand.name}</h3>
+              <p>{brand.description}</p>
+            </div>
+            <span class="figure">{brand.count} products</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

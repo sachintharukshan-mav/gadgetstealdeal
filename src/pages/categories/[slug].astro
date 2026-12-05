@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+import CategoryPage from "../../components/CategoryPage.astro";
+import {
+  categoryStaticPaths,
+  productsForCategory,
+  totalPagesFor,
+} from "../../lib/categories";
+import type { Category } from "../../data/site";
+
+export const getStaticPaths = () => categoryStaticPaths;
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const items = productsForCategory(category, 1);
+const totalPages = totalPagesFor(category);
+---
+
+<BaseLayout
+  title={category.name}
+  description={category.description}
+  image={category.image}
+>
+  <CategoryPage category={category} products={items} page={1} totalPages={totalPages} />
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { popularGuides, formatDate } from "../../data/site";
+---
+
+<BaseLayout
+  title="Buying Guides"
+  description="Original buying guides for home gadgets, kitchen appliances, floor care and smart home deals."
+>
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>Buying Guides</h1>
+      <p>Practical comparisons and buying advice, with current AliExpress prices.</p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section" aria-labelledby="articles-heading">
+      <h2 id="articles-heading" class="sr-only">All Articles</h2>
+      <div class="article-index-grid">
+        {popularGuides.map((guide) => (
+          <a class="article-index-card" href={`/articles/${guide.slug}`}>
+            <div class="article-index-media">
+              <img src={guide.image} alt="" width="800" height="500" loading="lazy" />
+            </div>
+            <div class="article-index-copy">
+              <span class="guides-tag">{guide.tag}</span>
+              <h3>{guide.title}</h3>
+              <p>{guide.excerpt}</p>
+              <span class="article-index-meta">{formatDate(guide.date)} · {guide.author}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

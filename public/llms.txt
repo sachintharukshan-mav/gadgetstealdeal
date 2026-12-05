@@ -1,0 +1,35 @@
+# GadgetStealDeal
+
+> Price-checked AliExpress deals and original buying guides for home, car, pet and tech gadgets. Prices are shown in USD and checked on a schedule.
+
+## Key pages
+
+- https://gadgetstealdeal.com/ — homepage with hottest sellers, today's deals and popular guides
+- https://gadgetstealdeal.com/best-sellers — top 100 products by recent AliExpress order volume
+- https://gadgetstealdeal.com/categories — all 24 categories
+- https://gadgetstealdeal.com/articles — 23 buying guides, including 12 feature guides
+- https://gadgetstealdeal.com/editorial-policy — how products are chosen and prices checked
+- https://gadgetstealdeal.com/authors/editorial-team — who writes the guides
+
+## About the data
+
+Products come from the AliExpress Affiliate API. The catalogue is filtered to sellers rated 90% or higher and excludes accessories, duplicate photos and listings with too little recent order history. Order counts are recent listing volume, not verified sales, and seller scores are AliExpress buyer feedback, not lab tests. We do not publish invented review scores.
+
+## Featured buying guides
+
+- Best Dash Cams Under $100
+- Best Pet Cameras and Camera Feeders
+- Best Vacuums Under $300
+- Best Air Fryers for Small Kitchens
+- Best Coffee Makers Under $100
+- Best Smart Bulbs for Alexa
+- Best Security Cameras Without a Subscription
+- Best Soundbars for Small Living Rooms
+- Best Portable Power Stations Under $300
+- Best Massage Guns Under $50
+- Best Mechanical Keyboards Under $80
+- Best Mini Projectors Under $150
+
+## Contact
+
+hello@gadgetstealdeal.com

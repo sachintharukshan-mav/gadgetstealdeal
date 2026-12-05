@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Create Account" description="Create a GadgetStealDeal account." noindex>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li aria-current="page">Create Account</li>
+      </ol>
+    </nav>
+
+    <div class="auth-page">
+      <h1>Create Your Account</h1>
+      <p class="auth-intro">Save deals, set price alerts and keep your shortlist in one place.</p>
+      <div class="auth-rule"></div>
+
+      <div id="clerk-auth" class="clerk-auth" hidden></div>
+
+      <form class="auth-form" action="/api/auth/register" method="POST" data-auth-form>
+        <div class="field">
+          <label for="register-name">Your name</label>
+          <input id="register-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="register-email">Email address</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="register-password">Password</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" required />
+        </div>
+        <label class="remember">
+          <input type="checkbox" name="terms" required />
+          I agree to the <a href="/terms-of-use">Terms of Use</a> and <a href="/privacy-policy">Privacy Policy</a>.
+        </label>
+        <button class="btn btn-primary auth-submit" type="submit">Create account</button>
+        <p class="form-note" data-form-message aria-live="polite"></p>
+      </form>
+
+      <div class="auth-bottom">
+        <span>Already have an account? <a href="/account/login">Log in</a></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (async () => {
+      const key = import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY;
+      if (!key) return;
+      const { Clerk } = await import("@clerk/clerk-js");
+      const clerk = new Clerk(key);
+      await clerk.load();
+      if (clerk.user) {
+        location.replace("/account");
+        return;
+      }
+      document.documentElement.dataset.clerkReady = "true";
+      document.querySelector<HTMLElement>("[data-auth-form]")?.setAttribute("hidden", "");
+      document.querySelector<HTMLElement>(".auth-bottom")?.setAttribute("hidden", "");
+      const node = document.getElementById("clerk-auth") as HTMLDivElement | null;
+      if (!node) return;
+      node.hidden = false;
+      clerk.addListener(({ user }) => {
+        if (user) location.replace("/account");
+      });
+      clerk.mountSignUp(node, {
+        fallbackRedirectUrl: "/account",
+        signInUrl: "/account/login",
+        appearance: {
+          variables: {
+            colorPrimary: "#ff6a13",
+            colorText: "#0f1f3d",
+            colorTextSecondary: "#64748b",
+            colorBackground: "#ffffff",
+            colorInputBackground: "#ffffff",
+            colorInputText: "#334155",
+            borderRadius: "8px",
+            fontFamily: "Sofia Sans, system-ui, sans-serif",
+          },
+        },
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  rating: number;
+  class?: string;
+}
+const { rating, class: className = "" } = Astro.props;
+const full = Math.floor(rating);
+const half = rating - full >= 0.25;
+const empty = Math.max(0, 5 - full - (half ? 1 : 0));
+---
+
+<span class:list={["stars", className]} aria-label={`${rating} out of 5 stars`}>
+  {Array.from({ length: full }).map(() => <Icon name="star" size={16} />)}
+  {half && <Icon name="star-half" size={16} />}
+  {Array.from({ length: empty }).map(() => <Icon name="star-border" size={16} />)}
+</span>

@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { priceDrops, site, formatMoney } from "../data/site";
+
+const checkedDate = new Date(site.lastCheckedAt).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const shownDrops = priceDrops.slice(0, 100);
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "GadgetStealDeal verified price drops",
+  description:
+    "AliExpress products whose current price is below the last price recorded by GadgetStealDeal.",
+  numberOfItems: priceDrops.length,
+  itemListElement: priceDrops.slice(0, 10).map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    url: `https://gadgetstealdeal.com/products/${product.slug}/`,
+    name: product.title,
+  })),
+};
+---
+
+<BaseLayout
+  title="Verified Price Drops on AliExpress"
+  description="Products whose current AliExpress price is below the last price recorded by GadgetStealDeal. We compare against our own price history, not the seller's list price."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>Price Drops</h1>
+      <p>
+        Products whose current AliExpress price is below the last price we recorded. We compare
+        against our own tracking history, not the seller's list price.
+      </p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section" aria-labelledby="price-drops-list">
+      <div class="section-head">
+        <h2 id="price-drops-list">Verified drops</h2>
+        <span class="count figure">{priceDrops.length}</span>
+      </div>
+
+      {priceDrops.length > 0 ? (
+        <>
+          <p class="price-drops-meta">
+            Last checked {checkedDate}. Showing the {shownDrops.length} largest drops of{" "}
+            {priceDrops.length} from the last 30 days.
+          </p>
+          <div class="product-grid">
+            {shownDrops.map((product) => (
+              <div class="price-drop-item">
+                <div class="price-drop-summary">
+                  <span class="price-drop-pct">−{(product.lastDropPct ?? 0).toFixed(0)}%</span>
+                  <span class="price-drop-prices">
+                    {product.previousPrice != null && (
+                      <s>{formatMoney(product.previousPrice)}</s>
+                    )}
+                    <strong>{formatMoney(product.price)}</strong>
+                  </span>
+                </div>
+                <ProductCard product={product} showOrders />
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div class="price-drops-empty">
+          <h2>No verified drops yet</h2>
+          <p>
+            We are still building price history for the current catalogue. A product only appears
+            here when its current price is lower than the previous price we recorded. Check back
+            after the next sync.
+          </p>
+          <a class="btn btn-primary" href="/best-sellers">Browse the best sellers</a>
+        </div>
+      )}
+
+      <div class="prose-two-col">
+        <p>
+          A drop appears when the current price is at least 3% below the previous tracked price.
+          We keep showing it while the price stays at that lower level; if the price rises again,
+          the drop is removed. The seller's list price is shown separately because it is a claim,
+          not a price the product necessarily sold at.
+        </p>
+        <p>
+          Price history is collected by our sync. Products need at least seven days and four checks
+          before they can earn a “Lowest we've seen” or “Good price” label. The drop date is the day
+          we recorded the lower price.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

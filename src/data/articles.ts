@@ -1,0 +1,142 @@
+import { products, type Guide, type Product } from "./site";
+
+export type ArticleSection = {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  productIds?: string[];
+};
+
+const featuredPicks: Record<string, string[]> = {
+  "best-dash-cams-under-100": [
+    "3256806026621433",
+    "3256806910727749",
+    "3256806026503408",
+  ],
+  "best-pet-cameras": ["3256812711081447", "3256808447881227", "3256806062054518"],
+  "best-vacuums-under-300": ["3256810347566028", "3256810304505714", "3256812354695692"],
+  "best-air-fryers-small-kitchens": [
+    "3256805929057048",
+    "3256807460001849",
+    "3256811512546546",
+  ],
+  "coffee-makers-under-100": ["3256809026243081", "3256807131189574", "3256805995955220"],
+  "smart-bulbs-that-work-everywhere": [
+    "3256808139573710",
+    "3256811824978250",
+    "3256812509963560",
+  ],
+  "budget-security-cameras-renters": [
+    "3256810520752305",
+    "3256805893651817",
+    "3256809445720020",
+  ],
+  "best-soundbars-small-living-rooms": [
+    "3256811872389256",
+    "3256808917990654",
+    "3256812038768028",
+  ],
+  "best-portable-power-stations-under-300": ["3256812235097914", "3256809849898202"],
+  "best-massage-guns-under-50": ["3256807157643251", "3256807988861518", "3256808311204287"],
+  "mechanical-keyboards-under-80": ["3256807353643961", "3256809729895014", "3256806824200421"],
+  "best-mini-projectors-under-150": [
+    "3256806596476075",
+    "3256812727886397",
+    "3256811512009648",
+  ],
+};
+
+const categoryByTag: Record<string, string> = {
+  Vacuums: "vacuums-floor-care",
+  "Air Fryers": "air-fryers",
+  Kitchen: "kitchen-appliances",
+  Coffee: "coffee-makers",
+  "Smart Home": "smart-home",
+  Security: "security-cameras",
+  "Home Security": "security-cameras",
+  "TV & Audio": "tv-audio",
+  Outdoor: "outdoor-patio",
+  "Personal Care": "personal-care",
+  "Home Office": "home-office",
+  Projectors: "projectors",
+  "Pet Tech": "pet-tech",
+  "Car Tech": "car-tech",
+  Reading: "e-readers",
+  "Air & Climate": "air-climate",
+  Tech: "home-office",
+  "How-To": "home-office",
+};
+
+const orderCount = (product: Product) => product.recentOrders ?? product.reviewCount ?? 0;
+
+export const categorySlugForTag = (tag: string) => categoryByTag[tag];
+
+export const productById = (id: string): Product =>
+  products.find((product) => product.id === id) ?? products[0];
+
+export const picksForGuide = (guide: Guide): Product[] => {
+  const explicit = featuredPicks[guide.slug];
+  if (explicit) {
+    const found = explicit
+      .map((id) => products.find((product) => product.id === id))
+      .filter((product): product is Product => Boolean(product));
+    if (found.length >= 2) return found;
+  }
+
+  const categorySlug = categoryByTag[guide.tag] ?? "home-office";
+  return products
+    .filter((product) => product.categorySlug === categorySlug && product.price != null)
+    .sort((a, b) => orderCount(b) - orderCount(a) || b.rating - a.rating)
+    .slice(0, 3);
+};
+
+export const sectionsForGuide = (guide: Guide): ArticleSection[] => {
+  const picks = picksForGuide(guide);
+  const first = picks[0];
+  const second = picks[1];
+  const third = picks[2] ?? first;
+
+  return [
+    {
+      id: "what-matters",
+      title: "What actually matters",
+      paragraphs: [
+        guide.excerpt,
+        `The useful starting point is not the biggest number on the listing. It is whether the product fits the way you will use it: the size of the room, how often you will clean it, and whether replacement parts are easy to find. A ${guide.tag.toLowerCase()} product that is slightly slower but simpler to live with often wins over a cheaper one that adds friction every day.`,
+      ],
+    },
+    {
+      id: "short-list",
+      title: "The short list",
+      paragraphs: [
+        `These are the current picks we would compare first. Prices move on AliExpress, so treat the figure as the price at the last check and confirm it on the listing before you buy.`,
+      ],
+      productIds: [first.id, second.id, third.id],
+    },
+    {
+      id: "what-to-skip",
+      title: "What to skip",
+      paragraphs: [
+        `Skip listings that hide the seller rating, use a generic product photo with no model number, or promise a specification that does not appear anywhere in the description. A very low price on a product with almost no order history is not a deal until the seller can show that they have shipped it before.`,
+        `Also check the plug type, voltage and included accessories. A cheaper bundle that is missing the filter, tray or cable you need is rarely the better buy once you add the missing part.`,
+      ],
+    },
+    {
+      id: "price-check",
+      title: "How we checked prices",
+      paragraphs: [
+        `We compare the current selling price with the list price shown on the listing and with the last price we recorded. A discount is only interesting if it is a real move from a price the product has actually sold at. The "Lowest we've seen" and "Good price" labels on the cards are based on that history, not on the size of the banner.`,
+        `Every card shows when it was checked. AliExpress changes prices, coupons and shipping costs often, so the final amount is always the one shown on the retailer's checkout page.`,
+      ],
+    },
+    {
+      id: "faq",
+      title: "FAQ",
+      paragraphs: [
+        `Do you sell these products? No. We link to AliExpress and the seller handles payment, delivery and returns.`,
+        `Are the ratings real? We show the seller's rating and order history separately from our own editorial score. We do not invent customer reviews.`,
+        `What if the price changes? Use the price-alert feature in your account. We check saved products several times a day and send a weekly digest when something reaches your target.`,
+      ],
+    },
+  ];
+};

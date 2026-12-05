@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Shopping Cart" description="Your saved AliExpress deals." noindex>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li aria-current="page">Cart</li>
+      </ol>
+    </nav>
+
+    <div class="cart-page">
+      <h1>Shopping Cart</h1>
+      <p class="cart-intro">View your selected products and continue to AliExpress to check out.</p>
+      <div class="cart-rule"></div>
+
+      <div class="cart-empty" data-cart-empty>
+        <p>Your cart is empty.</p>
+        <a class="btn btn-blue" href="/products">Continue Shopping</a>
+      </div>
+
+      <div class="cart-list" data-cart-list hidden></div>
+
+      <div class="cart-bottom" data-cart-bottom hidden>
+        <a class="btn btn-secondary" href="/products">Continue Shopping</a>
+        <p>Checkout happens on AliExpress. Prices and availability are confirmed there.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let catalog: Record<string, any> = {};
+    const catalogReady = fetch("/data/catalog.json")
+      .then((response) => response.json() as Promise<any[]>)
+      .then((rows) => {
+        catalog = Object.fromEntries(
+          rows.map((row) => [
+            row[0],
+            {
+              id: row[0],
+              slug: row[1],
+              title: row[2],
+              image: row[3],
+              price: row[4],
+            },
+          ]),
+        );
+      })
+      .catch(() => {});
+    const readSaved = (): string[] => {
+      try {
+        const value = JSON.parse(localStorage.getItem("gsd-saved") || "[]");
+        return Array.isArray(value) ? value.filter((id) => typeof id === "string") : [];
+      } catch {
+        return [];
+      }
+    };
+    const writeSaved = (ids: string[]) => {
+      localStorage.setItem("gsd-saved", JSON.stringify(ids));
+      window.dispatchEvent(new Event("gsd:saved-changed"));
+    };
+    const money = (value: number | null) =>
+      value == null
+        ? "Check price"
+        : ((window as any).gsdCurrency?.format(value) ??
+          new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value));
+    const escapeHtml = (value: string) =>
+      value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char] || char);
+
+    const render = () => {
+      const ids = readSaved();
+      const list = document.querySelector<HTMLElement>("[data-cart-list]");
+      const empty = document.querySelector<HTMLElement>("[data-cart-empty]");
+      const bottom = document.querySelector<HTMLElement>("[data-cart-bottom]");
+      if (!list || !empty || !bottom) return;
+      if (!ids.length) {
+        list.hidden = true;
+        bottom.hidden = true;
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+      list.hidden = false;
+      bottom.hidden = false;
+      list.innerHTML = ids
+        .map((id) => {
+          const item = catalog[id];
+          if (!item) return "";
+          return `<article class="cart-item">
+            <img src="${escapeHtml(item.image)}" alt="" width="120" height="120" />
+            <div class="cart-item-copy">
+              <a href="/products/${encodeURIComponent(item.slug)}"><strong>${escapeHtml(item.title)}</strong></a>
+              <span>${money(item.price)} at AliExpress</span>
+            </div>
+            <div class="cart-item-actions">
+              <button type="button" class="cart-remove" data-remove="${escapeHtml(item.id)}">Remove</button>
+              <a class="btn btn-primary" href="/go/${encodeURIComponent(item.id)}" target="_blank" rel="nofollow sponsored">View deal</a>
+            </div>
+          </article>`;
+        })
+        .join("");
+      list.querySelectorAll<HTMLButtonElement>("[data-remove]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const id = button.dataset.remove;
+          if (!id) return;
+          writeSaved(readSaved().filter((item) => item !== id));
+          render();
+        });
+      });
+    };
+
+    window.addEventListener("gsd:currency-changed", () => render());
+    window.addEventListener("load", () => render());
+    setTimeout(() => render(), 300);
+    catalogReady.then(() => render());
+  </script>
+</BaseLayout>

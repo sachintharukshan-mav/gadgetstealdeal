@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { homepageGuides } from "../../data/site";
+
+const guides = homepageGuides.slice(0, 12);
+---
+
+<BaseLayout
+  title="Editorial Team"
+  description="How the GadgetStealDeal Editorial Team researches AliExpress deals, checks seller history and writes buying guides."
+>
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>Editorial Team</h1>
+      <p>
+        We write practical buying guides from live AliExpress listing data, seller history and recent
+        order counts. We do not claim hands-on lab testing, and we do not invent review scores.
+      </p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section">
+      <div class="prose-two-col">
+        <p>
+          Every guide starts with the same question: what would a sensible buyer need to know before
+          spending money? We look at the listing, the seller's recent history, the price against the
+          list price and the parts that are likely to wear out or need replacing.
+        </p>
+        <p>
+          We are explicit about what the data can and cannot tell you. A high order count means a
+          listing has shipped recently; it is not a product review. A seller score is feedback on the
+          seller, not a lab measurement of the product. Where a claim cannot be verified from the
+          listing, we say so.
+        </p>
+        <p>
+          Our guides are drafted with AI assistance and reviewed by the Editorial Team before
+          publishing. The product shortlist, the buying criteria and the final recommendations are
+          checked against the live catalogue. Read our
+          <a href="/editorial-policy">editorial policy</a> for the full process.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="editorial-guides-heading">
+      <div class="section-head">
+        <h2 id="editorial-guides-heading">Our buying guides</h2>
+      </div>
+      <div class="guides-panel">
+        <ul class="guides-grid">
+          {guides.map((guide) => (
+            <li>
+              <a class="guides-card" href={`/articles/${guide.slug}`}>
+                <span>
+                  <span class="guides-tag">{guide.tag}</span>
+                  <span class="guides-title">{guide.title}</span>
+                </span>
+                <span class="guides-read">Read the guide →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

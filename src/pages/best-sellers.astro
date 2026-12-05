@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { bestSellers, homeCategories, site } from "../data/site";
+
+const filters = homeCategories.filter((category) =>
+  bestSellers.some((product) => product.categorySlug === category.slug),
+);
+const checkedDate = new Date(site.lastCheckedAt).toLocaleDateString("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+});
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "GadgetStealDeal Best Sellers",
+  description: "The most-ordered products in the GadgetStealDeal AliExpress catalogue.",
+  numberOfItems: bestSellers.length,
+  itemListElement: bestSellers.slice(0, 10).map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    url: `https://gadgetstealdeal.com/products/${product.slug}/`,
+    name: product.title,
+  })),
+};
+---
+
+<BaseLayout
+  title="Best Sellers: The Hottest AliExpress Gadgets"
+  description="The most-ordered products in the GadgetStealDeal catalogue, ranked by recent AliExpress order volume and filtered to sellers rated 90% or higher."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>Best Sellers</h1>
+      <p>
+        The most-ordered products in our catalogue, ranked by recent AliExpress order volume.
+        Every seller is rated 90% or higher.
+      </p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section" aria-labelledby="best-sellers-list">
+      <h2 id="best-sellers-list" class="sr-only">Best selling products</h2>
+
+      <div class="cat-pills" role="group" aria-label="Filter best sellers by category">
+        <button type="button" class="cat-pill is-active" data-best-filter="all">All</button>
+        {filters.map((category) => (
+          <button type="button" class="cat-pill" data-best-filter={category.slug}>
+            {category.name}
+          </button>
+        ))}
+      </div>
+
+      <div class="cat-toolbar">
+        <p class="cat-count">
+          <b class="figure" data-best-count>{bestSellers.length}</b> products
+        </p>
+        <p class="cat-count">Checked {checkedDate}</p>
+      </div>
+
+      <div class="product-grid" data-best-grid>
+        {bestSellers.map((product, index) => (
+          <div data-best-item data-category={product.categorySlug}>
+            <ProductCard product={product} rank={index + 1} showOrders />
+          </div>
+        ))}
+      </div>
+
+      <div class="prose-two-col">
+        <p>
+          We rank by AliExpress's recent order count, not by the discount banner. A high order
+          count means the listing has shipped recently; it is not a review score. We also require
+          a seller score of at least 90% and remove accessories, duplicate photos and listings with
+          too little sales history.
+        </p>
+        <p>
+          Prices and order counts change often, so the figure on each card is the value at the last
+          check. Confirm the current price, shipping cost and plug type on the AliExpress listing
+          before you buy. The rank is a snapshot, not a permanent position.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-best-filter]");
+    const items = document.querySelectorAll<HTMLElement>("[data-best-item]");
+    const count = document.querySelector<HTMLElement>("[data-best-count]");
+
+    const applyFilter = (filter: string) => {
+      let visible = 0;
+      items.forEach((item) => {
+        const show = filter === "all" || item.dataset.category === filter;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (count) count.textContent = String(visible);
+      buttons.forEach((button) => {
+        button.classList.toggle("is-active", (button.dataset.bestFilter || "all") === filter);
+      });
+      const url = new URL(location.href);
+      if (filter === "all") url.searchParams.delete("category");
+      else url.searchParams.set("category", filter);
+      history.replaceState(null, "", url);
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => applyFilter(button.dataset.bestFilter || "all"));
+    });
+
+    const initial = new URLSearchParams(location.search).get("category");
+    const validFilters = new Set([...buttons].map((button) => button.dataset.bestFilter || "all"));
+    if (initial && validFilters.has(initial)) applyFilter(initial);
+  </script>
+</BaseLayout>

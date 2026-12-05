@@ -1,0 +1,273 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Your Account" description="Your saved deals and price alerts." noindex>
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>Your Account</h1>
+      <p>Saved deals, price alerts and account settings.</p>
+      <p class="account-email" data-account-email hidden></p>
+      <div class="page-rule"></div>
+    </div>
+
+    <div class="account-layout">
+      <aside class="account-nav">
+        <a class="is-active" href="#saved">Saved deals</a>
+        <a href="#alerts">Price alerts</a>
+        <a href="#settings">Settings</a>
+        <a href="/account/login">Log in</a>
+        <a href="/account/register">Create account</a>
+      </aside>
+
+      <div class="account-content">
+        <section id="saved" class="account-section">
+          <div class="account-section-head">
+            <h2>Saved deals</h2>
+            <span data-saved-count>0 items</span>
+          </div>
+          <div class="account-saved" data-account-saved></div>
+          <div class="account-empty" data-account-empty>
+            <p>Your saved list is empty. Add a product from any deal page to keep it here.</p>
+            <a class="btn btn-primary" href="/products">Browse products</a>
+          </div>
+        </section>
+
+        <section id="alerts" class="account-section">
+          <div class="account-section-head">
+            <h2>Price alerts</h2>
+            <span>Weekly digest</span>
+          </div>
+          <div class="account-alerts" data-account-alerts hidden></div>
+          <div class="account-empty" data-alerts-empty>
+            <p>
+              Set a target price on a saved deal and we will check it several times a day. When it reaches
+              your target, it goes into the next weekly email.
+            </p>
+            <a class="btn btn-secondary" href="/account/login">Log in to set alerts</a>
+          </div>
+        </section>
+
+        <section id="settings" class="account-section">
+          <div class="account-section-head">
+            <h2>Settings</h2>
+          </div>
+          <div class="account-settings">
+            <div>
+              <strong>Email</strong>
+              <p>Log in to manage your email preferences and account details.</p>
+            </div>
+            <div>
+              <strong>Delete account</strong>
+              <p>Account deletion is available after you log in. We remove saved deals and alerts too.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let catalog: Record<string, any> = {};
+    const catalogReady = fetch("/data/catalog.json")
+      .then((response) => response.json() as Promise<any[]>)
+      .then((rows) => {
+        catalog = Object.fromEntries(
+          rows.map((row) => [
+            row[0],
+            {
+              id: row[0],
+              slug: row[1],
+              title: row[2],
+              image: row[3],
+              price: row[4],
+              category: row[9],
+            },
+          ]),
+        );
+      })
+      .catch(() => {});
+    const money = (value: number | null) =>
+      value == null
+        ? "Check price"
+        : ((window as any).gsdCurrency?.format(value) ??
+          new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value));
+    const escapeHtml = (value: string) =>
+      value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char] || char);
+    const readSaved = (): string[] => {
+      try {
+        const ids = JSON.parse(localStorage.getItem("gsd-saved") || "[]");
+        return Array.isArray(ids) ? ids.filter((id) => typeof id === "string") : [];
+      } catch {
+        return [];
+      }
+    };
+    const list = document.querySelector<HTMLElement>("[data-account-saved]");
+    const empty = document.querySelector<HTMLElement>("[data-account-empty]");
+    const count = document.querySelector<HTMLElement>("[data-saved-count]");
+    const alertsList = document.querySelector<HTMLElement>("[data-account-alerts]");
+    const alertsEmpty = document.querySelector<HTMLElement>("[data-alerts-empty]");
+    const emailEl = document.querySelector<HTMLElement>("[data-account-email]");
+    let signedIn = false;
+    let clerk: any = null;
+    type AccountApi = {
+      user?: { email?: string | null };
+      ids?: string[];
+      alerts?: any[];
+    };
+
+    const renderSaved = (ids: string[]) => {
+      if (count) count.textContent = `${ids.length} ${ids.length === 1 ? "item" : "items"}`;
+      if (!ids.length) {
+        if (list) list.hidden = true;
+        if (empty) empty.hidden = false;
+        return;
+      }
+      if (!list) return;
+      if (empty) empty.hidden = true;
+      list.hidden = false;
+      list.innerHTML = ids
+        .map((id) => {
+          const item = catalog[id];
+          if (!item) return "";
+          const action = signedIn
+            ? `<button class="btn btn-secondary" type="button" data-set-alert="${escapeHtml(item.id)}">Set alert</button>`
+            : `<a class="btn btn-secondary" href="/account/login">Set alert</a>`;
+          return `<article class="account-saved-item">
+            <img src="${escapeHtml(item.image)}" alt="" width="96" height="96" />
+            <div>
+              <a href="/products/${encodeURIComponent(item.slug)}"><strong>${escapeHtml(item.title)}</strong></a>
+              <span>${escapeHtml(item.category)}</span>
+              <span>${money(item.price)} at AliExpress</span>
+            </div>
+            ${action}
+          </article>`;
+        })
+        .join("");
+    };
+
+    let lastAlerts: any[] = [];
+
+    const renderAlerts = (alerts: any[]) => {
+      lastAlerts = alerts;
+      if (!alertsList) return;
+      if (!alerts.length) {
+        alertsList.hidden = true;
+        if (alertsEmpty) alertsEmpty.hidden = false;
+        return;
+      }
+      if (alertsEmpty) alertsEmpty.hidden = true;
+      alertsList.hidden = false;
+      alertsList.innerHTML = alerts
+        .map(
+          (alert) => `<article class="account-alert">
+            <img src="${escapeHtml(alert.main_image_url || "")}" alt="" width="64" height="64" />
+            <div>
+              <strong>${escapeHtml(alert.title || "Saved product")}</strong>
+              <span>Target ${alert.target_price == null ? "any drop" : money(Number(alert.target_price))} · now ${money(Number(alert.price))}</span>
+            </div>
+            <button class="cart-remove" type="button" data-remove-alert="${escapeHtml(alert.id)}">Remove</button>
+          </article>`,
+        )
+        .join("");
+    };
+
+    catalogReady.then(() => renderSaved(readSaved()));
+
+    const authHeaders = async (): Promise<Record<string, string>> => {
+      const token = await clerk?.session?.getToken?.();
+      const headers: Record<string, string> = {};
+      if (token) headers.Authorization = `Bearer ${token}`;
+      return headers;
+    };
+
+    list?.addEventListener("click", async (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-set-alert]");
+      if (!button || !signedIn) return;
+      const value = window.prompt("Target price in USD (leave blank for any drop):", "");
+      if (value === null) return;
+      const targetPrice = value.trim() ? Number(value.replace(/[^0-9.]/g, "")) : null;
+      if (targetPrice != null && (!Number.isFinite(targetPrice) || targetPrice <= 0)) {
+        alert("Enter a valid price.");
+        return;
+      }
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/alerts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...(await authHeaders()) },
+          body: JSON.stringify({ productId: button.dataset.setAlert, targetPrice }),
+        });
+        const data = (await response.json()) as AccountApi;
+        if (data.alerts) renderAlerts(data.alerts);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    alertsList?.addEventListener("click", async (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-remove-alert]");
+      if (!button) return;
+      const response = await fetch(`/api/alerts?id=${encodeURIComponent(button.dataset.removeAlert || "")}`, {
+        method: "DELETE",
+        headers: await authHeaders(),
+      });
+      const data = (await response.json()) as AccountApi;
+      if (data.alerts) renderAlerts(data.alerts);
+    });
+
+    window.addEventListener("gsd:currency-changed", () => {
+      renderSaved(readSaved());
+      if (lastAlerts.length) renderAlerts(lastAlerts);
+    });
+    window.addEventListener("load", () => {
+      renderSaved(readSaved());
+      if (lastAlerts.length) renderAlerts(lastAlerts);
+    });
+
+    (async () => {
+      await catalogReady;
+      const key = import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY;
+      if (!key) return;
+      const { Clerk } = await import("@clerk/clerk-js");
+      clerk = new Clerk(key);
+      await clerk.load();
+      if (!clerk.user) {
+        location.replace("/account/login?redirect_url=/account");
+        return;
+      }
+      signedIn = true;
+      document.documentElement.dataset.clerkReady = "true";
+      const headers = await authHeaders();
+      const me = await fetch("/api/me", { headers })
+        .then((response) => response.json() as Promise<AccountApi>)
+        .catch(() => null);
+      if (emailEl && me?.user?.email) {
+        emailEl.textContent = `Signed in as ${me.user.email}`;
+        emailEl.hidden = false;
+      }
+      const local = readSaved();
+      await Promise.all(
+        local.map((productId) =>
+          fetch("/api/saved", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...headers },
+            body: JSON.stringify({ productId }),
+          }).catch(() => null),
+        ),
+      );
+      const savedResponse = await fetch("/api/saved", { headers })
+        .then((response) => response.json() as Promise<AccountApi>)
+        .catch(() => null);
+      if (Array.isArray(savedResponse?.ids)) {
+        localStorage.setItem("gsd-saved", JSON.stringify(savedResponse.ids));
+        window.dispatchEvent(new Event("gsd:saved-changed"));
+        renderSaved(savedResponse.ids);
+      }
+      const alertResponse = await fetch("/api/alerts", { headers })
+        .then((response) => response.json() as Promise<AccountApi>)
+        .catch(() => null);
+      if (Array.isArray(alertResponse?.alerts)) renderAlerts(alertResponse.alerts);
+    })();
+  </script>
+</BaseLayout>

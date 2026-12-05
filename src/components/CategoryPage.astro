@@ -1,0 +1,128 @@
+---
+import ProductCard from "./ProductCard.astro";
+import NumberedPagination from "./NumberedPagination.astro";
+import type { Category, Product } from "../data/site";
+
+interface Props {
+  category: Category;
+  products: Product[];
+  page: number;
+  totalPages: number;
+}
+
+const { category, products, page, totalPages } = Astro.props;
+const base = `/categories/${category.slug}`;
+const sortOptions = [
+  { key: "featured", label: "Featured" },
+  { key: "newest", label: "Newest" },
+  { key: "price-asc", label: "Price: low to high" },
+  { key: "price-desc", label: "Price: high to low" },
+  { key: "rating", label: "Top rated" },
+  { key: "name", label: "Name: A to Z" },
+];
+const description2 =
+  "Every listing below is checked for price, seller score and recent order history. Accessories, weak sellers and listings with too little demand are left out, so you can compare a shortlist instead of scrolling through hundreds of near-duplicates.";
+---
+
+<div class="wrap">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li class="sep" aria-hidden="true">/</li>
+      <li><a href="/categories">Categories</a></li>
+      <li class="sep" aria-hidden="true">/</li>
+      <li aria-current="page">{category.name}</li>
+    </ol>
+  </nav>
+</div>
+
+<section class="wrap cat-hero">
+  <div class="cat-head">
+    <h1>{category.name}</h1>
+    <p class="cat-intro">{category.description}</p>
+    <div class="cat-rule"></div>
+  </div>
+  <p class="cat-desc">{description2}</p>
+  <div class="cat-image">
+    <img src={category.image} alt="" width="560" height="373" loading="eager" />
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cat-pills" aria-label="Subcategories">
+    <a class="cat-pill is-active" href={base}>Shop all</a>
+    <a class="cat-pill" href={`${base}?sort=newest`}>Newest arrivals</a>
+    <a class="cat-pill" href={`${base}?sort=rating`}>Top rated</a>
+    <a class="cat-pill" href={`${base}?sort=price-asc`}>Under $50</a>
+    <a class="cat-pill" href={`${base}?sort=price-desc`}>Premium picks</a>
+  </div>
+
+  <div class="cat-toolbar">
+    <p class="cat-count"><b class="figure">{category.count}</b> products</p>
+    <div class="sort-tabs" data-sort-tabs>
+      {sortOptions.map((option) => (
+        <a
+          href={`${base}?sort=${option.key}`}
+          data-sort={option.key}
+          class:list={{ "is-active": option.key === "featured" }}
+        >
+          {option.label}
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div class="product-grid" data-sort-grid>
+    {products.map((product) => (
+      <div
+        data-sort-item
+        data-price={product.price ?? 0}
+        data-rating={product.rating}
+        data-name={product.title.toLowerCase()}
+      >
+        <ProductCard product={product} showPitch />
+      </div>
+    ))}
+  </div>
+
+  <NumberedPagination current={page} total={totalPages} base={base} />
+
+  <div class="cat-seo prose-two-col">
+    <p>
+      Start with how you actually use the product. If it is something you use every day, spend a little
+      more on the parts that wear out, and check that the listing includes the accessories you need and
+      that spares are easy to find. A lower price is not a saving if replacements cost more than the product.
+    </p>
+    <p>
+      Check the seller's recent order history and the review score in context. A 96% positive score on a
+      store with 40 orders is a different signal from the same score on a store with 40,000. We show the
+      check time on every card so you know how fresh the price is.
+    </p>
+    <p>
+      Finally, compare the delivered price, not the sticker price. Shipping, tax and coupon eligibility can
+      change which listing is actually cheaper. The button goes to AliExpress, where the final price and
+      delivery estimate are shown before you pay.
+    </p>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const sort = params.get("sort") || "featured";
+  const grid = document.querySelector<HTMLElement>("[data-sort-grid]");
+  const tabs = document.querySelectorAll<HTMLAnchorElement>("[data-sort-tabs] a");
+  tabs.forEach((tab) => {
+    tab.classList.toggle("is-active", tab.dataset.sort === sort);
+  });
+  if (grid && sort !== "featured") {
+    const items = [...grid.querySelectorAll<HTMLElement>("[data-sort-item]")];
+    items.sort((a, b) => {
+      if (sort === "price-asc") return Number(a.dataset.price) - Number(b.dataset.price);
+      if (sort === "price-desc") return Number(b.dataset.price) - Number(a.dataset.price);
+      if (sort === "rating") return Number(b.dataset.rating) - Number(a.dataset.rating);
+      if (sort === "name") return (a.dataset.name || "").localeCompare(b.dataset.name || "");
+      return 0;
+    });
+    items.forEach((item) => grid.appendChild(item));
+  }
+</script>

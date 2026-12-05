@@ -1,0 +1,110 @@
+---
+import Icon from "./Icon.astro";
+import Stars from "./Stars.astro";
+import { formatMoney, hotProductIds, type Product } from "../data/site";
+
+interface Props {
+  product: Product;
+  showPitch?: boolean;
+  rank?: number;
+  showOrders?: boolean;
+}
+const { product, showPitch = false, rank, showOrders = false } = Astro.props;
+const detailsHref = `/products/${product.slug}`;
+const compactNumber = (value: number) =>
+  value >= 1000 ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(value);---
+
+<article class="product-card">
+  <div class="product-media">
+    <a href={detailsHref} tabindex="-1" aria-hidden="true">
+      <img
+        src={product.image}
+        alt={product.alt}
+        width="800"
+        height="800"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    {product.discount > 0 && (
+      <span class="discount-badge">
+        <span class="tri" aria-hidden="true"></span>
+        {product.discount}%
+        <small>off</small>
+      </span>
+    )}
+    {rank ? (
+      <span class="rank-badge" aria-label={`Rank ${rank}`}>#{rank}</span>
+    ) : hotProductIds.has(product.id) ? (
+      <span class="hot-badge">Hot</span>
+    ) : null}
+  </div>
+
+  <div class="product-card-body">
+    <h3 class="product-card-title">
+      <a href={detailsHref}>{product.shortTitle}</a>
+    </h3>
+
+    <div class="product-meta">
+      {product.badge === "lowest" && (
+        <span class="verdict">
+          <Icon name="arrow-down-right" size={12} stroke />
+          Lowest we've seen
+        </span>
+      )}
+      {product.badge === "good" && (
+        <span class="verdict">
+          <Icon name="check" size={12} />
+          Good price
+        </span>
+      )}
+      <span>AliExpress</span>
+      {product.droppedLabel ? (
+        <span class="drop">Dropped {product.droppedLabel}</span>
+      ) : (
+        <span class="clock">
+          <Icon name="clock" size={12} />
+          Checked{" "}
+          {product.checkedAt ? (
+            <time datetime={product.checkedAt}>{product.checkedLabel}</time>
+          ) : (
+            product.checkedLabel
+          )}
+        </span>
+      )}
+    </div>
+
+    <div class="rating-row">
+      <Stars rating={product.rating} />
+      <span class="rating" title="AliExpress seller score">
+        {product.rating.toFixed(1)} ({compactNumber(product.recentOrders ?? product.reviewCount)}
+        {showOrders ? " orders" : ""})
+      </span>
+      <span>seller score</span>
+    </div>
+
+    {showPitch && <p class="product-pitch">{product.pitch}</p>}
+
+    {product.listPrice != null && (
+      <p class="product-list-price">
+        List price <s data-price-usd={product.listPrice}>{formatMoney(product.listPrice)}</s>
+      </p>
+    )}
+
+    <div class="product-actions">
+      <a class="btn btn-primary btn-card" href={`/go/${product.id}`} rel="nofollow sponsored" target="_blank">
+        {product.price == null ? (
+          "Check price on AliExpress"
+        ) : (
+          <>
+            <span data-price-usd={product.price}>{formatMoney(product.price)}</span> at AliExpress
+          </>
+        )}
+      </a>
+      <a class="btn btn-secondary btn-card" href={detailsHref}>
+        Details
+        <Icon name="arrow-right" size={16} stroke class="btn-arrow" />
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,218 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroDeal from "../components/HeroDeal.astro";
+import TrendingRail from "../components/TrendingRail.astro";
+import ProductCard from "../components/ProductCard.astro";
+import CategoryGrid from "../components/CategoryGrid.astro";
+import GuideList from "../components/GuideList.astro";
+import Icon from "../components/Icon.astro";
+import {
+  homepageDeals,
+  homepageTopPicks,
+  hotProducts,
+  homeCategories,
+  homepageGuides,
+  faqs,
+  site,
+} from "../data/site";
+
+const topDeals = homepageDeals;
+const topPicks = homepageTopPicks;
+const promoItems = topDeals.slice(0, 3);
+const categoryRows = [
+  homeCategories[7],
+  homeCategories[0],
+  homeCategories[1],
+  homeCategories[10],
+  homeCategories[8],
+  homeCategories[6],
+];
+---
+
+<BaseLayout
+  title="GadgetStealDeal: AliExpress Deals on Well-Rated Home Gadgets"
+  description={site.description}
+>
+  <HeroDeal />
+  <TrendingRail />
+
+  <section class="wrap section" aria-labelledby="hot-selling-heading">
+    <div class="section-head section-head--home">
+      <div class="head-left">
+        <h2 id="hot-selling-heading">Hottest selling right now</h2>
+        <span class="count figure">{hotProducts.length}</span>
+      </div>
+      <a class="view-all" href="/best-sellers">Best Sellers <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="product-grid">
+      {hotProducts.map((product, index) => (
+        <ProductCard product={product} rank={index + 1} showOrders />
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="top-deals-heading">
+    <div class="section-head section-head--home section-head--deals">
+      <div class="head-left">
+        <h2 id="top-deals-heading">Today's top deals</h2>
+        <span class="count figure">{topDeals.length}</span>
+      </div>
+      <div class="head-links">
+        <a class="view-all" href="/price-drops">Price Drops <span aria-hidden="true">→</span></a>
+        <a class="view-all" href="/best-sellers">Best Sellers <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      {topDeals.map((product) => <ProductCard product={product} />)}
+    </div>
+
+    <div class="inset">
+      <div>
+        <h2>Price drops, by email</h2>
+        <p>Join the email list to hear about the drops worth knowing about. We only ask for your email address.</p>
+      </div>
+      <form class="inset-form" action="/api/newsletter" method="POST" data-newsletter-form>
+        <label for="home-newsletter" class="sr-only">Email address</label>
+        <input
+          id="home-newsletter"
+          type="email"
+          name="email"
+          placeholder="Email address"
+          autocomplete="email"
+          required
+        />
+        <button type="submit">Join the list</button>
+      </form>
+    </div>
+
+    <a class="show-all" href="/special-offers">Show all {topDeals.length}</a>
+
+    <div class="tear">
+      <Icon name="scissors" size={20} stroke />
+      <span>{topDeals.length} shown</span>
+    </div>
+  </section>
+
+  <CategoryGrid />
+
+  <GuideList />
+
+  <section class="wrap section">
+    <div class="prose-two-col">
+      <p>
+        GadgetStealDeal tracks prices on well-rated home gadgets and appliances, from air fryers and coffee
+        makers to robot vacuums, air purifiers, hair tools, TVs and smart home gear, and puts the biggest
+        drops first. Every price is checked with AliExpress and compared to the list price, so you can see a
+        real saving before you click.
+      </p>
+      <p>
+        Browse by department or start with today's biggest drops. Each listing links straight to AliExpress,
+        and our guides answer the questions people ask before buying. We do not sell the products or handle
+        delivery; the retailer's checkout and returns policy apply.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="biggest-deals-heading">
+    <div class="promo-split">
+      <div class="promo-main">
+        <div>
+          <h2 id="biggest-deals-heading">Today's Biggest Home Gadget Deals</h2>
+          <p>
+            Want to save on your next coffee maker, smart speaker, or security camera? Check out our current
+            deals and discounts before you buy.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="/special-offers">Shop all deals now</a>
+      </div>
+      <div class="promo-side">
+        {promoItems.map((item) => (
+          <a href={`/products/${item.slug}`}>
+            <span class="pct">{item.discount}%</span>
+            <img src={item.image} alt="" width="44" height="44" loading="lazy" />
+            <span class="name">{item.title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="top-picks-heading">
+    <div class="section-head section-head--home">
+      <h2 id="top-picks-heading">Top Picks for Your Home</h2>
+      <a class="view-all" href="/products">View All <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="product-grid">
+      {topPicks.map((product) => <ProductCard product={product} />)}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="category-rows-heading">
+    <div class="section-head section-head--home">
+      <h2 id="category-rows-heading">Gadgets Worth Your Counter Space</h2>
+      <a class="view-all" href="/categories">View All <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="category-rows">
+      {categoryRows.map((category) => (
+        <a class="category-row" href={`/categories/${category.slug}`}>
+          <span class="category-row-img">
+            <img src={category.image} alt="" width="56" height="56" loading="lazy" />
+          </span>
+          <span class="category-row-copy">
+            <h3>{category.name}</h3>
+            {category.description && <p>{category.description}</p>}
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="faq-heading">
+    <div class="section-head">
+      <h2 id="faq-heading">About these recommendations</h2>
+    </div>
+    <div class="faq">
+      {faqs.map((faq) => (
+        <details>
+          <summary>
+            <span>{faq.q}</span>
+            <Icon name="chevron-down" size={20} />
+          </summary>
+          <div class="faq-answer">{faq.a}</div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="cta-band">
+      <div>
+        <h2>New guides as they publish</h2>
+        <p>A short email when we publish something new or change a recommendation. Nothing else.</p>
+      </div>
+      <a class="btn btn-primary" href="/newsletter">Sign Up</a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="guides-panel">
+      <h2>Popular buying guides</h2>
+      <p class="sub">Our most-read picks, with side-by-side comparisons and current AliExpress prices.</p>
+      <ul class="guides-grid">
+        {homepageGuides.slice(0, 18).map((guide) => (
+          <li>
+            <a class="guides-card" href={`/articles/${guide.slug}`}>
+              <span>
+                <span class="guides-tag">{guide.tag}</span>
+                <span class="guides-title">{guide.title}</span>
+              </span>
+              <span class="guides-read">Read the guide →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

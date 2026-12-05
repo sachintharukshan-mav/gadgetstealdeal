@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProductCard from "../../../components/ProductCard.astro";
+import NumberedPagination from "../../../components/NumberedPagination.astro";
+import { allProducts } from "../../../data/site";
+import { productsForPage, totalProductPages } from "../../../lib/products";
+
+export const getStaticPaths = () =>
+  Array.from({ length: Math.max(0, totalProductPages - 1) }, (_, index) => {
+    const page = index + 2;
+    return { params: { page: String(page) }, props: { page } };
+  });
+
+const { page } = Astro.props;
+const items = productsForPage(page);
+---
+
+<BaseLayout
+  title={`All Products - Page ${page}`}
+  description="Browse all the AliExpress home gadget deals tracked by GadgetStealDeal."
+>
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>All Products</h1>
+      <p>Every product we currently track, with the latest price we have seen.</p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section" aria-labelledby="all-products-heading">
+      <h2 id="all-products-heading" class="sr-only">Product List</h2>
+      <div class="search-count-row" style="margin-top:0">
+        <p><b class="figure">{allProducts.length}</b> products</p>
+      </div>
+      <div class="product-grid">
+        {items.map((product) => <ProductCard product={product} showPitch />)}
+      </div>
+      <NumberedPagination current={page} total={totalProductPages} base="/products" />
+    </section>
+  </div>
+</BaseLayout>

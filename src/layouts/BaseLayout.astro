@@ -1,0 +1,237 @@
+---
+import "@fontsource-variable/sofia-sans";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+import { CURRENCIES, DEFAULT_CURRENCY, FALLBACK_RATES } from "../data/currencies";
+import ratesData from "../data/rates.json";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = site.description,
+  image = "/fixtures/articles/bose.jpg",
+  noindex = false,
+  bodyClass = "",
+} = Astro.props;
+
+const canonicalPath =
+  Astro.url.pathname === "/" || Astro.url.pathname.endsWith("/")
+    ? Astro.url.pathname
+    : `${Astro.url.pathname}/`;
+const canonical = new URL(canonicalPath, Astro.site ?? "https://gadgetstealdeal.com");
+const ogImage = new URL(image, Astro.site ?? "https://gadgetstealdeal.com");
+const fullTitle = title.includes("GadgetStealDeal") ? title : `${title} - GadgetStealDeal`;
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: "https://gadgetstealdeal.com",
+  logo: "https://gadgetstealdeal.com/favicon.svg",
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: "https://gadgetstealdeal.com",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: "https://gadgetstealdeal.com/search?q={search_term_string}",
+    "query-input": "required name=search_term_string",
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0f1f3d" />
+    <script is:inline>
+      try {
+        const savedCurrency = localStorage.getItem("gsd-currency");
+        if (savedCurrency) document.documentElement.dataset.currency = savedCurrency;
+      } catch {}
+    </script>
+    <script
+      type="application/json"
+      id="currency-config"
+      set:html={JSON.stringify({
+        default: DEFAULT_CURRENCY,
+        rates: { ...FALLBACK_RATES, ...ratesData.rates },
+        currencies: CURRENCIES,
+      })}
+    />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <script type="application/ld+json" set:html={JSON.stringify(website)} />
+  </head>
+  <body class={bodyClass}>
+    <div class="page">
+      <Header />
+      <main class="page-main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <script>
+      type CurrencyConfig = {
+        default: string;
+        rates: Record<string, number>;
+        currencies: Array<{ code: string; symbol: string; locale: string; decimals: number }>;
+      };
+
+      const config = JSON.parse(
+        document.getElementById("currency-config")?.textContent || "{}",
+      ) as CurrencyConfig;
+      const currencies = config.currencies ?? [];
+      const rates = config.rates ?? {};
+      const defaultCode = config.default ?? "USD";
+      const savedCode = (() => {
+        try {
+          return localStorage.getItem("gsd-currency");
+        } catch {
+          return null;
+        }
+      })();
+      let code = currencies.some((currency) => currency.code === savedCode)
+        ? String(savedCode)
+        : defaultCode;
+
+      const currentCurrency = () =>
+        currencies.find((currency) => currency.code === code) ?? currencies[0];
+
+      const format = (value: number | null) => {
+        if (value == null) return "Check price";
+        const currency = currentCurrency();
+        if (!currency) return `$${value.toFixed(2)}`;
+        return new Intl.NumberFormat(currency.locale, {
+          style: "currency",
+          currency: currency.code,
+          minimumFractionDigits: currency.decimals,
+          maximumFractionDigits: currency.decimals,
+        }).format(value * (rates[code] ?? 1));
+      };
+
+      const apply = () => {
+        document.documentElement.dataset.currency = code;
+        document.querySelectorAll<HTMLElement>("[data-price-usd]").forEach((element) => {
+          const usd = Number(element.getAttribute("data-price-usd"));
+          if (Number.isFinite(usd)) element.textContent = format(usd);
+        });
+        const currency = currentCurrency();
+        document.querySelectorAll<HTMLElement>("[data-currency-label]").forEach((element) => {
+          element.textContent = code;
+        });
+        document.querySelectorAll<HTMLElement>("[data-currency-symbol]").forEach((element) => {
+          element.textContent = currency?.symbol ?? "$";
+        });
+        document.querySelectorAll<HTMLElement>("[data-currency-option]").forEach((button) => {
+          const active = button.getAttribute("data-currency-option") === code;
+          button.setAttribute("aria-selected", String(active));
+          button.classList.toggle("is-active", active);
+        });
+        window.dispatchEvent(
+          new CustomEvent("gsd:currency-changed", { detail: { code } }),
+        );
+      };
+
+      (window as any).gsdCurrency = {
+        get code() {
+          return code;
+        },
+        rates,
+        format,
+        convert: (value: number) => value * (rates[code] ?? 1),
+        set(next: string) {
+          if (!currencies.some((currency) => currency.code === next)) return;
+          code = next;
+          try {
+            localStorage.setItem("gsd-currency", code);
+          } catch {}
+          apply();
+        },
+      };
+
+      document.querySelectorAll<HTMLElement>("[data-currency-option]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const next = button.getAttribute("data-currency-option");
+          if (next) (window as any).gsdCurrency?.set(next);
+          document.querySelector("[data-locale]")?.setAttribute("data-open", "false");
+          document.querySelector("[data-locale-button]")?.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === "gsd-currency" && event.newValue) {
+          (window as any).gsdCurrency?.set(event.newValue);
+        }
+      });
+
+      apply();
+    </script>
+
+    <script>
+      // Auth is intentionally guarded until Clerk credentials are present.
+      document.querySelectorAll<HTMLFormElement>("[data-auth-form]").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+          if (document.documentElement.dataset.clerkReady === "true") return;
+          event.preventDefault();
+          const message = form.querySelector<HTMLElement>("[data-form-message]");
+          if (message) {
+            message.textContent =
+              "Account sign-in is being connected. Add Clerk keys to enable login, registration and alerts.";
+          }
+        });
+      });
+
+      const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+      if (turnstileKey) {
+        document
+          .querySelectorAll<HTMLFormElement>('form[action="/api/newsletter"], form[action="/api/contact"]')
+          .forEach((form) => {
+            const widget = document.createElement("div");
+            widget.className = "cf-turnstile";
+            widget.dataset.sitekey = turnstileKey;
+            widget.dataset.theme = "light";
+            form.appendChild(widget);
+          });
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+    </script>
+  </body>
+</html>

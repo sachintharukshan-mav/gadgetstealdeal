@@ -1,0 +1,86 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { footerGroups } from "../data/site";
+---
+
+<footer class="site-footer" aria-labelledby="footer-heading">
+  <h2 id="footer-heading" class="sr-only">Footer</h2>
+  <div class="wrap">
+    <div class="footer-top">
+      {footerGroups.map((group) => (
+        <div class="footer-col">
+          <h3>{group.title}</h3>
+          <ul role="list">
+            {group.links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="footer-cards">
+      <div class="footer-newsletter">
+        <h3>The biggest drops, weekly</h3>
+        <p>One email a week when something worth knowing about drops in price.</p>
+        <form action="/api/newsletter" method="POST" data-newsletter-form>
+          <label for="footer-email" class="sr-only">Email address</label>
+          <input
+            id="footer-email"
+            type="email"
+            name="email"
+            placeholder="Email address"
+            autocomplete="email"
+            required
+          />
+          <button type="submit">Notify me</button>
+          <p class="sr-only" data-form-message aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="footer-report">
+        <a href="/contact">
+          <h3>Spotted a wrong price</h3>
+          <p>Prices change faster than we can check them. If a row looks wrong, tell us and we will recheck it.</p>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-brand">
+      <Logo class="footer-logo" label="GadgetStealDeal home" />
+      <div class="footer-social">
+        <a href="https://x.com/" target="_blank" rel="noopener" aria-label="Follow us on X">
+          <Icon name="x" size={20} />
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-disclosure">
+      <p>
+        Affiliate disclosure: When you click links to various merchants on this site and make a purchase,
+        this can result in this site earning a commission. Affiliate programs and affiliations include, but
+        are not limited to, AliExpress. As an AliExpress affiliate, we earn from qualifying purchases.
+        Product prices and availability are accurate as of the date/time indicated and are subject to change.
+        Prices are shown in USD by default. Currency conversions are estimates; AliExpress checkout shows
+        the final price and currency. Any price and availability information displayed on AliExpress at the
+        time of purchase will apply to the purchase of this product.
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        <span class="figure">&copy; 2026</span> All Rights Reserved.
+        <span class="heart" aria-hidden="true">♥</span> Built for people who check the price twice.
+      </p>
+      <div class="links">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/cookie-policy">Cookie Policy</a>
+        <a href="/terms-of-use">Terms of Use</a>
+        <a href="/site-map">Site Map</a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,100 @@
+---
+import Icon from "./Icon.astro";
+import { heroProduct, formatMoney, site } from "../data/site";
+const product = heroProduct;
+---
+
+<section class="wrap lead-section" aria-labelledby="home-heading">
+  <div class="masthead">
+    <h1 id="home-heading">{site.name}</h1>
+    <p class="updated">
+      Updated <time datetime={site.lastCheckedAt} data-bo-ago>{site.updatedLabel}</time>
+    </p>
+  </div>
+
+  <form class="home-search" action="/search" method="GET" role="search">
+    <label for="home-search" class="sr-only">Search products</label>
+    <input
+      id="home-search"
+      type="search"
+      name="q"
+      placeholder="Search products"
+      autocomplete="off"
+    />
+    <button type="submit">
+      <span class="sr-only">Search</span>
+      <Icon name="search" size={20} />
+    </button>
+  </form>
+
+  <div class="hero-card">
+    <div class="hero-stub">
+      <span class="saving">
+        <span class="tri" aria-hidden="true"></span>
+        {product.discount}<span class="pct">%</span>
+      </span>
+      <span class="under">Under list price</span>
+    </div>
+
+    <div class="hero-body">
+      <div class="hero-image">
+        <img
+          src={product.image}
+          alt={product.alt}
+          width="800"
+          height="800"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <span class="hero-flag">Price cut</span>
+      </div>
+
+      <div class="hero-content">
+        <h2 class="hero-title">
+          <a href={`/products/${product.slug}`}>{product.shortTitle}</a>
+        </h2>
+        <p class="hero-desc">{product.pitch}</p>
+
+        <div class="hero-price">
+          <span class="now" data-price-usd={product.price}>{formatMoney(product.price)}</span>
+          {product.listPrice != null && (
+            <span class="was">List price <s data-price-usd={product.listPrice}>{formatMoney(product.listPrice)}</s></span>
+          )}
+        </div>
+
+        <div class="hero-meta">
+          <span>AliExpress</span>
+          {product.droppedLabel ? (
+            <strong class="drop">Dropped {product.droppedLabel}</strong>
+          ) : (
+            <span>
+              Checked{" "}
+              {product.checkedAt ? (
+                <time datetime={product.checkedAt}>{product.checkedLabel}</time>
+              ) : (
+                product.checkedLabel
+              )}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a
+          class="btn btn-primary"
+          href={`/go/${product.id}`}
+          target="_blank"
+          rel="nofollow sponsored"
+        >
+          <span data-price-usd={product.price}>{formatMoney(product.price)}</span> at AliExpress
+          <span class="stub-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="btn btn-secondary" href={`/products/${product.slug}`}>
+          Details
+          <Icon name="arrow-right" size={16} stroke class="btn-arrow" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

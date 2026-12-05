@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /account/
+Disallow: /cart
+Disallow: /go/
+Disallow: /api/
+Disallow: /search
+Disallow: /*?sort=
+
+Sitemap: https://gadgetstealdeal.com/sitemap-index.xml

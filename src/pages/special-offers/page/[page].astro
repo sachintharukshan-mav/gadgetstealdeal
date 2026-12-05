@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProductCard from "../../../components/ProductCard.astro";
+import NumberedPagination from "../../../components/NumberedPagination.astro";
+import { offers, offersForPage, totalOfferPages } from "../../../lib/offers";
+
+export const getStaticPaths = () =>
+  Array.from({ length: Math.max(0, totalOfferPages - 1) }, (_, index) => {
+    const page = index + 2;
+    return { params: { page: String(page) }, props: { page } };
+  });
+
+const { page } = Astro.props;
+const items = offersForPage(page);
+---
+
+<BaseLayout
+  title={`Special Offers - Page ${page}`}
+  description="Limited-time AliExpress offers and price drops on home gadgets and appliances."
+>
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>Limited Time Offers – Don't Miss Out</h1>
+      <p>Current discounts worth a closer look, checked against the list price.</p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section" aria-labelledby="offers-heading">
+      <h2 id="offers-heading" class="sr-only">Product List</h2>
+      <div class="search-count-row" style="margin-top:0">
+        <p><b class="figure">{offers.length}</b> offers</p>
+      </div>
+      <div class="product-grid">
+        {items.map((product) => <ProductCard product={product} showPitch />)}
+      </div>
+      <NumberedPagination current={page} total={totalOfferPages} base="/special-offers" />
+    </section>
+  </div>
+</BaseLayout>

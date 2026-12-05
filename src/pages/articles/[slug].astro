@@ -1,0 +1,350 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { popularGuides, formatDate, formatMoney, type Guide } from "../../data/site";
+import { sectionsForGuide, picksForGuide, productById, categorySlugForTag } from "../../data/articles";
+import { guideContent } from "../../data/guide-content";
+
+export const getStaticPaths = () =>
+  popularGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+
+interface Props {
+  guide: Guide;
+}
+
+const { guide } = Astro.props;
+const content = guideContent[guide.slug];
+const categorySlug = categorySlugForTag(guide.tag);
+const picks = picksForGuide(guide);
+const sections = content ? [] : sectionsForGuide(guide);
+const relatedPool = popularGuides.filter((item) => item.slug !== guide.slug);
+const related = [
+  ...relatedPool.filter((item) => item.tag === guide.tag),
+  ...relatedPool.filter((item) => item.tag !== guide.tag),
+].slice(0, 3);
+
+const tocSections = content
+  ? [
+      { id: "quick-answer", title: "Quick answer" },
+      { id: "comparison", title: "Quick comparison" },
+      ...content.sections.map((section, index) => ({
+        id: `section-${index + 1}`,
+        title: section.title,
+      })),
+      { id: "pros-cons", title: "Pros and cons" },
+      { id: "who-for", title: "Who each pick is for" },
+      { id: "how-we-chose", title: "How we chose" },
+      { id: "faq", title: "FAQ" },
+    ]
+  : sections.map((section) => ({ id: section.id, title: section.title }));
+
+const compactNumber = (value: number) =>
+  value >= 1000 ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(value);
+const orderCount = (product: (typeof picks)[number]) =>
+  product.recentOrders ?? product.reviewCount ?? 0;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  name: guide.title,
+  headline: guide.title,
+  description: guide.excerpt,
+  articleSection: guide.tag,
+  datePublished: guide.date,
+  dateModified: guide.date,
+  publisher: { "@type": "Organization", name: "GadgetStealDeal" },
+  mainEntityOfPage: `https://gadgetstealdeal.com/articles/${guide.slug}/`,
+  image: [new URL(guide.image, Astro.site ?? "https://gadgetstealdeal.com").toString()],
+  author: {
+    "@type": "Organization",
+    name: guide.author,
+    url: "https://gadgetstealdeal.com/authors/editorial-team",
+  },
+};
+
+const faqSchema = content
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: content.faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    }
+  : null;
+---
+
+<BaseLayout title={guide.title} description={guide.excerpt} image={guide.image}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li><a href="/articles">Articles</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li aria-current="page">{guide.title}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="wrap article-hero">
+    <img src={guide.image} alt="" width="1200" height="675" loading="eager" fetchpriority="high" />
+  </div>
+
+  <article class="wrap article">
+    <header class="article-header">
+      <h1>{guide.title}</h1>
+      <div class="article-meta">
+        <span class="author-avatar" aria-hidden="true">GS</span>
+        <a href="/authors/editorial-team">By {guide.author}</a>
+        <span class="article-dot" aria-hidden="true">·</span>
+        <span>Updated {formatDate(guide.date)}</span>
+        <span class="article-dot" aria-hidden="true">·</span>
+        {categorySlug ? (
+          <a href={`/categories/${categorySlug}`}>{guide.tag}</a>
+        ) : (
+          <span>{guide.tag}</span>
+        )}
+      </div>
+    </header>
+
+    <div class="article-layout">
+      <div class="article-body">
+        {content ? (
+          <>
+            <section id="quick-answer" class="guide-answer">
+              <p class="guide-eyebrow">Quick answer</p>
+              <p>{content.quickAnswer}</p>
+            </section>
+
+            <section class="guide-takeaways" aria-labelledby="guide-takeaways-heading">
+              <h2 id="guide-takeaways-heading">Key takeaways</h2>
+              <ul>
+                {content.keyTakeaways.map((item) => <li>{item}</li>)}
+              </ul>
+            </section>
+
+            {content.intro.map((paragraph) => <p>{paragraph}</p>)}
+
+            <section id="comparison" class="guide-compare" aria-labelledby="guide-comparison-heading">
+              <h2 id="guide-comparison-heading">Quick comparison</h2>
+              <div class="guide-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Pick</th>
+                      <th scope="col">Best for</th>
+                      <th scope="col">Price</th>
+                      <th scope="col">Orders</th>
+                      <th scope="col">Seller</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {content.comparison.map((row) => {
+                      const pick = picks[row.pick];
+                      if (!pick) return null;
+                      return (
+                        <tr>
+                          <td>
+                            <a href={`/products/${pick.slug}`}>{pick.shortTitle}</a>
+                            <small>{row.note}</small>
+                          </td>
+                          <td>{row.bestFor}</td>
+                          <td><span data-price-usd={pick.price}>{formatMoney(pick.price)}</span></td>
+                          <td>{compactNumber(orderCount(pick))}</td>
+                          <td>{pick.rating.toFixed(1)}/5</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p class="guide-table-note">
+                Prices and order counts are from the last catalogue check. Confirm the current price and
+                shipping on AliExpress before buying.
+              </p>
+            </section>
+
+            {content.sections.map((section, index) => (
+              <section id={`section-${index + 1}`} class="article-section">
+                <h2>{section.title}</h2>
+                {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                {section.bullets && (
+                  <ul>
+                    {section.bullets.map((bullet) => <li>{bullet}</li>)}
+                  </ul>
+                )}
+              </section>
+            ))}
+
+            <section id="pros-cons" class="guide-proscons" aria-labelledby="guide-proscons-heading">
+              <h2 id="guide-proscons-heading">Pros and cons</h2>
+              <div class="guide-proscons-grid">
+                <div>
+                  <h3>What works</h3>
+                  <ul>
+                    {content.pros.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <h3>What to watch</h3>
+                  <ul>
+                    {content.cons.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section id="who-for" class="article-section">
+              <h2>Who each pick is for</h2>
+              <ul class="guide-who">
+                {content.whoFor.map((row) => {
+                  const pick = picks[row.pick];
+                  if (!pick) return null;
+                  return (
+                    <li>
+                      <strong>{pick.shortTitle}</strong> — {row.text}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+
+            <section id="how-we-chose" class="article-section">
+              <h2>How we chose</h2>
+              {content.howWeChose.map((paragraph) => <p>{paragraph}</p>)}
+            </section>
+
+            <section id="faq" class="article-section guide-faq">
+              <h2>Frequently asked questions</h2>
+              {content.faq.map((item) => (
+                <div class="guide-faq-item">
+                  <h3>{item.q}</h3>
+                  <p>{item.a}</p>
+                </div>
+              ))}
+            </section>
+
+            <section class="article-section">
+              <h2>Products mentioned</h2>
+              <div class="article-picks">
+                {picks.map((product) => (
+                  <div class="article-pick">
+                    <img src={product.image} alt="" width="120" height="120" loading="lazy" />
+                    <div class="article-pick-copy">
+                      <strong>{product.shortTitle}</strong>
+                      <span><span data-price-usd={product.price}>{formatMoney(product.price)}</span> at AliExpress</span>
+                    </div>
+                    <a
+                      class="btn btn-primary"
+                      href={`/go/${product.id}`}
+                      target="_blank"
+                      rel="nofollow sponsored"
+                    >
+                      View deal
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </>
+        ) : (
+          <>
+            <p class="article-dek">{guide.excerpt}</p>
+
+            {sections.map((section) => (
+              <section id={section.id} class="article-section">
+                <h2>{section.title}</h2>
+                {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                {section.productIds && (
+                  <div class="article-picks">
+                    {section.productIds.map((id) => {
+                      const product = productById(id);
+                      return (
+                        <div class="article-pick">
+                          <img src={product.image} alt="" width="120" height="120" loading="lazy" />
+                          <div class="article-pick-copy">
+                            <strong>{product.shortTitle}</strong>
+                            <span><span data-price-usd={product.price}>{formatMoney(product.price)}</span> at AliExpress</span>
+                          </div>
+                          <a
+                            class="btn btn-primary"
+                            href={`/go/${product.id}`}
+                            target="_blank"
+                            rel="nofollow sponsored"
+                          >
+                            View deal
+                          </a>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            ))}
+          </>
+        )}
+
+        <div class="article-disclaimer">
+          <p>
+            Prices and ratings were recorded when this guide was last checked. AliExpress changes prices and
+            availability constantly. The retailer page shows the price you will actually pay. GadgetStealDeal
+            is an AliExpress affiliate and may earn a commission from links on this page.
+          </p>
+        </div>
+
+        <div class="share-row">
+          <strong>Pass this on</strong>
+          <a href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://x.com/intent/post" target="_blank" rel="noopener">X</a>
+          <a href="https://www.reddit.com/submit" target="_blank" rel="noopener">Reddit</a>
+          <a href="https://pinterest.com/pin/create/button/" target="_blank" rel="noopener">Pinterest</a>
+          <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:?subject=Guide">Email</a>
+        </div>
+
+        <section class="related-articles" aria-labelledby="related-articles-heading">
+          <h2 id="related-articles-heading">Related Articles</h2>
+          {related.map((item) => (
+            <a class="related-article" href={`/articles/${item.slug}`}>
+              <span class="related-date">{formatDate(item.date)}</span>
+              <span class="related-thumb"><img src={item.image} alt="" width="112" height="72" loading="lazy" /></span>
+              <span class="related-copy">
+                <strong>{item.title}</strong>
+                <span>{item.excerpt}</span>
+              </span>
+            </a>
+          ))}
+        </section>
+      </div>
+
+      <aside class="article-aside">
+        <div class="toc">
+          <h2>Jump to</h2>
+          <ol>
+            {tocSections.map((section, index) => (
+              <li>
+                <a href={`#${section.id}`}>
+                  <span>{index + 1}</span>
+                  {section.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="toc-more">
+          <h2>More guides</h2>
+          {related.map((item) => (
+            <a href={`/articles/${item.slug}`}>
+              <img src={item.image} alt="" width="56" height="56" loading="lazy" />
+              <span>{item.title}</span>
+            </a>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

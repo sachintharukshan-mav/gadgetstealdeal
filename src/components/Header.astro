@@ -1,0 +1,249 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { site, navCategories, homeCategories } from "../data/site";
+import { CURRENCIES } from "../data/currencies";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/categories" ? path === "/categories" : path.startsWith(href);
+---
+
+<header class="site-header" id="site-header">
+  <nav aria-label="Main">
+    <div class="wrap header-main">
+      <button
+        type="button"
+        class="menu-button"
+        data-menu-open
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <span class="sr-only">Open Menu</span>
+        <Icon name="menu" size={24} />
+      </button>
+
+      <Logo />
+
+      <form class="header-search" action="/search" method="GET" role="search">
+        <label for="header-search" class="sr-only">Search</label>
+        <input
+          id="header-search"
+          type="text"
+          name="q"
+          value={Astro.url.searchParams.get("q") ?? ""}
+          placeholder="Search products"
+          autocomplete="off"
+        />
+        <button type="submit">
+          <span class="sr-only">Search</span>
+          <Icon name="search" size={20} />
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <a href="/account" class="icon-link" aria-label="Account">
+          <Icon name="user" />
+        </a>
+
+        <div class="locale" data-locale>
+          <button
+            type="button"
+            class="locale-button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            data-locale-button
+          >
+            <span class="currency-symbol" data-currency-symbol>$</span>
+            <span data-currency-label>USD</span>
+            <Icon name="chevron-down" class="locale-chevron" size={16} />
+          </button>
+          <div class="locale-menu" role="listbox" aria-label="Currency" data-locale-menu>
+            {CURRENCIES.map((currency) => (
+              <button
+                class="locale-option"
+                type="button"
+                role="option"
+                data-currency-option={currency.code}
+                aria-selected={currency.code === "USD"}
+              >
+                <span class="currency-code">{currency.code}</span>
+                <span>{currency.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <a href="/cart" class="icon-link cart-link" aria-label="View cart">
+          <Icon name="cart" />
+          <span class="cart-count" data-cart-count>0</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="ticker">
+      <div class="wrap ticker-inner">
+        <p class="ticker-info">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Last price check</span>
+          <time datetime={site.lastCheckedAt} data-bo-ago>{site.lastPriceCheck}</time>
+        </p>
+        <p class="ticker-drops">
+          <span class="ticker-divider" aria-hidden="true">|</span>
+          <b>{site.productsTracked.toLocaleString("en-US")}</b>{" "}products tracked
+        </p>
+        <p class="ticker-extra">
+          <span class="ticker-divider" aria-hidden="true">|</span>
+          {site.productsTracked.toLocaleString("en-US")} products tracked
+        </p>
+
+        <nav class="ticker-nav" aria-label="Browse">
+          {navCategories.map((item) => (
+            <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+              {item.name}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
+  <div class="mobile-menu-backdrop" data-menu-close aria-hidden="true"></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mobile-menu-head">
+      <strong>GadgetStealDeal</strong>
+      <button type="button" class="icon-link" data-menu-close aria-label="Close Menu">
+        <Icon name="close" size={24} />
+      </button>
+    </div>
+
+    <div class="mobile-menu-search">
+      <form action="/search" method="GET" role="search" style="display:flex;width:100%">
+        <label for="mobile-search" class="sr-only">Search</label>
+        <input id="mobile-search" type="search" name="q" placeholder="Search products" />
+        <button type="submit">
+          <span class="sr-only">Search</span>
+          <Icon name="search" size={20} />
+        </button>
+      </form>
+    </div>
+
+    <div class="mobile-menu-label">Browse</div>
+
+    {homeCategories.slice(0, 8).map((cat) => (
+      <div class="mobile-cat" data-mobile-cat>
+        <div class="mobile-cat-row">
+          <a href={`/categories/${cat.slug}`}>{cat.name}</a>
+          <button type="button" data-mobile-cat-toggle aria-expanded="false">
+            <span class="sr-only">{cat.name}</span>
+            <Icon name="plus" size={20} />
+          </button>
+        </div>
+        <div class="mobile-cat-list">
+          <a href={`/categories/${cat.slug}`}>Shop all</a>
+          <a href={`/categories/${cat.slug}?sort=newest`}>Newest arrivals</a>
+          <a href={`/categories/${cat.slug}?sort=price-asc`}>Price: low to high</a>
+          <a href={`/categories/${cat.slug}?sort=rating`}>Top rated</a>
+        </div>
+      </div>
+    ))}
+
+    <div class="mobile-menu-links">
+      <a href="/best-sellers">Best Sellers</a>
+      <a href="/price-drops">Price Drops</a>
+      <a href="/cart">View Cart</a>
+      <a href="/account/register">Create Account</a>
+      <a href="/account/login">Log In</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const locale = document.querySelector<HTMLElement>("[data-locale]");
+  const localeButton = locale?.querySelector<HTMLButtonElement>("[data-locale-button]");
+  localeButton?.addEventListener("click", () => {
+    const open = locale?.getAttribute("data-open") === "true";
+    locale?.setAttribute("data-open", String(!open));
+    localeButton.setAttribute("aria-expanded", String(!open));
+  });
+  document.addEventListener("click", (event) => {
+    if (locale && !locale.contains(event.target as Node)) {
+      locale.setAttribute("data-open", "false");
+      localeButton?.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  const menu = document.getElementById("mobile-menu");
+  const menuOpen = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+  const openMenu = () => {
+    menu?.setAttribute("data-open", "true");
+    menu?.setAttribute("aria-hidden", "false");
+    menuOpen?.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  };
+  const closeMenu = () => {
+    menu?.setAttribute("data-open", "false");
+    menu?.setAttribute("aria-hidden", "true");
+    menuOpen?.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  };
+  menuOpen?.addEventListener("click", openMenu);
+  document.querySelectorAll("[data-menu-close]").forEach((el) => el.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  document.querySelectorAll<HTMLElement>("[data-mobile-cat]").forEach((cat) => {
+    const toggle = cat.querySelector<HTMLButtonElement>("[data-mobile-cat-toggle]");
+    toggle?.addEventListener("click", () => {
+      const open = cat.getAttribute("data-open") === "true";
+      cat.setAttribute("data-open", String(!open));
+      toggle.setAttribute("aria-expanded", String(!open));
+    });
+  });
+
+  const query = new URLSearchParams(location.search).get("q");
+  if (query) {
+    document.querySelectorAll<HTMLInputElement>('input[name="q"]').forEach((input) => {
+      input.value = query;
+    });
+  }
+
+  const formatAgo = (iso: string) => {
+    const time = new Date(iso).getTime();
+    if (!Number.isFinite(time)) return "recently";
+    const seconds = Math.max(0, Math.floor((Date.now() - time) / 1000));
+    if (seconds < 90) return "just now";
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes} min ago`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours} ${hours === 1 ? "hour" : "hours"} ago`;
+    const days = Math.floor(hours / 24);
+    return `${days} ${days === 1 ? "day" : "days"} ago`;
+  };
+  const updateAgo = () => {
+    document.querySelectorAll<HTMLTimeElement>("time[data-bo-ago]").forEach((el) => {
+      if (el.dateTime) el.textContent = formatAgo(el.dateTime);
+    });
+  };
+  updateAgo();
+  window.setInterval(updateAgo, 60_000);
+
+  const updateCartCount = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("gsd-saved") || "[]");
+      const count = Array.isArray(saved) ? saved.length : 0;
+      document.querySelectorAll<HTMLElement>("[data-cart-count]").forEach((el) => {
+        el.textContent = String(count);
+        el.setAttribute("data-visible", String(count > 0));
+      });
+    } catch {
+      // ignore malformed local storage
+    }
+  };
+  updateCartCount();
+  window.addEventListener("gsd:saved-changed", updateCartCount);
+</script>
+

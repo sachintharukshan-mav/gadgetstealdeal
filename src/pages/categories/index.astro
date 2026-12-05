@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { homeCategories } from "../../data/site";
+---
+
+<BaseLayout
+  title="All GadgetStealDeal Categories"
+  description="Browse all GadgetStealDeal categories for home gadgets, kitchen appliances, floor care, audio and smart home deals."
+>
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>All GadgetStealDeal Categories</h1>
+      <p>All the product categories on our store</p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section" aria-labelledby="all-categories">
+      <h2 id="all-categories" class="sr-only">All GadgetStealDeal Categories</h2>
+      <div class="category-grid">
+        {homeCategories.map((category) => (
+          <a href={`/categories/${category.slug}`}>
+            <span class="name">{category.name}</span>
+            <span class="count figure">{category.count}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { brands, allProducts } from "../../data/site";
+
+export const getStaticPaths = () =>
+  brands.map((brand) => ({ params: { slug: brand.slug }, props: { brand } }));
+
+const { brand } = Astro.props;
+const brandMatches = allProducts.filter((product) =>
+  product.title.toLowerCase().includes(brand.name.toLowerCase()),
+);
+const items = (brandMatches.length ? brandMatches : allProducts).slice(0, 12);
+---
+
+<BaseLayout
+  title={`${brand.name} Deals`}
+  description={`${brand.name} products and deals tracked by GadgetStealDeal.`}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li><a href="/brands">Brands</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li aria-current="page">{brand.name}</li>
+      </ol>
+    </nav>
+
+    <div class="page-intro">
+      <h1>{brand.name}</h1>
+      <p>{brand.description}</p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section" aria-labelledby="brand-products-heading">
+      <div class="section-head section-head--home">
+        <div class="head-left">
+          <h2 id="brand-products-heading">{brand.name} products</h2>
+          <span class="count figure">{brand.count}</span>
+        </div>
+      </div>
+      <div class="product-grid">
+        {items.map((product) => <ProductCard product={product} showPitch />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

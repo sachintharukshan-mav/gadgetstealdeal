@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Login" description="Log in to your GadgetStealDeal account." noindex>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li aria-current="page">Login</li>
+      </ol>
+    </nav>
+
+    <div class="auth-page">
+      <h1>Login to Your Account</h1>
+      <p class="auth-intro">Enter your email and password below to login to your account.</p>
+      <div class="auth-rule"></div>
+
+      <div id="clerk-auth" class="clerk-auth" hidden></div>
+
+      <form class="auth-form" action="/api/auth/login" method="POST" data-auth-form>
+        <div class="field">
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <label class="remember">
+          <input type="checkbox" name="remember" />
+          Remember me
+        </label>
+        <button class="btn btn-primary auth-submit" type="submit">Login to your account</button>
+        <p class="form-note" data-form-message aria-live="polite"></p>
+      </form>
+
+      <div class="auth-bottom">
+        <a href="/account/forgot-password">Forgot your password?</a>
+        <span>New here? <a href="/account/register">Create an account</a></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (async () => {
+      const key = import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY;
+      if (!key) return;
+      const { Clerk } = await import("@clerk/clerk-js");
+      const clerk = new Clerk(key);
+      await clerk.load();
+      if (clerk.user) {
+        location.replace("/account");
+        return;
+      }
+      document.documentElement.dataset.clerkReady = "true";
+      document.querySelector<HTMLElement>("[data-auth-form]")?.setAttribute("hidden", "");
+      document.querySelector<HTMLElement>(".auth-bottom")?.setAttribute("hidden", "");
+      const node = document.getElementById("clerk-auth") as HTMLDivElement | null;
+      if (!node) return;
+      node.hidden = false;
+      clerk.addListener(({ user }) => {
+        if (user) location.replace("/account");
+      });
+      clerk.mountSignIn(node, {
+        fallbackRedirectUrl: "/account",
+        signUpUrl: "/account/register",
+        appearance: {
+          variables: {
+            colorPrimary: "#ff6a13",
+            colorText: "#0f1f3d",
+            colorTextSecondary: "#64748b",
+            colorBackground: "#ffffff",
+            colorInputBackground: "#ffffff",
+            colorInputText: "#334155",
+            borderRadius: "8px",
+            fontFamily: "Sofia Sans, system-ui, sans-serif",
+          },
+        },
+      });
+    })();
+  </script>
+</BaseLayout>

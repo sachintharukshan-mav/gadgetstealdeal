@@ -1,0 +1,27 @@
+---
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = "", label = "GadgetStealDeal home" } = Astro.props;
+---
+
+<a href="/" class:list={["logo", className]} aria-label={label}>
+  <svg
+    class="logo-mark"
+    viewBox="0 0 32 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path
+      d="M18.7 1.6 5.4 21.9c-.8 1.2.1 2.8 1.5 2.8h7.3l-2.6 12.8c-.3 1.4 1.5 2.2 2.4 1.1L29 17.4c.9-1.2 0-2.9-1.5-2.9h-7.8L23 4.4c.4-1.4-1.3-2.5-2.3-1.6l-2 0Z"
+      fill="#FF6A13"
+    />
+    <path
+      d="m18.8 8.7-6.2 9.4h5.1l-1.8 8.9 7.8-12h-5.3l.4-6.3Z"
+      fill="#fff"
+    />
+  </svg>
+  <span class="logo-word">Gadget<span class="accent">StealDeal</span></span>
+</a>

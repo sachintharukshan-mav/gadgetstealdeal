@@ -1,0 +1,31 @@
+---
+import { latestGuides, formatShortDate } from "../data/site";
+---
+
+<section class="wrap section" aria-labelledby="latest-guides-heading">
+  <div class="section-head">
+    <h2 id="latest-guides-heading">Latest guides</h2>
+  </div>
+
+  <div class="guide-list">
+    {latestGuides.map((guide) => {
+      const date = formatShortDate(guide.date);
+      return (
+        <article class="guide-row">
+          <div class="guide-date figure">
+            {date.day}
+            <span class="year">{date.year}</span>
+          </div>
+          <div class="guide-thumb">
+            <img src={guide.image} alt="" width="56" height="56" loading="lazy" />
+          </div>
+          <div class="guide-copy">
+            <h3><a href={`/articles/${guide.slug}`}>{guide.title}</a></h3>
+            <p>{guide.excerpt}</p>
+          </div>
+          <div class="guide-author">{guide.author}</div>
+        </article>
+      );
+    })}
+  </div>
+</section>

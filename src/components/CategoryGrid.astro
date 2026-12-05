@@ -1,0 +1,18 @@
+---
+import { homeCategoryGrid } from "../data/site";
+---
+
+<section class="wrap section" aria-labelledby="category-grid-heading">
+  <div class="section-head">
+    <h2 id="category-grid-heading">Browse by category</h2>
+  </div>
+
+  <div class="category-grid">
+    {homeCategoryGrid.map((category) => (
+      <a href={`/categories/${category.slug}`}>
+        <span class="name">{category.name}</span>
+        <span class="count figure">{category.count}</span>
+      </a>
+    ))}
+  </div>
+</section>

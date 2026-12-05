@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for is not here." noindex>
+  <div class="wrap not-found">
+    <p class="not-found-code">404</p>
+    <h1>That page has moved on</h1>
+    <p>The link may be old, or the product may no longer be tracked. Try the deals feed or search instead.</p>
+    <div class="not-found-actions">
+      <a class="btn btn-primary" href="/">Back to the deals</a>
+      <a class="btn btn-secondary" href="/products">Browse all products</a>
+    </div>
+  </div>
+</BaseLayout>

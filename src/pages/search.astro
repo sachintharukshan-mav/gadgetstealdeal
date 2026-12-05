@@ -1,0 +1,248 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { allProducts, homeCategories, popularGuides } from "../data/site";
+
+const brands = ["Anker", "Baseus", "Ugreen", "Xiaomi", "Roborock", "JBL", "Dreame", "TP-Link"];
+---
+
+<BaseLayout
+  title="Search"
+  description="Search GadgetStealDeal for AliExpress deals on home gadgets and appliances."
+  noindex
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li aria-current="page">Search</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="wrap search-head">
+    <h1>Search results for: <span data-search-query>all products</span></h1>
+    <p><span class="figure" data-search-total>{allProducts.length}</span> results</p>
+    <div class="search-rule"></div>
+  </div>
+
+  <div class="wrap search-body">
+    <section aria-labelledby="search-products-heading">
+      <h2 id="search-products-heading" class="search-label">Products</h2>
+      <div class="search-count-row">
+        <p><b class="figure" data-search-count>{allProducts.length}</b> products</p>
+      </div>
+      <div class="product-grid" data-search-grid></div>
+      <nav class="pagination" data-search-pagination aria-label="Search pagination"></nav>
+      <noscript>
+        <p class="form-note">Search needs JavaScript. Use the category pages to browse the catalogue.</p>
+      </noscript>
+    </section>
+
+    <section class="search-section" aria-labelledby="search-categories-heading">
+      <h2 id="search-categories-heading" class="search-label">Categories</h2>
+      <div class="search-link-grid">
+        {homeCategories.slice(0, 8).map((category) => (
+          <a href={`/categories/${category.slug}`}>{category.name}</a>
+        ))}
+      </div>
+    </section>
+
+    <section class="search-section" aria-labelledby="search-brands-heading">
+      <h2 id="search-brands-heading" class="search-label">Brands</h2>
+      <div class="search-link-grid search-link-grid--brands">
+        {brands.map((brand) => (
+          <a href={`/brands/${brand.toLowerCase()}`}>{brand}</a>
+        ))}
+      </div>
+    </section>
+
+    <section class="search-section" aria-labelledby="search-articles-heading">
+      <h2 id="search-articles-heading" class="search-label">Articles</h2>
+      <div class="search-article-grid">
+        {popularGuides.slice(0, 9).map((guide) => (
+          <a href={`/articles/${guide.slug}`}>
+            <strong>{guide.title}</strong>
+            <span>{guide.excerpt}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (async () => {
+    type SearchProduct = {
+      id: string;
+      slug: string;
+      title: string;
+      image: string;
+      alt: string;
+      price: number | null;
+      listPrice: number | null;
+      discount: number;
+      rating: number;
+      reviewCount: number;
+      badge: "lowest" | "good" | "price-cut" | null;
+      checkedLabel: string;
+      checkedAt: string | null;
+      droppedLabel: string | null;
+      pitch: string;
+      category: string;
+    };
+
+    const rows: any[] = await fetch("/data/catalog.json")
+      .then((response) => response.json() as Promise<any[]>)
+      .catch(() => []);
+    const all: SearchProduct[] = rows.map((row) => ({
+      id: row[0],
+      slug: row[1],
+      title: row[2],
+      image: row[3],
+      alt: row[2],
+      price: row[4],
+      listPrice: row[5],
+      discount: row[6],
+      rating: row[7],
+      reviewCount: row[8],
+      badge: (row[13] as "lowest" | "good" | "price-cut" | null) ?? null,
+      checkedLabel: row[11],
+      checkedAt: row[10],
+      droppedLabel: row[12],
+      pitch: `A ${row[9]} pick from AliExpress, checked for price and seller history.`,
+      category: row[9],
+    }));
+    const grid = document.querySelector<HTMLElement>("[data-search-grid]");
+    const pagination = document.querySelector<HTMLElement>("[data-search-pagination]");
+    const params = new URLSearchParams(location.search);
+    const query = (params.get("q") || "").trim();
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const pageSize = 12;
+    let page = Math.max(1, Number(params.get("page") || 1) || 1);
+
+    const escapeHtml = (value: string) =>
+      value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char] || char);
+    const currencyConfig = JSON.parse(
+      document.getElementById("currency-config")?.textContent || "{}",
+    ) as {
+      default?: string;
+      rates?: Record<string, number>;
+      currencies?: Array<{ code: string; locale: string; decimals: number }>;
+    };
+    const localMoney = (value: number) => {
+      const code = document.documentElement.dataset.currency || currencyConfig.default || "USD";
+      const currency = currencyConfig.currencies?.find((item) => item.code === code);
+      if (!currency) {
+        return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
+      }
+      const rate = currencyConfig.rates?.[code] ?? 1;
+      return new Intl.NumberFormat(currency.locale, {
+        style: "currency",
+        currency: currency.code,
+        minimumFractionDigits: currency.decimals,
+        maximumFractionDigits: currency.decimals,
+      }).format(value * rate);
+    };
+    const money = (value: number | null) =>
+      value == null ? "Check price" : ((window as any).gsdCurrency?.format(value) ?? localMoney(value));
+    const compactNumber = (value: number) =>
+      value >= 1000 ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(value);
+    const matches = all.filter((item) => {
+      if (!terms.length) return true;
+      const text = `${item.title} ${item.pitch} ${item.category}`.toLowerCase();
+      return terms.every((term) => text.includes(term));
+    });
+    const totalPages = Math.max(1, Math.ceil(matches.length / pageSize));
+    page = Math.min(page, totalPages);
+
+    const starPath =
+      "M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z";
+    const halfPath =
+      "M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4V6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z";
+    const emptyPath =
+      "M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z";
+    const star = (path: string) =>
+      `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg>`;
+    const stars = (rating: number) => {
+      const full = Math.max(0, Math.min(5, Math.floor(rating)));
+      const half = rating - full >= 0.25 && full < 5;
+      const empty = Math.max(0, 5 - full - (half ? 1 : 0));
+      return `<span class="stars" aria-label="${rating} out of 5 stars">${star(starPath).repeat(full)}${half ? star(halfPath) : ""}${star(emptyPath).repeat(empty)}</span>`;
+    };
+    const card = (item: SearchProduct) => {
+      const details = `/products/${encodeURIComponent(item.slug)}`;
+      const buy = item.price == null ? "Check price on AliExpress" : `${money(item.price)} at AliExpress`;
+      const verdict =
+        item.badge === "lowest"
+          ? `<span class="verdict"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 10M15 8v7H8"/></svg>Lowest we've seen</span>`
+          : item.badge === "good"
+            ? `<span class="verdict"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Good price</span>`
+            : "";
+      return `<article class="product-card">
+        <div class="product-media">
+          <a href="${details}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" width="800" height="800" loading="lazy" decoding="async"></a>
+          ${item.discount > 0 ? `<span class="discount-badge"><span class="tri" aria-hidden="true"></span>${item.discount}%<small>off</small></span>` : ""}
+        </div>
+        <div class="product-card-body">
+          <h3 class="product-card-title"><a href="${details}">${escapeHtml(item.title)}</a></h3>
+          <div class="product-meta">
+            ${verdict}<span>AliExpress</span>
+            ${item.droppedLabel ? `<span class="drop">Dropped ${escapeHtml(item.droppedLabel)}</span>` : `<span class="clock"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>Checked ${item.checkedAt ? `<time datetime="${escapeHtml(item.checkedAt)}">${escapeHtml(item.checkedLabel)}</time>` : escapeHtml(item.checkedLabel)}</span>`}
+          </div>
+          <div class="rating-row">${stars(item.rating)}<span class="rating" title="AliExpress seller score">${item.rating.toFixed(1)} (${compactNumber(item.reviewCount)})</span><span>seller score</span></div>
+          <p class="product-pitch">${escapeHtml(item.pitch)}</p>
+          ${item.listPrice != null ? `<p class="product-list-price">List price <s>${money(item.listPrice)}</s></p>` : ""}
+          <div class="product-actions">
+            <a class="btn btn-primary btn-card" href="/go/${encodeURIComponent(item.id)}" rel="nofollow sponsored" target="_blank">${buy}</a>
+            <a class="btn btn-secondary btn-card" href="${details}">Details <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+      </article>`;
+    };
+
+    const render = () => {
+      if (!grid) return;
+      const start = (page - 1) * pageSize;
+      const items = matches.slice(start, start + pageSize);
+      grid.innerHTML = items.map(card).join("");
+      const q = document.querySelector("[data-search-query]");
+      if (q) q.textContent = query || "all products";
+      document.querySelectorAll<HTMLElement>("[data-search-count], [data-search-total]").forEach((el) => {
+        el.textContent = String(matches.length);
+      });
+      if (!pagination) return;
+      const links: string[] = [];
+      const addPage = (n: number) =>
+        links.push(
+          `<a href="?${new URLSearchParams({ ...(query ? { q: query } : {}), page: String(n) }).toString()}" data-page="${n}" ${n === page ? 'class="is-active" aria-current="page"' : ""}>${n}</a>`,
+        );
+      const first = Math.max(1, Math.min(page - 2, totalPages - 4));
+      const last = Math.min(totalPages, first + 4);
+      for (let n = first; n <= last; n++) addPage(n);
+      if (page < totalPages) {
+        links.push(`<a class="page-next" href="?${new URLSearchParams({ ...(query ? { q: query } : {}), page: String(page + 1) }).toString()}" data-page="${page + 1}">Next</a>`);
+      }
+      pagination.innerHTML = links.join("");
+    };
+
+    pagination?.addEventListener("click", (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("[data-page]");
+      if (!link) return;
+      event.preventDefault();
+      page = Number(link.dataset.page || 1);
+      const next = new URL(location.href);
+      if (query) next.searchParams.set("q", query);
+      if (page > 1) next.searchParams.set("page", String(page));
+      else next.searchParams.delete("page");
+      history.replaceState(null, "", next);
+      render();
+      document.querySelector("[data-search-count]")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    window.addEventListener("gsd:currency-changed", () => render());
+    window.addEventListener("load", () => render());
+    setTimeout(() => render(), 300);
+    render();
+    })();
+  </script>
+</BaseLayout>

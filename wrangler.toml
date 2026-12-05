@@ -1,0 +1,15 @@
+name = "gadgetstealdeal"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+# Create these in the Cloudflare dashboard, then fill in the IDs.
+[[d1_databases]]
+binding = "DB"
+database_name = "gadgetstealdeal"
+database_id = "289ac594-905e-4d22-811d-2d4b9b9572eb"
+
+[vars]
+SITE_URL = "https://gadgetstealdeal.com"
+MARKET_COUNTRY = "US"
+MARKET_CURRENCY = "USD"

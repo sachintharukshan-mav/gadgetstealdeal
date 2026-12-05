@@ -1,0 +1,46 @@
+---
+interface Props {
+  current: number;
+  total: number;
+  base: string;
+}
+const { current, total, base } = Astro.props;
+const hrefFor = (page: number) => (page === 1 ? base : `${base}/page/${page}`);
+
+const visible = new Set<number>();
+if (total <= 12) {
+  for (let page = 1; page <= total; page++) visible.add(page);
+} else {
+  visible.add(1);
+  visible.add(total);
+  for (let page = Math.max(2, current - 2); page <= Math.min(total - 1, current + 2); page++) {
+    visible.add(page);
+  }
+  if (current <= 5) for (let page = 1; page <= 6; page++) visible.add(page);
+  if (current >= total - 4) for (let page = total - 5; page <= total; page++) visible.add(page);
+}
+const sorted = [...visible].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
+const links: (number | "…")[] = [];
+for (let index = 0; index < sorted.length; index++) {
+  const page = sorted[index];
+  if (index > 0 && page - sorted[index - 1] > 1) links.push("…");
+  links.push(page);
+}
+---
+
+<nav class="pagination" aria-label="Pagination">
+  {links.map((item) =>
+    item === "…" ? (
+      <span class="page-gap">…</span>
+    ) : (
+      <a
+        href={hrefFor(item)}
+        class:list={{ "is-active": item === current }}
+        aria-current={item === current ? "page" : undefined}
+      >
+        {item}
+      </a>
+    ),
+  )}
+  {current < total && <a class="page-next" href={hrefFor(current + 1)}>Next</a>}
+</nav>
