@@ -61,9 +61,9 @@ const itemListSchema = {
                   <span class="price-drop-pct">−{(product.lastDropPct ?? 0).toFixed(0)}%</span>
                   <span class="price-drop-prices">
                     {product.previousPrice != null && (
-                      <s>{formatMoney(product.previousPrice)}</s>
+                      <s data-price-usd={product.previousPrice}>{formatMoney(product.previousPrice)}</s>
                     )}
-                    <strong>{formatMoney(product.price)}</strong>
+                    <strong data-price-usd={product.price}>{formatMoney(product.price)}</strong>
                   </span>
                 </div>
                 <ProductCard product={product} showOrders />
