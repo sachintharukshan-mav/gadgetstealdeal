@@ -5,8 +5,8 @@ An Astro storefront for AliExpress affiliate deals, built to match the layout an
 ## Current status
 
 - Live preview: **https://gadgetstealdeal.pages.dev**
-- **2,729 real AliExpress products** in the live catalogue (2,729 active rows in D1)
-- **3,444 static pages** built from the live catalogue
+- **2,905 real AliExpress products** in the live catalogue (2,905 active rows in D1, 469 verified drops)
+- **3,661 static pages** built from the live catalogue (3,654 sitemap URLs)
 - **24 categories**, including Car & Auto Gadgets (400), Gaming & Controllers (229), Kitchen Gadgets (210), Home Office & Desk (190), TV & Audio (179), Smart Home & Lighting (161), Baby & Kids (153), Cleaning & Organization (108), Air & Climate (94), Outdoor & Patio (88), Fitness & Wellness (87), Toys & Hobby (78), Pet Tech (78), Projectors (69), Security Cameras (66), E-Readers (40) and Air Fryers (9)
 - **Real price tracking**: D1 stores every price check; the catalogue carries lowest-ever, 30-day low, tracked average, previous price and last-drop fields
 - **Honest drop labels**: `Lowest we've seen` only after 7 days / 4 checks; `Good price` at 10% below the tracked average or within 3% of the 30-day low; `Dropped [date]` at 3%+ below the previous tracked price
@@ -53,8 +53,12 @@ An Astro storefront for AliExpress affiliate deals, built to match the layout an
 
 ```bash
 npm install
+node scripts/export-catalog.mjs   # requires CF_* values in .env
 npm run dev
 ```
+
+`src/data/catalog.json` is generated from the active D1 rows and is not committed.
+The 6-hour workflow regenerates it before every build.
 
 The site runs at `http://127.0.0.1:4321`.
 
