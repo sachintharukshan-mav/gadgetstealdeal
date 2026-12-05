@@ -65,11 +65,11 @@ export const computePriceSignals = ({ price, previous, aggregate, now = new Date
 
   const dropIsRecent = lastDropAt && daysSince(lastDropAt, now) <= 14;
   const dropIsActive =
-    Boolean(dropIsRecent) &&
+    Boolean(lastDropAt) &&
     Number.isFinite(lastDropFromPrice) &&
     hasPrice &&
     current < lastDropFromPrice;
-  const droppedLabel = dropIsActive ? shortDate(lastDropAt) : null;
+  const droppedLabel = dropIsActive && dropIsRecent ? shortDate(lastDropAt) : null;
 
   const points = Number(aggregate?.history_points ?? 0) + (hasPrice ? 1 : 0);
   const firstSeen = aggregate?.first_seen ?? now;

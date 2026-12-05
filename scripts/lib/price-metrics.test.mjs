@@ -104,6 +104,7 @@ test("an old drop is kept as history but not shown as recent", () => {
   assert.equal(result.droppedLabel, null);
   assert.equal(result.lastDropAt, daysAgo(20));
   assert.equal(result.lastDropPct, 16.67);
+  assert.equal(result.previousPrice, 60);
 });
 
 test("relative date labels", () => {
