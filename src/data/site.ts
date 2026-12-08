@@ -870,8 +870,9 @@ if (liveProducts.length) {
   }
 }
 
-const orderCount = (product: Product): number =>
-  product.recentOrders ?? product.reviewCount ?? 0;
+function orderCount(product: Product): number {
+  return product.recentOrders ?? product.reviewCount ?? 0;
+}
 
 const byOrders = (a: Product, b: Product) =>
   orderCount(b) - orderCount(a) || b.rating - a.rating;
@@ -898,7 +899,7 @@ const diversify = (items: Product[], limit: number, maxPerCategory: number): Pro
   return picked;
 };
 
-const dollarSaving = (product: Product) => {
+function dollarSaving(product: Product) {
   if (product.previousPrice != null && product.price != null) {
     return Math.max(0, product.previousPrice - product.price);
   }
@@ -906,9 +907,9 @@ const dollarSaving = (product: Product) => {
     return Math.max(0, product.listPrice - product.price);
   }
   return 0;
-};
+}
 
-const dealScore = (product: Product) => {
+function dealScore(product: Product) {
   const verifiedDrop = Number(product.lastDropPct ?? 0);
   const listDiscount = Number(product.discount ?? 0);
   const price = Number(product.price ?? 0);
