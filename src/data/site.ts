@@ -824,6 +824,11 @@ if (liveProducts.length) {
     .sort()
     .at(-1);
   if (latestCheck) site.lastCheckedAt = latestCheck;
+  site.priceDrops7d = liveProducts.filter((product) => {
+    if (!product.lastDropAt || (product.lastDropPct ?? 0) <= 0) return false;
+    const age = Date.now() - new Date(product.lastDropAt).getTime();
+    return age >= 0 && age <= 7 * 86_400_000;
+  }).length;
   for (const category of homeCategories) {
     const matches = liveProducts.filter((product) => product.categorySlug === category.slug);
     if (matches.length > 0) {
@@ -861,13 +866,27 @@ const diversify = (items: Product[], limit: number, maxPerCategory: number): Pro
   return picked;
 };
 
+const dollarSaving = (product: Product) => {
+  if (product.previousPrice != null && product.price != null) {
+    return Math.max(0, product.previousPrice - product.price);
+  }
+  if (product.listPrice != null && product.price != null) {
+    return Math.max(0, product.listPrice - product.price);
+  }
+  return 0;
+};
+
 const dealScore = (product: Product) => {
   const verifiedDrop = Number(product.lastDropPct ?? 0);
   const listDiscount = Number(product.discount ?? 0);
+  const price = Number(product.price ?? 0);
+  const saving = dollarSaving(product);
+  // Weight verified drops and real $ savings so higher-commission items surface.
   return (
-    (verifiedDrop > 0 ? verifiedDrop * 2.2 : listDiscount * 0.35) *
+    (verifiedDrop > 0 ? verifiedDrop * 1.6 : listDiscount * 0.25) *
     Math.log10(orderCount(product) + 10) *
-    (product.rating / 5)
+    (product.rating / 5) *
+    (1 + Math.log10(price + 10) * 0.45 + Math.min(saving, 120) / 35)
   );
 };
 
@@ -897,7 +916,17 @@ export const priceDrops = [...products]
     const age = Date.now() - new Date(product.lastDropAt).getTime();
     return age >= 0 && age <= 30 * 86_400_000;
   })
-  .sort((a, b) => (b.lastDropPct ?? 0) - (a.lastDropPct ?? 0));
+  .sort((a, b) => {
+    const savingDiff = dollarSaving(b) - dollarSaving(a);
+    if (savingDiff !== 0) return savingDiff;
+    return (b.lastDropPct ?? 0) - (a.lastDropPct ?? 0);
+  });
+
+export const priceDropsByPercent = [...priceDrops].sort(
+  (a, b) => (b.lastDropPct ?? 0) - (a.lastDropPct ?? 0) || dollarSaving(b) - dollarSaving(a),
+);
+
+// (drop window counts computed live after catalog load)
 
 const hotIds = new Set<string>();
 for (const category of homeCategories) {

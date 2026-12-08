@@ -3845,15 +3845,54 @@ button {
   min-width: 0;
 }
 
+.drop-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+.drop-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: 999px;
+  background: #fff;
+  color: rgb(var(--text));
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.drop-tab .figure {
+  color: rgb(var(--muted));
+  font-weight: 500;
+}
+.drop-tab.is-active {
+  border-color: #111;
+  background: #111;
+  color: #fff;
+}
+.drop-tab.is-active .figure { color: #d6d9de; }
+.drop-view[hidden] { display: none !important; }
+
 .price-drop-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  flex-wrap: wrap;
   margin-bottom: 0.5rem;
   padding: 0.5rem 0.625rem;
   border-radius: 8px;
   background: #fff7f1;
+}
+.price-drop-saving {
+  margin-left: auto;
+  color: #b45309;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .price-drop-pct {
@@ -4729,6 +4768,54 @@ button {
   margin-top: 0.875rem;
   padding-right: 3.5rem;
   overflow: hidden;
+}
+
+.share-copy {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(var(--blue));
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.mobile-buy-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 45;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(var(--line));
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 -8px 24px rgba(0,0,0,0.06);
+  transform: translateY(110%);
+  transition: transform 180ms ease;
+}
+.mobile-buy-bar.is-visible { transform: translateY(0); }
+.mobile-buy-copy { min-width: 0; }
+.mobile-buy-copy strong {
+  display: block;
+  color: rgb(var(--title));
+  font-size: 1.125rem;
+  line-height: 1.1;
+}
+.mobile-buy-copy span {
+  display: block;
+  color: rgb(var(--muted));
+  font-size: 0.75rem;
+}
+.mobile-buy-bar .btn { white-space: nowrap; min-height: 42px; }
+@media (max-width: 800px) {
+  .mobile-buy-bar { display: flex; }
+  body { padding-bottom: 76px; }
 }
 
 .price-stub {

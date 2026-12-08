@@ -8,11 +8,14 @@ interface Props {
   showPitch?: boolean;
   rank?: number;
   showOrders?: boolean;
+  placement?: string;
 }
-const { product, showPitch = false, rank, showOrders = false } = Astro.props;
+const { product, showPitch = false, rank, showOrders = false, placement = "card" } = Astro.props;
 const detailsHref = `/products/${product.slug}`;
 const compactNumber = (value: number) =>
-  value >= 1000 ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(value);---
+  value >= 1000 ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(value);
+const goHref = `/go/${product.id}?p=${encodeURIComponent(placement)}`;
+---
 
 <article class="product-card">
   <div class="product-media">
@@ -92,7 +95,7 @@ const compactNumber = (value: number) =>
     )}
 
     <div class="product-actions">
-      <a class="btn btn-primary btn-card" href={`/go/${product.id}`} rel="nofollow sponsored" target="_blank">
+      <a class="btn btn-primary btn-card" href={goHref} rel="nofollow sponsored" target="_blank" data-gsd-go={placement}>
         {product.price == null ? (
           "Check price on AliExpress"
         ) : (

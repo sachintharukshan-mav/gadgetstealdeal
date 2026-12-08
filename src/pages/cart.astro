@@ -97,7 +97,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             </div>
             <div class="cart-item-actions">
               <button type="button" class="cart-remove" data-remove="${escapeHtml(item.id)}">Remove</button>
-              <a class="btn btn-primary" href="/go/${encodeURIComponent(item.id)}" target="_blank" rel="nofollow sponsored">View deal</a>
+              <a class="btn btn-primary" href="/go/${encodeURIComponent(item.id)}?p=cart" target="_blank" rel="nofollow sponsored" data-gsd-go="cart">View deal</a>
             </div>
           </article>`;
         })

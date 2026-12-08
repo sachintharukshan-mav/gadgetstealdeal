@@ -17,47 +17,77 @@ const isAllowed = (value: string) => {
   }
 };
 
+const safeRedirect = (value: string) => {
+  try {
+    const url = new URL(value, "https://gadgetstealdeal.pages.dev");
+    if (!url.pathname.startsWith("/") || url.pathname.startsWith("//")) return "/price-drops/";
+    return `${url.pathname}${url.search}`;
+  } catch {
+    return "/price-drops/";
+  }
+};
+
 export const onRequestGet = async (context: { params: { id?: string }; env: Env; request: Request; waitUntil: (p: Promise<unknown>) => void }) => {
   const id = context.params.id;
-  if (!id) return new Response("Not found", { status: 404 });
+  const requestUrl = new URL(context.request.url);
+  const placement = requestUrl.searchParams.get("p")?.slice(0, 40) ?? "";
+  const campaign = requestUrl.searchParams.get("src")?.slice(0, 40) ?? "";
+  const fallback = safeRedirect(requestUrl.searchParams.get("fallback") || "/price-drops/");
+
+  if (!id) return Response.redirect(new URL(fallback, requestUrl.origin).toString(), 302);
 
   if (!context.env.DB) {
     return new Response("Affiliate redirect is not configured yet.", { status: 503 });
   }
 
-  let row: { affiliate_url: string | null; ali_express_url: string | null } | null = null;
+  let row: { affiliate_url: string | null; ali_express_url: string | null; category_slug: string | null; slug: string | null } | null = null;
   try {
     row = await context.env.DB.prepare(
-      "SELECT affiliate_url, ali_express_url FROM products WHERE id = ? AND status = 'active'",
+      "SELECT affiliate_url, ali_express_url, category_slug, slug FROM products WHERE id = ?",
     )
       .bind(id)
-      .first<{ affiliate_url: string | null; ali_express_url: string | null }>();
+      .first<{ affiliate_url: string | null; ali_express_url: string | null; category_slug: string | null; slug: string | null }>();
   } catch {
     return new Response("Product database is not ready.", { status: 503 });
   }
 
-  if (!row) return new Response("Product not found", { status: 404 });
-
-  const rawTarget = row.affiliate_url || row.ali_express_url;
-  if (!rawTarget || !isAllowed(rawTarget)) {
-    return new Response("No valid affiliate link for this product.", { status: 404 });
-  }
-  const targetUrl = new URL(rawTarget);
-  if (targetUrl.protocol === "http:") targetUrl.protocol = "https:";
-  const target = targetUrl.toString();
-
+  const rawTarget = row?.affiliate_url || row?.ali_express_url || null;
   const country = context.request.headers.get("cf-ipcountry") ?? "";
+  const referrer = context.request.headers.get("referer")?.slice(0, 500) ?? "";
+
   context.waitUntil(
-    context.env.DB.prepare("INSERT INTO clicks (product_id, country, referrer) VALUES (?, ?, ?)")
-      .bind(id, country, context.request.headers.get("referer")?.slice(0, 500) ?? "")
-      .run()
-      .catch(() => undefined),
+    (async () => {
+      try {
+        await context.env.DB!.prepare(
+          "INSERT INTO clicks (product_id, country, referrer, placement, campaign) VALUES (?, ?, ?, ?, ?)",
+        )
+          .bind(id, country, referrer, placement, campaign)
+          .run();
+      } catch {
+        try {
+          await context.env.DB!.prepare(
+            "INSERT INTO clicks (product_id, country, referrer) VALUES (?, ?, ?)",
+          )
+            .bind(id, country, referrer)
+            .run();
+        } catch {
+          // never block a click
+        }
+      }
+    })(),
   );
 
+  if (!row || !rawTarget || !isAllowed(rawTarget)) {
+    const destination = row?.category_slug ? `/categories/${row.category_slug}/` : fallback;
+    return Response.redirect(new URL(destination, requestUrl.origin).toString(), 302);
+  }
+
+  const targetUrl = new URL(rawTarget);
+  if (targetUrl.protocol === "http:") targetUrl.protocol = "https:";
   return new Response(null, {
     status: 302,
     headers: {
-      Location: target,
+      Location: targetUrl.toString(),
       "Cache-Control": "no-store",
       "Referrer-Policy": "no-referrer-when-downgrade",
     },

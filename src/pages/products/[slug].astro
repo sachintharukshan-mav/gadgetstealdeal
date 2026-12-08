@@ -68,6 +68,10 @@ const checkedTime = checkedStamp.toLocaleTimeString("en-GB", {
   minute: "2-digit",
   timeZone: "UTC",
 });
+const shareUrl = new URL(`/products/${product.slug}/`, Astro.site ?? "https://gadgetstealdeal.com").toString();
+const shareText = `${product.shortTitle} — ${product.price != null ? formatMoney(product.price) : "price checked"} on AliExpress.`;
+const shareEncodedUrl = encodeURIComponent(shareUrl);
+const shareEncodedText = encodeURIComponent(shareText);
 const highlights = [
   product.pitch,
   `${product.category} pick with a ${product.rating.toFixed(1)}/5 seller score and ${product.reviewCount.toLocaleString("en-US")} recent orders.`,
@@ -200,9 +204,10 @@ const breadcrumbSchema = {
         </div>
         <a
           class="btn btn-primary price-buy"
-          href={`/go/${product.id}`}
+          href={`/go/${product.id}?p=product`}
           target="_blank"
           rel="nofollow sponsored"
+          data-gsd-go="product"
         >
           <span data-price-usd={product.price}>{formatMoney(product.price)}</span> at AliExpress
           <span class="price-stub" aria-hidden="true">›</span>
@@ -269,9 +274,10 @@ const breadcrumbSchema = {
             </button>
             <a
               class="btn btn-secondary"
-              href={`/go/${product.id}`}
+              href={`/go/${product.id}?p=product-offer`}
               target="_blank"
               rel="nofollow sponsored"
+              data-gsd-go="product-offer"
             >
               Buy now
             </a>
@@ -293,7 +299,7 @@ const breadcrumbSchema = {
           </div>
           <div class="review-copy">
             <p>{product.reviewCount.toLocaleString("en-US")} recent orders on AliExpress · seller score {sellerScore}%</p>
-            <a href={`/go/${product.id}`} target="_blank" rel="nofollow sponsored">See it on AliExpress ›</a>
+            <a href={`/go/${product.id}?p=product-review`} target="_blank" rel="nofollow sponsored" data-gsd-go="product-review">See it on AliExpress ›</a>
           </div>
         </div>
         <div class="review-row">
@@ -345,14 +351,15 @@ const breadcrumbSchema = {
         </div>
       </section>
 
-      <div class="share-row">
+      <div class="share-row" data-share-row data-share-url={shareUrl} data-share-title={product.shortTitle} data-share-text={shareText}>
         <strong>Pass it on</strong>
-        <a href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://x.com/intent/post" target="_blank" rel="noopener">X</a>
-        <a href="https://www.reddit.com/submit" target="_blank" rel="noopener">Reddit</a>
-        <a href="https://pinterest.com/pin/create/button/" target="_blank" rel="noopener">Pinterest</a>
-        <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:?subject=Deal">Email</a>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareEncodedUrl}`} target="_blank" rel="noopener">Facebook</a>
+        <a href={`https://x.com/intent/post?text=${shareEncodedText}&url=${shareEncodedUrl}`} target="_blank" rel="noopener">X</a>
+        <a href={`https://www.reddit.com/submit?url=${shareEncodedUrl}&title=${encodeURIComponent(product.shortTitle)}`} target="_blank" rel="noopener">Reddit</a>
+        <a href={`https://pinterest.com/pin/create/button/?url=${shareEncodedUrl}&media=${encodeURIComponent(product.image)}&description=${shareEncodedText}`} target="_blank" rel="noopener">Pinterest</a>
+        <a href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={`mailto:?subject=${encodeURIComponent(`Deal: ${product.shortTitle}`)}&body=${encodeURIComponent(`${shareText}\n\n${shareUrl}`)}`}>Email</a>
+        <button type="button" class="share-copy" data-share-copy>Copy link</button>
       </div>
 
       <div class="product-description">
@@ -366,7 +373,7 @@ const breadcrumbSchema = {
             <strong>{product.shortTitle}</strong>
           </div>
           <p class="inline-price" data-price-usd={product.price}>{formatMoney(product.price)}</p>
-          <a class="btn btn-primary" href={`/go/${product.id}`} target="_blank" rel="nofollow sponsored">
+          <a class="btn btn-primary" href={`/go/${product.id}?p=product-inline`} target="_blank" rel="nofollow sponsored" data-gsd-go="product-inline">
             <span data-price-usd={product.price}>{formatMoney(product.price)}</span> at AliExpress
             <span class="price-stub" aria-hidden="true">›</span>
           </a>
@@ -375,12 +382,22 @@ const breadcrumbSchema = {
     </div>
   </div>
 
+  <div class="mobile-buy-bar" data-mobile-buy-bar>
+    <div class="mobile-buy-copy">
+      <strong data-price-usd={product.price}>{formatMoney(product.price)}</strong>
+      <span>{product.droppedLabel ? `Dropped ${product.droppedLabel}` : `Checked ${checkedDate}`}</span>
+    </div>
+    <a class="btn btn-primary" href={`/go/${product.id}?p=product-sticky`} target="_blank" rel="nofollow sponsored" data-gsd-go="product-sticky">
+      Check price <span aria-hidden="true">›</span>
+    </a>
+  </div>
+
   <section class="wrap section related" aria-labelledby="related-heading">
     <div class="section-head section-head--home">
       <h2 id="related-heading">You might also like...</h2>
     </div>
     <div class="product-grid">
-      {related.map((item) => <ProductCard product={item} showPitch />)}
+      {related.map((item) => <ProductCard product={item} showPitch placement="related" />)}
     </div>
   </section>
 
@@ -412,5 +429,35 @@ const breadcrumbSchema = {
         button.classList.add("is-active");
       });
     });
+
+    const shareRow = document.querySelector<HTMLElement>("[data-share-row]");
+    const copyBtn = document.querySelector<HTMLButtonElement>("[data-share-copy]");
+    copyBtn?.addEventListener("click", async () => {
+      const url = shareRow?.dataset.shareUrl || location.href;
+      const title = shareRow?.dataset.shareTitle || document.title;
+      const text = shareRow?.dataset.shareText || title;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch {
+          // fall back to copy
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        copyBtn.textContent = "Link copied";
+        setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1600);
+      } catch {
+        window.prompt("Copy this link:", url);
+      }
+    });
+
+    const buyBar = document.querySelector<HTMLElement>("[data-mobile-buy-bar]");
+    const mainBuy = document.querySelector<HTMLElement>(".price-buy");
+    if (buyBar && mainBuy && "IntersectionObserver" in window) {
+      const toggle = (visible: boolean) => buyBar.classList.toggle("is-visible", !visible);
+      new IntersectionObserver((entries) => toggle(entries[0]?.isIntersecting ?? false), { threshold: 0.15 }).observe(mainBuy);
+    }
   </script>
 </BaseLayout>

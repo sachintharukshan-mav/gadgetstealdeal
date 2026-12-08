@@ -83,9 +83,10 @@ const product = heroProduct;
       <div class="hero-actions">
         <a
           class="btn btn-primary"
-          href={`/go/${product.id}`}
+          href={`/go/${product.id}?p=hero`}
           target="_blank"
           rel="nofollow sponsored"
+          data-gsd-go="hero"
         >
           <span data-price-usd={product.price}>{formatMoney(product.price)}</span> at AliExpress
           <span class="stub-arrow" aria-hidden="true">›</span>

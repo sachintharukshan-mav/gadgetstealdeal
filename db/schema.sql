@@ -158,10 +158,13 @@ CREATE TABLE IF NOT EXISTS clicks (
   user_id TEXT,
   country TEXT,
   referrer TEXT,
+  placement TEXT,
+  campaign TEXT,
   clicked_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_clicks_product ON clicks(product_id, clicked_at);
+CREATE INDEX IF NOT EXISTS idx_clicks_placement ON clicks(placement, clicked_at);
 
 CREATE TABLE IF NOT EXISTS homepage_sections (
   id TEXT PRIMARY KEY,

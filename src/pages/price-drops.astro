@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { priceDrops, site, formatMoney } from "../data/site";
+import { priceDrops, priceDropsByPercent, site, formatMoney } from "../data/site";
 
 const checkedDate = new Date(site.lastCheckedAt).toLocaleDateString("en-GB", {
   day: "numeric",
@@ -9,7 +9,10 @@ const checkedDate = new Date(site.lastCheckedAt).toLocaleDateString("en-GB", {
   year: "numeric",
   timeZone: "UTC",
 });
-const shownDrops = priceDrops.slice(0, 100);
+const bySaving = priceDrops.slice(0, 100);
+const byPercent = priceDropsByPercent.slice(0, 100);
+const byUnder25 = priceDrops.filter((p) => (p.price ?? Infinity) < 25).slice(0, 100);
+const byOver100 = priceDrops.filter((p) => (p.price ?? 0) >= 100).slice(0, 100);
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -24,6 +27,12 @@ const itemListSchema = {
     name: product.title,
   })),
 };
+const views = [
+  { key: "saving", label: "Biggest $ savings", items: bySaving },
+  { key: "percent", label: "Biggest % drops", items: byPercent },
+  { key: "under25", label: "Under $25", items: byUnder25 },
+  { key: "over100", label: "$100+ deals", items: byOver100 },
+];
 ---
 
 <BaseLayout
@@ -51,25 +60,50 @@ const itemListSchema = {
       {priceDrops.length > 0 ? (
         <>
           <p class="price-drops-meta">
-            Last checked {checkedDate}. Showing the {shownDrops.length} largest drops of{" "}
-            {priceDrops.length} from the last 30 days.
+            Last checked {checkedDate}. Showing the largest verified drops of{" "}
+            {priceDrops.length} from the last 30 days. Default view ranks by real dollar savings.
           </p>
-          <div class="product-grid">
-            {shownDrops.map((product) => (
-              <div class="price-drop-item">
-                <div class="price-drop-summary">
-                  <span class="price-drop-pct">−{(product.lastDropPct ?? 0).toFixed(0)}%</span>
-                  <span class="price-drop-prices">
-                    {product.previousPrice != null && (
-                      <s data-price-usd={product.previousPrice}>{formatMoney(product.previousPrice)}</s>
-                    )}
-                    <strong data-price-usd={product.price}>{formatMoney(product.price)}</strong>
-                  </span>
-                </div>
-                <ProductCard product={product} showOrders />
-              </div>
+          <div class="drop-tabs" role="tablist" aria-label="Price drop views">
+            {views.map((view, index) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={["drop-tab", { "is-active": index === 0 }]}
+                aria-selected={index === 0 ? "true" : "false"}
+                data-drop-tab={view.key}
+              >
+                {view.label}
+                <span class="figure">{view.items.length}</span>
+              </button>
             ))}
           </div>
+
+          {views.map((view, index) => (
+            <div class:list={["drop-view", { "is-active": index === 0 }]} data-drop-view={view.key} hidden={index !== 0}>
+              <div class="product-grid">
+                {view.items.map((product) => {
+                  const saving = product.previousPrice != null && product.price != null
+                    ? Math.max(0, product.previousPrice - product.price)
+                    : 0;
+                  return (
+                    <div class="price-drop-item">
+                      <div class="price-drop-summary">
+                        <span class="price-drop-pct">−{(product.lastDropPct ?? 0).toFixed(0)}%</span>
+                        <span class="price-drop-prices">
+                          {product.previousPrice != null && (
+                            <s data-price-usd={product.previousPrice}>{formatMoney(product.previousPrice)}</s>
+                          )}
+                          <strong data-price-usd={product.price}>{formatMoney(product.price)}</strong>
+                        </span>
+                        {saving > 0 && <span class="price-drop-saving">Save <span data-price-usd={saving}>{formatMoney(saving)}</span></span>}
+                      </div>
+                      <ProductCard product={product} showOrders placement="price-drops" />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </>
       ) : (
         <div class="price-drops-empty">
@@ -98,4 +132,24 @@ const itemListSchema = {
       </div>
     </section>
   </div>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-drop-tab]"));
+    const views = Array.from(document.querySelectorAll<HTMLElement>("[data-drop-view]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.dropTab;
+        tabs.forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        views.forEach((view) => {
+          const active = view.dataset.dropView === key;
+          view.hidden = !active;
+          view.classList.toggle("is-active", active);
+        });
+      });
+    });
+  </script>
 </BaseLayout>

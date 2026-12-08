@@ -240,9 +240,10 @@ const faqSchema = content
                     </div>
                     <a
                       class="btn btn-primary"
-                      href={`/go/${product.id}`}
+                      href={`/go/${product.id}?p=guide`}
                       target="_blank"
                       rel="nofollow sponsored"
+                      data-gsd-go="guide"
                     >
                       View deal
                     </a>
@@ -272,9 +273,10 @@ const faqSchema = content
                           </div>
                           <a
                             class="btn btn-primary"
-                            href={`/go/${product.id}`}
+                            href={`/go/${product.id}?p=guide`}
                             target="_blank"
                             rel="nofollow sponsored"
+                            data-gsd-go="guide"
                           >
                             View deal
                           </a>
@@ -298,12 +300,12 @@ const faqSchema = content
 
         <div class="share-row">
           <strong>Pass this on</strong>
-          <a href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://x.com/intent/post" target="_blank" rel="noopener">X</a>
-          <a href="https://www.reddit.com/submit" target="_blank" rel="noopener">Reddit</a>
-          <a href="https://pinterest.com/pin/create/button/" target="_blank" rel="noopener">Pinterest</a>
-          <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="mailto:?subject=Guide">Email</a>
+          <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(Astro.url.toString())}`} target="_blank" rel="noopener">Facebook</a>
+          <a href={`https://x.com/intent/post?text=${encodeURIComponent(guide.title)}&url=${encodeURIComponent(Astro.url.toString())}`} target="_blank" rel="noopener">X</a>
+          <a href={`https://www.reddit.com/submit?url=${encodeURIComponent(Astro.url.toString())}&title=${encodeURIComponent(guide.title)}`} target="_blank" rel="noopener">Reddit</a>
+          <a href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(Astro.url.toString())}&media=${encodeURIComponent(new URL(guide.image, Astro.site ?? "https://gadgetstealdeal.com").toString())}&description=${encodeURIComponent(guide.title)}`} target="_blank" rel="noopener">Pinterest</a>
+          <a href={`https://wa.me/?text=${encodeURIComponent(`${guide.title} ${Astro.url.toString()}`)}`} target="_blank" rel="noopener">WhatsApp</a>
+          <a href={`mailto:?subject=${encodeURIComponent(guide.title)}&body=${encodeURIComponent(`${guide.title}\n\n${Astro.url.toString()}`)}`}>Email</a>
         </div>
 
         <section class="related-articles" aria-labelledby="related-articles-heading">

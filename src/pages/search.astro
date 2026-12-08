@@ -193,7 +193,7 @@ const brands = ["Anker", "Baseus", "Ugreen", "Xiaomi", "Roborock", "JBL", "Dream
           <p class="product-pitch">${escapeHtml(item.pitch)}</p>
           ${item.listPrice != null ? `<p class="product-list-price">List price <s>${money(item.listPrice)}</s></p>` : ""}
           <div class="product-actions">
-            <a class="btn btn-primary btn-card" href="/go/${encodeURIComponent(item.id)}" rel="nofollow sponsored" target="_blank">${buy}</a>
+            <a class="btn btn-primary btn-card" href="/go/${encodeURIComponent(item.id)}?p=search" rel="nofollow sponsored" target="_blank" data-gsd-go="search">${buy}</a>
             <a class="btn btn-secondary btn-card" href="${details}">Details <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </div>
