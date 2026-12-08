@@ -19,14 +19,10 @@ import {
 const topDeals = homepageDeals;
 const topPicks = homepageTopPicks;
 const promoItems = topDeals.slice(0, 3);
-const categoryRows = [
-  homeCategories[7],
-  homeCategories[0],
-  homeCategories[1],
-  homeCategories[10],
-  homeCategories[8],
-  homeCategories[6],
-];
+const focusOrder = ["projectors", "coffee-makers", "vacuums-floor-care", "tv-audio", "outdoor-patio", "streaming-devices"];
+const categoryRows = focusOrder
+  .map((slug) => homeCategories.find((category) => category.slug === slug))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
 ---
 
 <BaseLayout

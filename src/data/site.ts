@@ -71,15 +71,42 @@ export const site = {
 
 export const navCategories = [
   { name: "All", href: "/categories" },
+  { name: "Projectors", href: "/categories/projectors" },
+  { name: "TV & Audio", href: "/categories/tv-audio" },
   { name: "Coffee Makers", href: "/categories/coffee-makers" },
-  { name: "Air Fryers", href: "/categories/air-fryers" },
-  { name: "Security Cameras", href: "/categories/security-cameras" },
-  { name: "E-Readers", href: "/categories/e-readers" },
   { name: "Vacuums", href: "/categories/vacuums-floor-care" },
-  { name: "Air & Climate", href: "/categories/air-climate" },
+  { name: "Outdoor", href: "/categories/outdoor-patio" },
+  { name: "Gaming", href: "/categories/gaming" },
   { name: "Car Tech", href: "/categories/car-tech" },
-  { name: "Pet Tech", href: "/categories/pet-tech" },
+  { name: "Smart Speakers", href: "/categories/smart-speakers" },
 ];
+
+export const CATEGORY_TIER: Record<string, "focus" | "curate" | "hide"> = {
+  "projectors": "focus",
+  "outdoor-patio": "focus",
+  "tv-audio": "focus",
+  "coffee-makers": "focus",
+  "vacuums-floor-care": "focus",
+  "smart-speakers": "focus",
+  "streaming-devices": "focus",
+  "gaming": "curate",
+  "car-tech": "curate",
+  "security-cameras": "curate",
+  "e-readers": "curate",
+  "fitness-wellness": "curate",
+  "pet-tech": "curate",
+  "air-climate": "curate",
+  "kitchen-appliances": "curate",
+  "toys-hobby": "curate",
+  "air-fryers": "hide",
+  "home-office": "hide",
+  "baby-kids": "hide",
+  "cleaning-organization": "hide",
+  "smart-home": "hide",
+  "personal-care": "hide",
+  "phone-accessories": "hide",
+  "kitchen-gadgets": "hide",
+};
 
 export const homeCategories: Category[] = [
   {
@@ -809,8 +836,13 @@ const heroPool = liveProducts.filter(
     product.image &&
     (product.price ?? 0) >= 25,
 );
+const heroScore = (product: Product) => {
+  const tier = CATEGORY_TIER[product.categorySlug] ?? "curate";
+  const tierWeight = tier === "focus" ? 1.4 : tier === "curate" ? 1 : 0.6;
+  return dealScore(product) * tierWeight;
+};
 export const heroProduct: Product = liveProducts.length
-  ? [...(heroPool.length ? heroPool : liveProducts)].sort((a, b) => b.discount - a.discount)[0]
+  ? [...(heroPool.length ? heroPool : liveProducts)].sort((a, b) => heroScore(b) - heroScore(a))[0]
   : fixtureHeroProduct;
 export const allProducts: Product[] = liveProducts.length
   ? liveProducts
@@ -881,12 +913,17 @@ const dealScore = (product: Product) => {
   const listDiscount = Number(product.discount ?? 0);
   const price = Number(product.price ?? 0);
   const saving = dollarSaving(product);
+  const tier = CATEGORY_TIER[product.categorySlug] ?? "curate";
+  const tierWeight = tier === "focus" ? 1.35 : tier === "curate" ? 1 : 0.55;
+  const lowTicketPenalty = price > 0 && price < 20 ? 0.72 : 1;
   // Weight verified drops and real $ savings so higher-commission items surface.
   return (
     (verifiedDrop > 0 ? verifiedDrop * 1.6 : listDiscount * 0.25) *
     Math.log10(orderCount(product) + 10) *
     (product.rating / 5) *
-    (1 + Math.log10(price + 10) * 0.45 + Math.min(saving, 120) / 35)
+    (1 + Math.log10(price + 10) * 0.45 + Math.min(saving, 120) / 35) *
+    tierWeight *
+    lowTicketPenalty
   );
 };
 
@@ -894,19 +931,26 @@ const sortedByOrders = [...products].sort(byOrders);
 
 export const hotProducts = diversify(sortedByOrders, 8, 1);
 
+const isPromoted = (product: Product) => (CATEGORY_TIER[product.categorySlug] ?? "curate") !== "hide";
+
 export const homepageDeals = diversify(
   sortedByOrders
     .filter(
       (product) =>
         product.price != null &&
-        ((product.lastDropPct ?? 0) > 0 || product.discount >= 20),
+        ((product.lastDropPct ?? 0) > 0 || product.discount >= 20) &&
+        (isPromoted(product) || (product.price ?? 0) >= 60),
     )
     .sort((a, b) => dealScore(b) - dealScore(a)),
   12,
   2,
 );
 
-export const homepageTopPicks = diversify(sortedByOrders, 12, 2);
+export const homepageTopPicks = diversify(
+  sortedByOrders.filter((p) => isPromoted(p) || (p.price ?? 0) >= 60),
+  12,
+  2,
+);
 
 export const bestSellers = sortedByOrders.slice(0, 100);
 
