@@ -1098,7 +1098,12 @@ const main = async () => {
       finishedAt,
     )}, ${sqlValue(finishedAt)}, ${catalog.length}, ${toWrite.length})`,
   ).catch(() => undefined);
-  console.log("Sync complete.");
+  // Optimization: skip rebuild/deploy when nothing changed on an incremental run.
+  // The scheduled workflow checks this marker to avoid wasting build minutes and Pages deploys.
+  const skipDeploy = !isFullRun && toWrite.length === 0;
+  await writeFile(".sync-no-deploy", skipDeploy ? "1" : "0", "utf8");
+  console.log(skipDeploy ? "No price changes; build/deploy can be skipped." : "Sync complete.");
+  if (skipDeploy) console.log("SYNC_NO_DEPLOY=1");
 };
 
 main().catch((error) => {

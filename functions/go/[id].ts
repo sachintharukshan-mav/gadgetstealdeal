@@ -1,6 +1,7 @@
 interface Env {
   DB?: D1Database;
   ALIEXPRESS_FALLBACK_URL?: string;
+  CLICK_EVENTS?: AnalyticsEngineDataset;
 }
 
 const isAllowed = (value: string) => {
@@ -57,15 +58,29 @@ export const onRequestGet = async (context: { params: { id?: string }; env: Env;
 
   context.waitUntil(
     (async () => {
+      // Prefer Analytics Engine for click events (no D1 row-write cost).
+      if (context.env.CLICK_EVENTS) {
+        try {
+          context.env.CLICK_EVENTS.writeDataPoint({
+            blobs: [id, placement, campaign, country, referrer, row?.category_slug ?? ""],
+            doubles: [1],
+            indexes: [id],
+          });
+          return;
+        } catch {
+          // fall back to D1 below
+        }
+      }
+      if (!context.env.DB) return;
       try {
-        await context.env.DB!.prepare(
+        await context.env.DB.prepare(
           "INSERT INTO clicks (product_id, country, referrer, placement, campaign) VALUES (?, ?, ?, ?, ?)",
         )
           .bind(id, country, referrer, placement, campaign)
           .run();
       } catch {
         try {
-          await context.env.DB!.prepare(
+          await context.env.DB.prepare(
             "INSERT INTO clicks (product_id, country, referrer) VALUES (?, ?, ?)",
           )
             .bind(id, country, referrer)

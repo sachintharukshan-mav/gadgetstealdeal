@@ -9,6 +9,12 @@ binding = "DB"
 database_name = "gadgetstealdeal"
 database_id = "289ac594-905e-4d22-811d-2d4b9b9572eb"
 
+# Optional: Analytics Engine for click events (no D1 row writes).
+# Create the dataset in Cloudflare, then uncomment:
+# [[analytics_engine_datasets]]
+# binding = "CLICK_EVENTS"
+# dataset = "gsd_clicks"
+
 [vars]
 SITE_URL = "https://gadgetstealdeal.com"
 MARKET_COUNTRY = "US"
