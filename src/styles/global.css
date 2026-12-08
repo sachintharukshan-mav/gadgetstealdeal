@@ -4880,6 +4880,31 @@ button {
   line-height: 1.55;
 }
 
+.deal-verdict {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: 12px;
+  background: #fbfcfd;
+}
+.deal-verdict-head { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; flex-wrap:wrap; }
+.deal-verdict-eyebrow { margin:0 0 0.2rem; color:rgb(var(--muted)); font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+.deal-verdict h2 { margin:0; color:rgb(var(--title)); font-size:1.2rem; }
+.deal-verdict-text { margin:0.35rem 0 0; color:rgb(var(--text)); font-size:0.95rem; line-height:1.5; }
+.deal-verdict-badge { display:inline-flex; padding:0.35rem 0.7rem; border-radius:999px; font-size:0.75rem; font-weight:700; white-space:nowrap; background:#eef2f7; color:#334155; }
+.deal-verdict-badge.is-good { background:#e8f7ee; color:#166534; }
+.deal-verdict-badge.is-drop { background:#fff1e8; color:#c2410c; }
+.deal-verdict-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.9rem 1rem; margin-top:1rem; }
+.deal-verdict-grid .label { display:block; color:rgb(var(--muted)); font-size:0.75rem; margin-bottom:0.2rem; }
+.deal-verdict-grid strong { color:rgb(var(--title)); font-size:0.95rem; line-height:1.35; }
+.deal-verdict-note { margin:0.9rem 0 0; color:rgb(var(--muted)); font-size:0.8rem; line-height:1.55; }
+.buy-checklist { margin-top:1.5rem; padding:1rem 1.1rem; border:1px solid #f2dcc8; border-radius:12px; background:#fffaf6; }
+.buy-checklist h2 { margin:0 0 0.75rem; color:rgb(var(--title)); font-size:1.05rem; }
+.buy-checklist ul { margin:0; padding-left:1.1rem; color:rgb(var(--text)); }
+.buy-checklist li { margin:0.45rem 0; line-height:1.55; font-size:0.92rem; }
+@media (max-width: 700px) { .deal-verdict-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 460px) { .deal-verdict-grid { grid-template-columns:1fr; } }
+
 .offers {
   margin-top: 2rem;
   border-top: 1px solid rgb(var(--line));

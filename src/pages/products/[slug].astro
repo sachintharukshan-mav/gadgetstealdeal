@@ -72,6 +72,20 @@ const shareUrl = new URL(`/products/${product.slug}/`, Astro.site ?? "https://ga
 const shareText = `${product.shortTitle} — ${product.price != null ? formatMoney(product.price) : "price checked"} on AliExpress.`;
 const shareEncodedUrl = encodeURIComponent(shareUrl);
 const shareEncodedText = encodeURIComponent(shareText);
+const saving = product.previousPrice != null && product.price != null
+  ? Math.max(0, Number((product.previousPrice - product.price).toFixed(2)))
+  : null;
+const savingPct = product.lastDropPct ?? (saving != null && product.previousPrice ? (saving / product.previousPrice) * 100 : null);
+const hasHistory = (product.historyDays ?? 0) >= 7 && (product.historyPoints ?? 0) >= 4;
+const verdict = product.badge === "lowest"
+  ? { label: "Lowest we've seen", tone: "good", text: "This is the lowest tracked price in our recorded history." }
+  : product.badge === "good"
+  ? { label: "Good price", tone: "good", text: "Below the tracked average or close to the 30-day low." }
+  : product.droppedLabel
+  ? { label: "Verified price drop", tone: "drop", text: "Lower than the last price we recorded." }
+  : hasHistory
+  ? { label: "No drop detected", tone: "neutral", text: "The current price is not lower than our last recorded check." }
+  : { label: "Building price history", tone: "neutral", text: "We need more checks before calling this a lowest or good price." };
 const highlights = [
   product.pitch,
   `${product.category} pick with a ${product.rating.toFixed(1)}/5 seller score and ${product.reviewCount.toLocaleString("en-US")} recent orders.`,
@@ -256,6 +270,44 @@ const breadcrumbSchema = {
         <p>{product.pitch}</p>
       </div>
 
+      <section class="deal-verdict" aria-labelledby="deal-verdict-heading">
+        <div class="deal-verdict-head">
+          <div>
+            <p class="deal-verdict-eyebrow">Deal verdict</p>
+            <h2 id="deal-verdict-heading">{verdict.label}</h2>
+            <p class="deal-verdict-text">{verdict.text}</p>
+          </div>
+          <span class:list={["deal-verdict-badge", `is-${verdict.tone}`]}>{verdict.label}</span>
+        </div>
+        <div class="deal-verdict-grid">
+          <div>
+            <span class="label">Current price</span>
+            <strong data-price-usd={product.price}>{formatMoney(product.price)}</strong>
+          </div>
+          <div>
+            <span class="label">Previous tracked</span>
+            <strong>{product.previousPrice != null ? <span data-price-usd={product.previousPrice}>{formatMoney(product.previousPrice)}</span> : "—"}</strong>
+          </div>
+          <div>
+            <span class="label">You save</span>
+            <strong>{saving != null && saving > 0 ? <><span data-price-usd={saving}>{formatMoney(saving)}</span>{savingPct ? ` (${savingPct.toFixed(0)}%)` : ""}</> : "No drop recorded"}</strong>
+          </div>
+          <div>
+            <span class="label">Tracked average</span>
+            <strong>{product.averagePrice30 != null ? <span data-price-usd={product.averagePrice30}>{formatMoney(product.averagePrice30)}</span> : "Building history"}</strong>
+          </div>
+          <div>
+            <span class="label">Lowest tracked</span>
+            <strong>{product.lowestPrice != null ? <span data-price-usd={product.lowestPrice}>{formatMoney(product.lowestPrice)}</span> : "Building history"}</strong>
+          </div>
+          <div>
+            <span class="label">History</span>
+            <strong>{(product.historyDays ?? 0)} days / {(product.historyPoints ?? 0)} checks</strong>
+          </div>
+        </div>
+        <p class="deal-verdict-note">Verdict uses our tracked AliExpress price history, not the seller&apos;s list price. Final checkout price can change with variant, shipping, coupons, and taxes.</p>
+      </section>
+
       <section class="offers" aria-labelledby="offers-heading">
         <h2 id="offers-heading">Prices we have found</h2>
         <div class="offer-row">
@@ -286,6 +338,16 @@ const breadcrumbSchema = {
         <p class="affiliate-note">
           When you order through these links, we may earn a commission at no additional cost to you.
         </p>
+      </section>
+
+      <section class="buy-checklist" aria-labelledby="buy-checklist-heading">
+        <h2 id="buy-checklist-heading">Before you buy</h2>
+        <ul>
+          <li><strong>Confirm the variant.</strong> Price can change by color, size, plug, bundle or storage option.</li>
+          <li><strong>Check the final total.</strong> Shipping, coupons, VAT/taxes and local fees are shown at AliExpress checkout.</li>
+          <li><strong>Check seller signals.</strong> This listing shows {product.rating.toFixed(1)}/5 seller score and {product.reviewCount.toLocaleString("en-US")} recent orders; review recent buyer photos on AliExpress.</li>
+          <li><strong>Know the tradeoff.</strong> AliExpress can be good value, but delivery is often slower and returns depend on the seller/policy.</li>
+        </ul>
       </section>
 
       <section class="reviews" aria-labelledby="reviews-heading">
