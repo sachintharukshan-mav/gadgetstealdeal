@@ -89,6 +89,7 @@ export const CATEGORY_TIER: Record<string, "focus" | "curate" | "hide"> = {
   "vacuums-floor-care": "focus",
   "smart-speakers": "focus",
   "streaming-devices": "focus",
+  "ai-gadgets": "curate",
   "gaming": "curate",
   "car-tech": "curate",
   "security-cameras": "curate",

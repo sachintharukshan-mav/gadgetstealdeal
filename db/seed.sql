@@ -25,7 +25,8 @@ INSERT OR IGNORE INTO categories (id, slug, name, description, sort_order, is_fe
   ('cleaning-organization', 'cleaning-organization', 'Cleaning & Organization', 'Spin scrubbers, steam cleaners, mops and storage solutions for quicker cleaning and tidier rooms.', 210, 1),
   ('baby-kids', 'baby-kids', 'Baby & Kids', 'Baby monitors, bottle warmers, night lights and practical tech for parents and kids.', 220, 1),
   ('toys-hobby', 'toys-hobby', 'Toys & Hobby', 'RC cars, drones, building sets and hobby gear for kids and grown-ups.', 230, 1),
-  ('fitness-wellness', 'fitness-wellness', 'Fitness & Wellness', 'Smart scales, massage guns, recovery tools and fitness trackers for home workouts.', 240, 1);
+  ('fitness-wellness', 'fitness-wellness', 'Fitness & Wellness', 'Smart scales, massage guns, recovery tools and fitness trackers for home workouts.', 240, 1),
+  ('ai-gadgets', 'ai-gadgets', 'AI Translators & Recorders', 'Translator devices, AI voice recorders and practical language gadgets. Verify specs and app requirements before buying.', 250, 0);
 
 INSERT OR IGNORE INTO brands (id, slug, name, description) VALUES
   ('anker', 'anker', 'Anker', 'Chargers, power banks, audio and smart home accessories.'),

@@ -448,6 +448,11 @@ const filters = {
     exclude: [/replacement/i, /part/i, /replacement pad/i, /gel pad/i, /cover/i, /\bfor (theragun|hypervolt)\b/i, /medical/i, /oil/i, /mat/i, /yoga/i, /bathroom/i],
     minPrice: 10,
   },
+  "ai-gadgets": {
+    include: [/translator/i, /translation/i, /voice recorder/i, /recording device/i, /interpreter/i, /transcribe/i, /transcription/i],
+    exclude: [/dictionary book/i, /sticker/i, /case/i, /cover/i, /replacement/i, /part/i, /cable/i, /charger/i, /stand only/i, /software/i, /subscription/i, /toy/i, /kids learning/i, /pen refill/i],
+    minPrice: 25,
+  },
 };
 
 const filterReason = (collection, item, price) => {
