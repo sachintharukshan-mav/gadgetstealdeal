@@ -30,6 +30,15 @@ export const GET = () => {
     </item>`;
   });
 
+  const giftUrl = `${siteUrl}/gifts/`;
+  const giftItem = `    <item>
+      <title>Holiday gift deals with verified savings</title>
+      <link>${giftUrl}</link>
+      <guid isPermaLink="true">${giftUrl}</guid>
+      <pubDate>${new Date(site.lastCheckedAt).toUTCString()}</pubDate>
+      <description>Curated gifts under $50, $100 and $250, selected for tracked savings, product ratings and recent order history.</description>
+    </item>`;
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
@@ -38,6 +47,7 @@ export const GET = () => {
     <description>${escape(site.description)}</description>
     <language>en-us</language>
     <lastBuildDate>${new Date(site.lastCheckedAt).toUTCString()}</lastBuildDate>
+${giftItem}
 ${items.join("\n")}
   </channel>
 </rss>

@@ -1,0 +1,15 @@
+---
+import GiftPage from "../../components/GiftPage.astro";
+import { getGiftBandPage } from "../../lib/gift-pages";
+
+const page = getGiftBandPage("under-250")!;
+---
+
+<GiftPage
+  title={page.pageTitle}
+  description={page.pageDescription}
+  intro={page.intro}
+  buyingNote={page.buyingNote}
+  activeBand={page.id}
+  collections={[page]}
+/>

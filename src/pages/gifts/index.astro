@@ -1,0 +1,15 @@
+---
+import GiftPage from "../../components/GiftPage.astro";
+import { getGiftHubCollections } from "../../lib/gift-pages";
+
+const collections = getGiftHubCollections();
+---
+
+<GiftPage
+  title="Holiday Gift Deals: Verified Savings on Useful Tech"
+  description="Curated AliExpress gift deals with verified savings, strong product ratings and recent order history."
+  intro="Gift ideas selected for usefulness, product ratings, order history and genuine price signals—not seller-list hype or fake countdowns. Start with a budget, then check the exact model and delivery estimate."
+  buyingNote="A good gift is useful after the season ends. We favour practical tech, home upgrades and outdoor gear with enough order history to judge, rather than novelty products chosen only for a seasonal headline."
+  activeBand="all"
+  collections={collections}
+/>

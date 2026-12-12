@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import Stars from "./Stars.astro";
-import { formatMoney, hotProductIds, type Product } from "../data/site";
+import { formatMoney, hotProductIds, isVerifiedDrop, type Product } from "../data/site";
 
 interface Props {
   product: Product;
@@ -9,12 +9,28 @@ interface Props {
   rank?: number;
   showOrders?: boolean;
   placement?: string;
+  campaign?: string;
+  showTrackedSaving?: boolean;
 }
-const { product, showPitch = false, rank, showOrders = false, placement = "card" } = Astro.props;
+const {
+  product,
+  showPitch = false,
+  rank,
+  showOrders = false,
+  placement = "card",
+  campaign,
+  showTrackedSaving = false,
+} = Astro.props;
 const detailsHref = `/products/${product.slug}`;
 const compactNumber = (value: number) =>
   value >= 1000 ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(value);
-const goHref = `/go/${product.id}?p=${encodeURIComponent(placement)}`;
+const goParams = new URLSearchParams({ p: placement });
+if (campaign) goParams.set("src", campaign);
+const goHref = `/go/${product.id}?${goParams.toString()}`;
+const trackedDrop = showTrackedSaving && isVerifiedDrop(product);
+const trackedSaving = trackedDrop && product.previousPrice != null && product.price != null
+  ? Math.max(0, product.previousPrice - product.price)
+  : null;
 ---
 
 <article class="product-card">
@@ -29,11 +45,11 @@ const goHref = `/go/${product.id}?p=${encodeURIComponent(placement)}`;
         decoding="async"
       />
     </a>
-    {product.discount > 0 && (
+    {(product.discount > 0 || trackedDrop) && (
       <span class="discount-badge">
         <span class="tri" aria-hidden="true"></span>
-        {product.discount}%
-        <small>off list</small>
+        {trackedDrop ? Math.round(product.lastDropPct ?? 0) : product.discount}%
+        <small>{trackedDrop ? "tracked" : "off list"}</small>
       </span>
     )}
     {rank ? (
@@ -88,7 +104,12 @@ const goHref = `/go/${product.id}?p=${encodeURIComponent(placement)}`;
 
     {showPitch && <p class="product-pitch">{product.pitch}</p>}
 
-    {product.listPrice != null && (
+    {trackedSaving != null && product.previousPrice != null ? (
+      <p class="product-list-price">
+        Was <s data-price-usd={product.previousPrice}>{formatMoney(product.previousPrice)}</s>
+        {" · "}Save <strong data-price-usd={trackedSaving}>{formatMoney(trackedSaving)}</strong>
+      </p>
+    ) : product.listPrice != null && (
       <p class="product-list-price">
         List price <s data-price-usd={product.listPrice}>{formatMoney(product.listPrice)}</s>
       </p>

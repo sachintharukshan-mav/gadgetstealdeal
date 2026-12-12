@@ -1658,6 +1658,7 @@ button {
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
   pointer-events: none;
 }
 
@@ -1672,6 +1673,7 @@ button {
 }
 
 .discount-badge small {
+  flex-shrink: 0;
   font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;

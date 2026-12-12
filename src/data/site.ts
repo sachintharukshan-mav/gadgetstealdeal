@@ -1,4 +1,7 @@
 import catalogData from "./catalog.json";
+import { isVerifiedDrop, VERIFIED_DROP_MIN_PCT, VERIFIED_DROP_MIN_SAVING } from "../lib/deal-rules";
+
+export { isVerifiedDrop, VERIFIED_DROP_MIN_PCT, VERIFIED_DROP_MIN_SAVING };
 
 export type ProductBadge = "lowest" | "good" | "price-cut" | null;
 
@@ -52,22 +55,6 @@ export type Guide = {
   excerpt: string;
   image: string;
   author: string;
-};
-
-export const VERIFIED_DROP_MIN_PCT = 3;
-export const VERIFIED_DROP_MIN_SAVING = 2;
-
-export const isVerifiedDrop = (
-  product: Pick<Product, "price" | "previousPrice" | "lastDropPct">,
-): boolean => {
-  const price = Number(product.price ?? 0);
-  const previousPrice = Number(product.previousPrice ?? 0);
-  return (
-    Number(product.lastDropPct ?? 0) >= VERIFIED_DROP_MIN_PCT &&
-    previousPrice > 0 &&
-    price > 0 &&
-    previousPrice - price >= VERIFIED_DROP_MIN_SAVING
-  );
 };
 
 export const site = {
@@ -1395,6 +1382,7 @@ export const footerGroups = [
     links: [
       { label: "Best Sellers", href: "/best-sellers" },
       { label: "Price Drops", href: "/price-drops" },
+      { label: "Gift Deals", href: "/gifts" },
       ...homeCategories.slice(0, 6).map((c) => ({ label: c.name, href: `/categories/${c.slug}` })),
       { label: "All categories", href: "/categories" },
     ],

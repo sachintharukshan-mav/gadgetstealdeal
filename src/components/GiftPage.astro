@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductCard from "./ProductCard.astro";
+import Icon from "./Icon.astro";
+import { formatDate, site } from "../data/site";
+import { GIFT_CAMPAIGN, type GiftCollection } from "../lib/gift-pages";
+
+interface Props {
+  title: string;
+  description: string;
+  intro: string;
+  buyingNote: string;
+  activeBand: string;
+  collections: GiftCollection[];
+}
+
+const { title, description, intro, buyingNote, activeBand, collections } = Astro.props;
+const items = collections.flatMap((collection) => collection.items);
+const checkedDate = formatDate(site.lastCheckedAt);
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: `${title} — GadgetStealDeal`,
+  description,
+  numberOfItems: items.length,
+  itemListElement: items.slice(0, 10).map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    url: `https://gadgetstealdeal.com/products/${product.slug}/`,
+    name: product.title,
+  })),
+};
+const bands = [
+  { slug: "all", label: "All gift deals", href: "/gifts/" },
+  { slug: "under-50", label: "Under $50", href: "/gifts/under-50/" },
+  { slug: "under-100", label: "Under $100", href: "/gifts/under-100/" },
+  { slug: "under-250", label: "Under $250", href: "/gifts/under-250/" },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+
+  <div class="wrap">
+    <div class="page-intro">
+      <p class="deal-verdict-eyebrow">Holiday gift guide</p>
+      <h1>{title}</h1>
+      <p>{intro}</p>
+      <div class="page-rule"></div>
+    </div>
+
+    <div class="cat-pills" aria-label="Gift price bands">
+      {bands.map((band) => (
+        <a class:list={["cat-pill", { "is-active": activeBand === band.slug }]} href={band.href}>
+          {band.label}
+        </a>
+      ))}
+    </div>
+    <p class="price-drops-meta">
+      {items.length} curated picks · Last catalogue check {checkedDate}. Check the delivery estimate before
+      ordering; arrival by a particular holiday is not guaranteed.
+    </p>
+
+    {collections.map((collection) => collection.items.length > 0 && (
+      <section class="section" aria-labelledby={`gift-${collection.id}`}>
+        <div class="section-head section-head--home">
+          <div class="head-left">
+            <h2 id={`gift-${collection.id}`}>{collection.title}</h2>
+            <span class="count figure">{collection.items.length}</span>
+          </div>
+        </div>
+        <p>{collection.description}</p>
+        <div class="product-grid">
+          {collection.items.map((product) => (
+            <ProductCard
+              product={product}
+              showOrders
+              showTrackedSaving
+              placement={collection.placement}
+              campaign={GIFT_CAMPAIGN}
+            />
+          ))}
+        </div>
+      </section>
+    ))}
+
+    {items.length === 0 && (
+      <div class="price-drops-empty">
+        <h2>No gift deals meet the rules right now</h2>
+        <p>We do not pad gift guides with weak products or seller-list-only discounts. Check back after the next sync.</p>
+        <a class="btn btn-primary" href="/price-drops">Browse all verified drops</a>
+      </div>
+    )}
+
+    <section class="section" aria-labelledby="gift-notes">
+      <div class="section-head">
+        <h2 id="gift-notes">Before you choose</h2>
+      </div>
+      <div class="prose-two-col">
+        <p>{buyingNote}</p>
+        <p>
+          Gift picks require a positive product rating of at least 4.6, enough recent orders, and either a
+          verified tracked-price drop or an eligible Lowest/Good price badge. Seller list prices remain separate
+          because they are claims, not our price history.
+        </p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary><span>Are these verified holiday discounts?</span><Icon name="chevron-down" size={20} /></summary>
+          <div class="faq-answer">Only the tracked-price savings are verified. We compare the current price with our own recorded prices; a seller's list-price percentage is not treated as proof.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Can you guarantee delivery by Christmas?</span><Icon name="chevron-down" size={20} /></summary>
+          <div class="faq-answer">No. Delivery varies by seller, destination and date. Check the estimate and returns terms on AliExpress before ordering, especially for a time-sensitive gift.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Do these pages cost more to keep updated?</span><Icon name="chevron-down" size={20} /></summary>
+          <div class="faq-answer">No additional product sync is needed. Gift selections are rebuilt from the same catalogue and price history used by the rest of the site.</div>
+        </details>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

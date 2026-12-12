@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroDeal from "../components/HeroDeal.astro";
+import GiftBanner from "../components/GiftBanner.astro";
 import TrendingRail from "../components/TrendingRail.astro";
 import ProductCard from "../components/ProductCard.astro";
 import CategoryGrid from "../components/CategoryGrid.astro";
@@ -30,6 +31,7 @@ const categoryRows = focusOrder
   description={site.description}
 >
   <HeroDeal />
+  <GiftBanner />
   <TrendingRail />
 
   <section class="wrap section" aria-labelledby="hot-selling-heading">
