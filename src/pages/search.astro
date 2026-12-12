@@ -1,8 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { allProducts, homeCategories, popularGuides } from "../data/site";
-
-const brands = ["Anker", "Baseus", "Ugreen", "Xiaomi", "Roborock", "JBL", "Dreame", "TP-Link"];
+import { allProducts, homeCategories, popularGuides, activeBrands } from "../data/site";
 ---
 
 <BaseLayout
@@ -51,8 +49,8 @@ const brands = ["Anker", "Baseus", "Ugreen", "Xiaomi", "Roborock", "JBL", "Dream
     <section class="search-section" aria-labelledby="search-brands-heading">
       <h2 id="search-brands-heading" class="search-label">Brands</h2>
       <div class="search-link-grid search-link-grid--brands">
-        {brands.map((brand) => (
-          <a href={`/brands/${brand.toLowerCase()}`}>{brand}</a>
+        {activeBrands.map((brand) => (
+          <a href={`/brands/${brand.slug}`}>{brand.name}</a>
         ))}
       </div>
     </section>
