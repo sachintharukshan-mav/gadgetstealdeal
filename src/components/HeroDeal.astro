@@ -1,7 +1,10 @@
 ---
 import Icon from "./Icon.astro";
-import { heroProduct, formatMoney, site } from "../data/site";
+import { heroProduct, formatMoney, isVerifiedDrop, site } from "../data/site";
 const product = heroProduct;
+const verifiedDrop = isVerifiedDrop(product);
+const headlinePct = verifiedDrop ? Math.round(product.lastDropPct ?? 0) : product.discount;
+const comparisonPrice = verifiedDrop ? product.previousPrice : product.listPrice;
 ---
 
 <section class="wrap lead-section" aria-labelledby="home-heading">
@@ -31,9 +34,9 @@ const product = heroProduct;
     <div class="hero-stub">
       <span class="saving">
         <span class="tri" aria-hidden="true"></span>
-        {product.discount}<span class="pct">%</span>
+        {headlinePct}<span class="pct">%</span>
       </span>
-      <span class="under">Under list price</span>
+      <span class="under">{verifiedDrop ? "Below tracked price" : "Below seller list price"}</span>
     </div>
 
     <div class="hero-body">
@@ -47,7 +50,7 @@ const product = heroProduct;
           fetchpriority="high"
           decoding="async"
         />
-        <span class="hero-flag">Price cut</span>
+        <span class="hero-flag">{verifiedDrop ? "Verified price drop" : "Seller list discount"}</span>
       </div>
 
       <div class="hero-content">
@@ -58,8 +61,11 @@ const product = heroProduct;
 
         <div class="hero-price">
           <span class="now" data-price-usd={product.price}>{formatMoney(product.price)}</span>
-          {product.listPrice != null && (
-            <span class="was">List price <s data-price-usd={product.listPrice}>{formatMoney(product.listPrice)}</s></span>
+          {comparisonPrice != null && (
+            <span class="was">
+              {verifiedDrop ? "Previous tracked" : "Seller list price"}{" "}
+              <s data-price-usd={comparisonPrice}>{formatMoney(comparisonPrice)}</s>
+            </span>
           )}
         </div>
 

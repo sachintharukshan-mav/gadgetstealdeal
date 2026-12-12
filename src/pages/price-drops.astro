@@ -119,10 +119,10 @@ const views = [
 
       <div class="prose-two-col">
         <p>
-          A drop appears when the current price is at least 3% below the previous tracked price.
-          We keep showing it while the price stays at that lower level; if the price rises again,
-          the drop is removed. The seller's list price is shown separately because it is a claim,
-          not a price the product necessarily sold at.
+          A drop appears when the current price is at least 3% and $2 below the previous tracked price.
+          We keep the original baseline while the price stays materially below it; if it returns to
+          that baseline or no longer meets the threshold, the drop is removed. The seller's list price
+          is shown separately because it is a claim, not a price the product necessarily sold at.
         </p>
         <p>
           Price history is collected by our sync. Products need at least seven days and four checks

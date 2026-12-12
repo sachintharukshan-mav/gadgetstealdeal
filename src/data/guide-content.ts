@@ -25,11 +25,11 @@ export const guideContent: Record<string, GuideContent> = {
       "A supercapacitor handles summer heat better than a battery.",
       "Parking mode usually needs a hardwire kit, which is often sold separately.",
       "Check the app, firmware updates and warranty before you buy.",
-      "Skip listings with no model number, no real sample footage and a weak seller score.",
+      "Skip listings with no model number, no real sample footage and a weak product rating.",
     ],
     intro: [
       "A dash cam is one of the few car gadgets that can pay for itself in a single incident. The useful ones do three things well: start recording automatically, keep recording in a loop, and produce a file you can actually read when you need it.",
-      "The sub-$100 market is full of identical-looking cameras with inflated resolution claims. We filtered the current AliExpress catalogue for dash cams with a real model name, a strong seller score and enough recent orders to show the listing is active. These are the three we would compare first.",
+      "The sub-$100 market is full of identical-looking cameras with inflated resolution claims. We filtered the current AliExpress catalogue for dash cams with a real model name, a strong product rating and enough recent orders to show the listing is active. These are the three we would compare first.",
     ],
     comparison: [
       { pick: 0, bestFor: "Best overall", note: "1080p HDR, compact body, strong order history" },
@@ -78,7 +78,7 @@ export const guideContent: Record<string, GuideContent> = {
         ],
         bullets: [
           "No model number or firmware information.",
-          "A seller score below 90% or very little recent order history.",
+          "A product rating below 90% or very little recent order history.",
           "Claims of 4K from a sensor that is clearly 1080p.",
           "Bundled memory cards of unknown brand.",
         ],
@@ -248,7 +248,7 @@ export const guideContent: Record<string, GuideContent> = {
     ],
     intro: [
       "The best vacuum is the one you will actually use. A heavy upright that lives in a cupboard is worse than a light cordless vacuum that comes out for five minutes every day. The sub-$300 market is full of big suction numbers and small batteries, so the useful comparison is runtime versus weight versus the parts you have to replace.",
-      "We focused on cordless and handheld vacuums with a real model name and a seller score of 90% or higher. Robot vacuums are included only where the listing is clearly a floor robot rather than a car vacuum or a toy.",
+      "We focused on cordless and handheld vacuums with a real model name and a product rating of 90% or higher. Robot vacuums are included only where the listing is clearly a floor robot rather than a car vacuum or a toy.",
     ],
     comparison: [
       { pick: 0, bestFor: "Best overall cordless", note: "750W, 75kPa, 80-minute runtime, pet hair focus" },
@@ -454,7 +454,7 @@ export const guideContent: Record<string, GuideContent> = {
     ],
     intro: [
       "Coffee makers under $100 split into three families: portable espresso, capsule machines and simple drip brewers. They make different drinks, so the first question is not which machine is best but which one matches your morning.",
-      "We looked for machines with a real model name, a seller score of 90% or higher and enough recent orders to judge. The picks below cover espresso on the go, capsules at home and a manual option for people who want to skip electricity entirely.",
+      "We looked for machines with a real model name, a product rating of 90% or higher and enough recent orders to judge. The picks below cover espresso on the go, capsules at home and a manual option for people who want to skip electricity entirely.",
     ],
     comparison: [
       { pick: 0, bestFor: "Best overall portable espresso", note: "Capsule and ground coffee, digital display, self-heating" },
@@ -554,7 +554,7 @@ export const guideContent: Record<string, GuideContent> = {
     ],
     intro: [
       "Smart bulbs are the cheapest way to make a room feel connected. They are also the category where compatibility claims are the most confusing: Wi-Fi, Zigbee, Thread, Matter and Bluetooth all appear in the same search results.",
-      "We focused on bulbs that work with Alexa without a proprietary hub, have a clear fitting and a seller score of 90% or higher. The three picks cover a mainstream brand, a budget colour bulb and a Matter option for mixed ecosystems.",
+      "We focused on bulbs that work with Alexa without a proprietary hub, have a clear fitting and a product rating of 90% or higher. The three picks cover a mainstream brand, a budget colour bulb and a Matter option for mixed ecosystems.",
     ],
     comparison: [
       { pick: 0, bestFor: "Best for Alexa", note: "Wi-Fi, no hub, warm-to-cool white and colour" },
@@ -654,7 +654,7 @@ export const guideContent: Record<string, GuideContent> = {
     ],
     intro: [
       "A security camera is only useful if you can place it where you need it. Renters have an extra constraint: no drilling, no permanent wiring and no holes to patch when they move out. The best renter cameras are small, wireless and easy to reposition.",
-      "We filtered the security-camera category for cameras with a real model name, a seller score of 90% or higher and enough recent orders to judge. We removed dash cams, digital cameras, baby monitors and accessories that were mixed into the category.",
+      "We filtered the security-camera category for cameras with a real model name, a product rating of 90% or higher and enough recent orders to judge. We removed dash cams, digital cameras, baby monitors and accessories that were mixed into the category.",
     ],
     comparison: [
       { pick: 0, bestFor: "Best for renters", note: "Small, cheap, portable, shelf or adhesive mount" },
@@ -854,7 +854,7 @@ export const guideContent: Record<string, GuideContent> = {
     ],
     intro: [
       "A portable power station is a battery with an inverter. The battery stores energy in watt-hours; the inverter turns it into AC power for appliances. The two numbers that matter are capacity and output, and they answer different questions.",
-      "This shortlist is deliberately short. The current catalogue has many power banks and solar panels labelled as power stations, but only a few true AC stations under $300. We kept the ones with a real capacity rating, a LiFePO4 battery and a seller score of 90% or higher.",
+      "This shortlist is deliberately short. The current catalogue has many power banks and solar panels labelled as power stations, but only a few true AC stations under $300. We kept the ones with a real capacity rating, a LiFePO4 battery and a product rating of 90% or higher.",
     ],
     comparison: [
       { pick: 0, bestFor: "Best overall capacity", note: "512Wh LiFePO4, 800W AC, multiple ports" },
@@ -952,7 +952,7 @@ export const guideContent: Record<string, GuideContent> = {
     ],
     intro: [
       "Massage guns are simple machines: a motor, a reciprocating arm and a interchangeable head. The cheap ones are not all the same. The useful differences are stroke depth, stall force, noise and how long the battery lasts.",
-      "This shortlist focuses on percussion massagers under $50 with a seller score of 90% or higher and a real order history. We left out EMS stimulators and TENS units, which are a different product.",
+      "This shortlist focuses on percussion massagers under $50 with a product rating of 90% or higher and a real order history. We left out EMS stimulators and TENS units, which are a different product.",
     ],
     comparison: [
       { pick: 0, bestFor: "Best overall value", note: "Light, cheap, multiple speeds, good first gun" },
@@ -1053,7 +1053,7 @@ export const guideContent: Record<string, GuideContent> = {
     ],
     intro: [
       "Mechanical keyboards under $80 used to be a compromise. Now they often have hot-swap sockets, gasket mounts, foam and decent stabilizers. The gap between a budget board and a premium one is smaller than the price suggests.",
-      "We focused on boards with a real model name, a standard layout and a seller score of 90% or higher. The picks cover a 75% do-everything board, a 60% compact board and a cheap hot-swap mini for experimenting.",
+      "We focused on boards with a real model name, a standard layout and a product rating of 90% or higher. The picks cover a 75% do-everything board, a 60% compact board and a cheap hot-swap mini for experimenting.",
     ],
     comparison: [
       { pick: 0, bestFor: "Best overall", note: "75% layout, hot-swap, wired and wireless versions" },

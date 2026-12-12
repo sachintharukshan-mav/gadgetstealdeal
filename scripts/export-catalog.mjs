@@ -35,10 +35,14 @@ const d1Rows = async (sql) => {
   return json.result?.[0]?.results ?? [];
 };
 
-const categories = await d1Rows("SELECT slug, name FROM categories");
+const [categories, rows, firstSeenRows] = await Promise.all([
+  d1Rows("SELECT slug, name FROM categories"),
+  d1Rows("SELECT * FROM products WHERE status = 'active' ORDER BY recent_orders DESC"),
+  d1Rows("SELECT product_id, MIN(recorded_at) AS first_seen_at FROM price_history GROUP BY product_id"),
+]);
 const categoryNames = new Map(categories.map((row) => [String(row.slug), String(row.name)]));
-const rows = await d1Rows(
-  "SELECT * FROM products WHERE status = 'active' ORDER BY recent_orders DESC",
+const firstSeenById = new Map(
+  firstSeenRows.map((row) => [String(row.product_id), row.first_seen_at ? String(row.first_seen_at) : null]),
 );
 
 const parseImages = (value) => {
@@ -74,6 +78,7 @@ const catalog = rows.map((row) => {
     aliExpressUrl: String(row.ali_express_url || ""),
     checkedLabel: shortDate(checkedAt),
     checkedAt,
+    firstSeenAt: firstSeenById.get(String(row.id)) || checkedAt,
     badge: row.badge || null,
     droppedLabel: row.dropped_label || null,
     lowestPrice: row.lowest_price == null ? null : Number(row.lowest_price),

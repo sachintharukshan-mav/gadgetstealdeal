@@ -117,7 +117,7 @@ export const sectionsForGuide = (guide: Guide): ArticleSection[] => {
       id: "what-to-skip",
       title: "What to skip",
       paragraphs: [
-        `Skip listings that hide the seller rating, use a generic product photo with no model number, or promise a specification that does not appear anywhere in the description. A very low price on a product with almost no order history is not a deal until the seller can show that they have shipped it before.`,
+        `Skip listings that hide the product rating, use a generic product photo with no model number, or promise a specification that does not appear anywhere in the description. A very low price on a product with almost no order history is not a deal until the seller can show that they have shipped it before.`,
         `Also check the plug type, voltage and included accessories. A cheaper bundle that is missing the filter, tray or cable you need is rarely the better buy once you add the missing part.`,
       ],
     },

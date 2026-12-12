@@ -9,7 +9,7 @@ An Astro storefront for AliExpress affiliate deals, built to match the layout an
 - **3,900+ static pages** built from the live catalogue (3,933 sitemap URLs)
 - **24 categories**, led by Car & Auto Gadgets (499), Gaming & Controllers (247), TV & Audio (229), Kitchen Gadgets (228), Home Office & Desk (188), Baby & Kids (171), Smart Home & Lighting (165), Smart Speakers & Displays (157), Toys & Hobby (128), Cleaning & Organization (125), Air Purifiers & Climate (98) and Personal Care & Grooming (98)
 - **Real price tracking**: D1 stores every price check; the catalogue carries lowest-ever, 30-day low, tracked average, previous price and last-drop fields
-- **Honest drop labels**: `Lowest we've seen` only after 7 days / 4 checks; `Good price` at 10% below the tracked average or within 3% of the 30-day low; `Dropped [date]` at 3%+ below the previous tracked price
+- **Honest drop labels**: `Lowest we've seen` only after 7 days / 4 checks; `Good price` at 10% below the tracked average or within 3% of the 30-day low; `Dropped [date]` only at 3%+ and $2+ below the previous tracked price, with the original baseline preserved
 - **`/price-drops`** page: the 100 largest verified drops from the last 30 days, with previous price, current price and drop percentage
 - **Product page “Why it's a deal”**: previous tracked price and date, lowest tracked price, tracked average, and the caveat that the seller's list price is not necessarily a price it sold at
 - **12 full feature buying guides** with unique content, quick answers, key takeaways, comparison tables, pros/cons, live product picks and FAQ schema
@@ -26,7 +26,7 @@ An Astro storefront for AliExpress affiliate deals, built to match the layout an
 - Newsletter submission verified end-to-end
 - D1 schema and taxonomy seed applied
 - AliExpress Affiliate API sync validated across 24 collections
-- Catalogue enforces a **90% seller score floor**, image-based dedupe, per-category caps and accessory exclusions
+- Catalogue enforces a **90% positive product-evaluation floor**, image-based dedupe, per-category caps and accessory exclusions
 - Category pages use live order counts and seller scores (not invented review counts)
 - Shared `/data/catalog.json` powers search, cart and account instead of inlining the catalogue into each page
 
@@ -62,10 +62,11 @@ The 6-hour workflow regenerates it before every build.
 
 The site runs at `http://127.0.0.1:4321`.
 
-Build:
+Build and validation:
 
 ```bash
 npm run check
+node --test scripts/lib/price-metrics.test.mjs scripts/lib/sync-plan.test.mjs scripts/lib/form-handlers.test.mjs
 npm run build
 ```
 
@@ -130,9 +131,12 @@ The 6-hour job (`.github/workflows/sync.yml`) needs these GitHub Actions secrets
 - `CF_D1_DATABASE_ID`
 - `CF_API_TOKEN` (D1 edit + Pages deploy)
 
-Each run queries AliExpress, upserts prices and history into D1, exports the active
-catalogue to `src/data/catalog.json`, builds the static site and deploys it to Pages.
-Trigger it manually from the Actions tab with `workflow_dispatch`.
+The workflow checks once an hour whether the six-hour sync is due; skipped checks do not
+install dependencies, call AliExpress or deploy. This mitigates delayed/dropped GitHub
+scheduled runs without multiplying API usage. Each due run queries AliExpress, upserts
+prices and history into D1, exports the active catalogue to `src/data/catalog.json`,
+builds the static site and deploys it to Pages. Trigger it manually from the Actions tab
+with `workflow_dispatch`; manual runs always bypass the due check.
 
 ### D1 write budget
 
@@ -141,7 +145,10 @@ sync keeps its footprint small:
 
 - **One full refresh per UTC day** (tracked in `settings.last_full_sync`) rewrites every
   product, refreshes `last_checked_at` and records one history point per product.
-- The other three runs only write products whose price changed.
+- Other due runs only write products whose price changed.
+- Products absent from fresh discovery results for more than seven days are retired;
+  anything seen in the current API run is protected. Retirements trigger a deploy even
+  when no prices changed. Set `STALE_PRODUCT_DAYS` to adjust the conservative grace period.
 - Unused indexes were dropped in `db/trim-indexes.sql`; only category, status and the
   price-history index remain.
 
@@ -173,7 +180,7 @@ node scripts/sync-aliexpress.mjs --audit
 node scripts/sync-aliexpress.mjs --collection=air-fryers --probe="air fryer 5l|air fryer 6l|digital air fryer"
 ```
 
-Local `.env` files may use either the `ALIEXPRESS_*` names or the shorter `AE_APP_KEY` / `AE_APP_SECRET` / `AE_TRACKING_ID` aliases. The GitHub workflow runs every 6 hours, upserts D1, uploads the snapshot to R2 and triggers a Pages build.
+Local `.env` files may use either the `ALIEXPRESS_*` names or the shorter `AE_APP_KEY` / `AE_APP_SECRET` / `AE_TRACKING_ID` aliases. The GitHub workflow performs an hourly due-check and runs the six-hour D1/export/build/deploy cycle only when needed. R2 is not used.
 
 ## Newsletter and contact
 
@@ -185,13 +192,13 @@ Create a Resend account and verify the sending domain. Add these Pages environme
 - `CONTACT_FROM`
 - `TURNSTILE_SECRET_KEY` and `PUBLIC_TURNSTILE_SITE_KEY` (set both or neither; the site injects the widget when the public key is present)
 
-Without Resend, submissions are still stored in D1 when the `DB` binding is available.
+Newsletter signup reports success only after the pending subscriber is stored and Resend accepts the confirmation email. Confirmation links are idempotent, and `/api/newsletter/unsubscribe?token=...` supports GET and one-click POST unsubscription. Contact reports success only when the message is stored in D1 or delivered by Resend; total storage/delivery failure shows an error instead.
 
 ## Accounts
 
 Clerk is wired in conditionally:
 
-- Set `PUBLIC_CLERK_PUBLISHABLE_KEY` in the Pages build environment. When present, the login and registration pages mount Clerk's sign-in/sign-up UI with the site's orange/navy theme.
+- Set `PUBLIC_CLERK_PUBLISHABLE_KEY` and `PUBLIC_ENABLE_ACCOUNTS=true` in the Pages/GitHub build environment. Account links and forms stay hidden unless both are present; without them, login/register/reset URLs show an upfront unavailable message and `/account` is only a local saved-deals list. When enabled, the login and registration pages mount Clerk's sign-in/sign-up UI with the site's orange/navy theme.
 - Set `CLERK_SECRET_KEY` in Pages Functions. The `/api/me`, `/api/saved` and `/api/alerts` endpoints verify the Clerk session and write to D1.
 - The account page loads Clerk client-side, merges local saved deals into the account, and reads saved deals/alerts from D1.
 - Without a publishable key, the custom fallback forms remain visible and show a setup message on submit. This is intentional so the preview never pretends to authenticate.

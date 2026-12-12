@@ -1,16 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductCard from "../../components/ProductCard.astro";
-import { brands, allProducts } from "../../data/site";
+import { activeBrands, productsForBrand } from "../../data/site";
 
 export const getStaticPaths = () =>
-  brands.map((brand) => ({ params: { slug: brand.slug }, props: { brand } }));
+  activeBrands.map((brand) => ({ params: { slug: brand.slug }, props: { brand } }));
 
 const { brand } = Astro.props;
-const brandMatches = allProducts.filter((product) =>
-  product.title.toLowerCase().includes(brand.name.toLowerCase()),
-);
-const items = (brandMatches.length ? brandMatches : allProducts).slice(0, 12);
+const items = productsForBrand(brand.slug).slice(0, 12);
 ---
 
 <BaseLayout

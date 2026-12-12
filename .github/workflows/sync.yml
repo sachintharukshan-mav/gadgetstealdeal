@@ -2,7 +2,9 @@ name: Sync AliExpress catalog
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # GitHub scheduled runs are best-effort. Try once an hour off the busy
+    # top-of-hour mark, but only run the expensive sync when it is due.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -24,32 +26,39 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check whether the six-hour sync is due
+        id: due
+        run: node scripts/check-sync-due.mjs
+
       - uses: actions/setup-node@v4
+        if: steps.due.outputs.due == 'true'
         with:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - if: steps.due.outputs.due == 'true'
+        run: npm ci
 
       - name: Query AliExpress, upsert D1 and compute price signals
+        if: steps.due.outputs.due == 'true'
         id: sync
         run: |
           node scripts/sync-aliexpress.mjs --pages=6 --merge
           if [ -f .sync-no-deploy ] && [ "$(cat .sync-no-deploy)" = "1" ]; then
             echo "skip_deploy=true" >> "$GITHUB_OUTPUT"
-            echo "No price changes; skipping export/build/deploy."
+            echo "No price or catalogue changes; skipping export/build/deploy."
           else
             echo "skip_deploy=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Export the active D1 catalogue for the static build
-        if: steps.sync.outputs.skip_deploy != 'true'
+        if: steps.due.outputs.due == 'true' && steps.sync.outputs.skip_deploy != 'true'
         run: node scripts/export-catalog.mjs
 
       - name: Build
-        if: steps.sync.outputs.skip_deploy != 'true'
+        if: steps.due.outputs.due == 'true' && steps.sync.outputs.skip_deploy != 'true'
         run: npm run build
 
       - name: Deploy to Cloudflare Pages
-        if: steps.sync.outputs.skip_deploy != 'true'
+        if: steps.due.outputs.due == 'true' && steps.sync.outputs.skip_deploy != 'true'
         run: npm run deploy

@@ -50,16 +50,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </p>
         <h2>Email</h2>
         <p><a href="mailto:hello@gadgetstealdeal.com">hello@gadgetstealdeal.com</a></p>
-        <h2>Response time</h2>
-        <p>We usually reply within two working days.</p>
+        <h2>Your email</h2>
+        <p>We use the address you provide only to respond to this message.</p>
       </aside>
     </div>
   </div>
 
   <script>
     const message = document.querySelector<HTMLElement>("[data-form-message]");
-    if (message && new URLSearchParams(location.search).get("sent")) {
-      message.textContent = "Thanks — your message is in. We usually reply within two working days.";
+    const params = new URLSearchParams(location.search);
+    if (message && params.get("sent")) {
+      message.textContent = "Thanks — your message was received. We will use your email only to respond.";
+    }
+    if (message && params.get("error")) {
+      const errors: Record<string, string> = {
+        invalid: "Enter a valid email address and a message of at least five characters.",
+        verification: "The spam verification failed. Please try again.",
+        delivery: "Your message could not be stored or delivered. Please try again or use the email address shown.",
+      };
+      message.textContent = errors[params.get("error") || ""] || "Your message could not be sent. Please try again.";
     }
   </script>
 </BaseLayout>

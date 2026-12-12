@@ -1,5 +1,15 @@
 const DAY = 86_400_000;
 
+export const VERIFIED_DROP_MIN_PCT = 3;
+export const VERIFIED_DROP_MIN_SAVING = 2;
+const DROP_LABEL_DAYS = 30;
+
+const isMaterialDrop = (fromPrice, currentPrice) => {
+  if (!Number.isFinite(fromPrice) || !Number.isFinite(currentPrice) || fromPrice <= 0) return false;
+  const saving = fromPrice - currentPrice;
+  return saving >= VERIFIED_DROP_MIN_SAVING && (saving / fromPrice) * 100 >= VERIFIED_DROP_MIN_PCT;
+};
+
 export const shortDate = (iso) => {
   if (!iso) return null;
   const date = new Date(iso);
@@ -51,8 +61,22 @@ export const computePriceSignals = ({ price, previous, aggregate, now = new Date
   let lastDropFromPrice =
     previous?.last_drop_from_price == null ? null : Number(previous.last_drop_from_price);
 
-  if (hasPrice && hasPrevious && Math.abs(current - previousPriceRaw) >= 0.01) {
-    if (current < previousPriceRaw) {
+  const previousBaseline = Number(previous?.last_drop_from_price);
+  const hadActiveDrop =
+    Boolean(previous?.last_drop_at) &&
+    hasPrevious &&
+    Number.isFinite(previousBaseline) &&
+    previousBaseline > 0 &&
+    isMaterialDrop(previousBaseline, previousPriceRaw);
+
+  if (hasPrice && hasPrevious) {
+    if (hadActiveDrop && isMaterialDrop(previousBaseline, current)) {
+      // Keep the original baseline and date. Small follow-up changes must not
+      // erase a meaningful drop or make it look newly discovered.
+      lastDropAt = previous?.last_drop_at ?? now;
+      lastDropPct = ((previousBaseline - current) / previousBaseline) * 100;
+      lastDropFromPrice = previousBaseline;
+    } else if (current < previousPriceRaw && isMaterialDrop(previousPriceRaw, current)) {
       lastDropAt = now;
       lastDropPct = ((previousPriceRaw - current) / previousPriceRaw) * 100;
       lastDropFromPrice = previousPriceRaw;
@@ -63,12 +87,12 @@ export const computePriceSignals = ({ price, previous, aggregate, now = new Date
     }
   }
 
-  const dropIsRecent = lastDropAt && daysSince(lastDropAt, now) <= 14;
+  const dropIsRecent = lastDropAt && daysSince(lastDropAt, now) <= DROP_LABEL_DAYS;
   const dropIsActive =
     Boolean(lastDropAt) &&
     Number.isFinite(lastDropFromPrice) &&
     hasPrice &&
-    current < lastDropFromPrice;
+    isMaterialDrop(lastDropFromPrice, current);
   const droppedLabel = dropIsActive && dropIsRecent ? shortDate(lastDropAt) : null;
 
   const points = Number(aggregate?.history_points ?? 0) + (hasPrice ? 1 : 0);
@@ -106,6 +130,6 @@ export const computePriceSignals = ({ price, previous, aggregate, now = new Date
     historyDays,
     lastDropAt: lastDropAt || null,
     lastDropPct: lastDropPct == null ? null : Number(lastDropPct.toFixed(2)),
-    previousPrice: dropIsActive ? lastDropFromPrice : null,
+    previousPrice: dropIsActive && dropIsRecent ? lastDropFromPrice : null,
   };
 };

@@ -10,10 +10,8 @@ export const totalPagesFor = (category: Category) =>
 
 export const productsForCategory = (category: Category, page: number): Product[] => {
   const matches = products.filter((product) => product.categorySlug === category.slug);
-  const others = products.filter((product) => product.categorySlug !== category.slug);
-  const pool = [...matches, ...others];
-  const start = ((page - 1) * PER_PAGE) % pool.length;
-  return Array.from({ length: PER_PAGE }, (_, index) => pool[(start + index) % pool.length]);
+  const start = Math.max(0, page - 1) * PER_PAGE;
+  return matches.slice(start, start + PER_PAGE);
 };
 
 export const categoryStaticPaths = homeCategories.map((category) => ({

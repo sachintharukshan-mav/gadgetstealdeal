@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { computePriceSignals } from "./lib/price-metrics.mjs";
-import { selectProductsToWrite, shouldFullSync } from "./lib/sync-plan.mjs";
+import { selectProductsToWrite, selectStaleProductIds, shouldFullSync } from "./lib/sync-plan.mjs";
 
 if (typeof process.loadEnvFile === "function") {
   try {
@@ -32,6 +32,7 @@ const CATEGORY_CAPS = { "car-tech": 400, default: 250 };
 const PAGES = Math.max(1, Math.min(10, Number(argValue("pages", "3")) || 3));
 const ONLY_COLLECTION = argValue("collection", "");
 const CATALOG_OUT = process.env.CATALOG_OUT || "catalog.json";
+const STALE_PRODUCT_DAYS = Math.max(1, Number(process.env.STALE_PRODUCT_DAYS || 7) || 7);
 
 if (!APP_KEY || !APP_SECRET || !TRACKING_ID) {
   console.error(
@@ -836,7 +837,7 @@ const d1Rows = async (sql) => {
 
 const readPreviousPrices = async () => {
   const rows = await d1Rows(
-    "SELECT id, price, last_drop_at, last_drop_pct, last_drop_from_price FROM products WHERE status = 'active'",
+    "SELECT id, price, last_checked_at, last_drop_at, last_drop_pct, last_drop_from_price FROM products WHERE status = 'active'",
   );
   return new Map(rows.map((row) => [String(row.id), row]));
 };
@@ -972,6 +973,21 @@ const readLastFullSync = async () => {
   }
 };
 
+const retireStaleProducts = async (previousPrices, seenIds, now) => {
+  const staleIds = selectStaleProductIds(previousPrices, seenIds, now, STALE_PRODUCT_DAYS);
+  const batchSize = 100;
+  for (let i = 0; i < staleIds.length; i += batchSize) {
+    const ids = staleIds.slice(i, i + batchSize).map(sqlValue).join(",");
+    await d1Query(
+      `UPDATE products SET status = 'inactive', synced_at = ${sqlValue(now)} WHERE status = 'active' AND id IN (${ids})`,
+    );
+  }
+  if (staleIds.length > 0) {
+    console.log(`Retired ${staleIds.length} products unseen for more than ${STALE_PRODUCT_DAYS} days.`);
+  }
+  return staleIds.length;
+};
+
 const main = async () => {
   if (AUDIT) {
     await auditQueries(ONLY_COLLECTION);
@@ -1016,7 +1032,11 @@ const main = async () => {
   console.log("Querying AliExpress Affiliate API…");
   const raw = await queryProducts();
   const mapped = raw.map(toProduct).filter((item) => item && item.title && item.image);
-  let catalog = dedupeCatalog(mapped);
+  const discoveredCatalog = dedupeCatalog(mapped);
+  // Retirement uses fresh API evidence only, never products retained by --merge
+  // or removed by display caps. Recently seen products are always protected.
+  const seenIds = new Set(discoveredCatalog.map((item) => String(item.id)));
+  let catalog = discoveredCatalog;
   if (MERGE) {
     try {
       const existing = JSON.parse(await readFile(CATALOG_OUT, "utf8"));
@@ -1083,6 +1103,7 @@ const main = async () => {
     await d1Query("UPDATE products SET status = 'inactive'").catch(() => undefined);
   }
   if (toWrite.length > 0) await upsertProducts(toWrite);
+  const retiredCount = await retireStaleProducts(previousPrices, seenIds, now);
   if (isFullRun) {
     await d1Query(
       `INSERT INTO settings (key, value) VALUES ('last_full_sync', ${sqlValue(now)})
@@ -1104,8 +1125,8 @@ const main = async () => {
     )}, ${sqlValue(finishedAt)}, ${catalog.length}, ${toWrite.length})`,
   ).catch(() => undefined);
   // Optimization: skip rebuild/deploy when nothing changed on an incremental run.
-  // The scheduled workflow checks this marker to avoid wasting build minutes and Pages deploys.
-  const skipDeploy = !isFullRun && toWrite.length === 0;
+  // Retirements must still publish because they remove stale public products.
+  const skipDeploy = !isFullRun && toWrite.length === 0 && retiredCount === 0;
   await writeFile(".sync-no-deploy", skipDeploy ? "1" : "0", "utf8");
   console.log(skipDeploy ? "No price changes; build/deploy can be skipped." : "Sync complete.");
   if (skipDeploy) console.log("SYNC_NO_DEPLOY=1");

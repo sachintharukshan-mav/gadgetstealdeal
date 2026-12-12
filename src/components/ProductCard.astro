@@ -33,7 +33,7 @@ const goHref = `/go/${product.id}?p=${encodeURIComponent(placement)}`;
       <span class="discount-badge">
         <span class="tri" aria-hidden="true"></span>
         {product.discount}%
-        <small>off</small>
+        <small>off list</small>
       </span>
     )}
     {rank ? (
@@ -79,11 +79,11 @@ const goHref = `/go/${product.id}?p=${encodeURIComponent(placement)}`;
 
     <div class="rating-row">
       <Stars rating={product.rating} />
-      <span class="rating" title="AliExpress seller score">
+      <span class="rating" title="AliExpress positive product rating">
         {product.rating.toFixed(1)} ({compactNumber(product.recentOrders ?? product.reviewCount)}
         {showOrders ? " orders" : ""})
       </span>
-      <span>seller score</span>
+      <span>product rating</span>
     </div>
 
     {showPitch && <p class="product-pitch">{product.pitch}</p>}

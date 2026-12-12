@@ -14,14 +14,14 @@ const { category, products, page, totalPages } = Astro.props;
 const base = `/categories/${category.slug}`;
 const sortOptions = [
   { key: "featured", label: "Featured" },
-  { key: "newest", label: "Newest" },
+  { key: "recent", label: "Recently checked" },
   { key: "price-asc", label: "Price: low to high" },
   { key: "price-desc", label: "Price: high to low" },
   { key: "rating", label: "Top rated" },
   { key: "name", label: "Name: A to Z" },
 ];
 const description2 =
-  "Every listing below is checked for price, seller score and recent order history. Accessories, weak sellers and listings with too little demand are left out, so you can compare a shortlist instead of scrolling through hundreds of near-duplicates.";
+  "Every listing below is checked for price, positive product rating and recent order history. Accessories and listings with too little demand are left out, so you can compare a shortlist instead of scrolling through hundreds of near-duplicates.";
 ---
 
 <div class="wrap">
@@ -51,10 +51,10 @@ const description2 =
 <div class="wrap">
   <div class="cat-pills" aria-label="Subcategories">
     <a class="cat-pill is-active" href={base}>Shop all</a>
-    <a class="cat-pill" href={`${base}?sort=newest`}>Newest arrivals</a>
+    <a class="cat-pill" href={`${base}?sort=recent`}>Recently checked</a>
     <a class="cat-pill" href={`${base}?sort=rating`}>Top rated</a>
-    <a class="cat-pill" href={`${base}?sort=price-asc`}>Under $50</a>
-    <a class="cat-pill" href={`${base}?sort=price-desc`}>Premium picks</a>
+    <a class="cat-pill" href={`${base}?sort=price-asc`}>Price: low to high</a>
+    <a class="cat-pill" href={`${base}?sort=price-desc`}>Price: high to low</a>
   </div>
 
   <div class="cat-toolbar">
@@ -72,18 +72,26 @@ const description2 =
     </div>
   </div>
 
-  <div class="product-grid" data-sort-grid>
-    {products.map((product) => (
-      <div
-        data-sort-item
-        data-price={product.price ?? 0}
-        data-rating={product.rating}
-        data-name={product.title.toLowerCase()}
-      >
-        <ProductCard product={product} showPitch />
-      </div>
-    ))}
-  </div>
+  {products.length > 0 ? (
+    <div class="product-grid" data-sort-grid>
+      {products.map((product) => (
+        <div
+          data-sort-item
+          data-price={product.price ?? 0}
+          data-rating={product.rating}
+          data-checked={product.checkedAt ?? ""}
+          data-name={product.title.toLowerCase()}
+        >
+          <ProductCard product={product} showPitch />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div class="price-drops-empty">
+      <h2>No products in this category yet</h2>
+      <p>We publish only genuine category matches. Check back after the next catalogue sync.</p>
+    </div>
+  )}
 
   <NumberedPagination current={page} total={totalPages} base={base} />
 
@@ -94,9 +102,9 @@ const description2 =
       that spares are easy to find. A lower price is not a saving if replacements cost more than the product.
     </p>
     <p>
-      Check the seller's recent order history and the review score in context. A 96% positive score on a
-      store with 40 orders is a different signal from the same score on a store with 40,000. We show the
-      check time on every card so you know how fresh the price is.
+      Check the product's positive rating and recent order history in context. A 96% positive rating with
+      40 orders is a different signal from the same rating with 40,000. We show the check time on every
+      card so you know how fresh the price is.
     </p>
     <p>
       Finally, compare the delivered price, not the sticker price. Shipping, tax and coupon eligibility can
@@ -117,6 +125,7 @@ const description2 =
   if (grid && sort !== "featured") {
     const items = [...grid.querySelectorAll<HTMLElement>("[data-sort-item]")];
     items.sort((a, b) => {
+      if (sort === "recent") return Date.parse(b.dataset.checked || "") - Date.parse(a.dataset.checked || "");
       if (sort === "price-asc") return Number(a.dataset.price) - Number(b.dataset.price);
       if (sort === "price-desc") return Number(b.dataset.price) - Number(a.dataset.price);
       if (sort === "rating") return Number(b.dataset.rating) - Number(a.dataset.rating);

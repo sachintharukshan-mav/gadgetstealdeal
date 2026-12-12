@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { selectProductsToWrite, shouldFullSync } from "./sync-plan.mjs";
+import { isSyncDue, selectProductsToWrite, selectStaleProductIds, shouldFullSync } from "./sync-plan.mjs";
 
 const catalog = [
   { id: "a", price: 10 },
@@ -60,4 +60,27 @@ test("an empty price on either side is treated as a change", () => {
     false,
   ).map((item) => item.id);
   assert.deepEqual(ids, ["x", "y"]);
+});
+
+test("sync is due without a previous check or after the interval", () => {
+  assert.equal(isSyncDue(null, "2026-12-11T12:00:00.000Z"), true);
+  assert.equal(isSyncDue("2026-12-11T05:59:59.000Z", "2026-12-11T12:00:00.000Z"), true);
+});
+
+test("sync is skipped inside the interval", () => {
+  assert.equal(isSyncDue("2026-12-11T06:00:01.000Z", "2026-12-11T12:00:00.000Z"), false);
+});
+
+test("stale retirement ignores products seen in the current discovery run", () => {
+  const rows = new Map([["seen", { last_checked_at: "2026-12-01T00:00:00.000Z" }]]);
+  assert.deepEqual(selectStaleProductIds(rows, new Set(["seen"]), "2026-12-11T00:00:00.000Z"), []);
+});
+
+test("stale retirement selects only old products missing from discovery", () => {
+  const rows = new Map([
+    ["old", { last_checked_at: "2026-12-01T00:00:00.000Z" }],
+    ["recent", { last_checked_at: "2026-12-10T00:00:00.000Z" }],
+    ["unknown", { last_checked_at: null }],
+  ]);
+  assert.deepEqual(selectStaleProductIds(rows, new Set(), "2026-12-11T00:00:00.000Z"), ["old"]);
 });

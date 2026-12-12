@@ -8,55 +8,64 @@ interface Env {
 
 const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
-export const onRequestPost = async (context: {
-  request: Request;
-  env: Env;
-  waitUntil: (p: Promise<unknown>) => void;
-}) => {
-  const form = await context.request.formData();
+const redirect = (request: Request, params: Record<string, string>) => {
+  const url = new URL("/contact", request.url);
+  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+  return Response.redirect(url.toString(), 303);
+};
+
+export const onRequestPost = async (context: { request: Request; env: Env }) => {
+  const { request, env } = context;
+  const form = await request.formData();
   const name = String(form.get("name") ?? "").trim().slice(0, 120);
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const topic = String(form.get("topic") ?? "").trim().slice(0, 120);
   const message = String(form.get("message") ?? "").trim().slice(0, 5000);
 
-  if (!validEmail(email) || message.length < 5) {
-    return new Response("Please enter a valid email address and message.", { status: 400 });
-  }
+  if (!validEmail(email) || message.length < 5) return redirect(request, { error: "invalid" });
 
   const turnstileToken = String(form.get("cf-turnstile-response") ?? "");
-  if (context.env.TURNSTILE_SECRET_KEY) {
-    const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body: new URLSearchParams({
-        secret: context.env.TURNSTILE_SECRET_KEY,
-        response: turnstileToken,
-        remoteip: context.request.headers.get("cf-connecting-ip") ?? "",
-      }),
-    });
-    const result = (await verify.json()) as { success?: boolean };
-    if (!result.success) return new Response("Verification failed.", { status: 400 });
+  if (env.TURNSTILE_SECRET_KEY) {
+    try {
+      const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        body: new URLSearchParams({
+          secret: env.TURNSTILE_SECRET_KEY,
+          response: turnstileToken,
+          remoteip: request.headers.get("cf-connecting-ip") ?? "",
+        }),
+      });
+      const result = (await verify.json()) as { success?: boolean };
+      if (!verify.ok || !result.success) return redirect(request, { error: "verification" });
+    } catch {
+      return redirect(request, { error: "verification" });
+    }
   }
 
-  if (context.env.DB) {
+  let stored = false;
+  let delivered = false;
+
+  if (env.DB) {
     try {
-      await context.env.DB.prepare(
+      const result = await env.DB.prepare(
         "INSERT INTO contact_messages (id, name, email, topic, message) VALUES (?, ?, ?, ?, ?)",
       )
         .bind(crypto.randomUUID(), name, email, topic, message)
         .run();
+      stored = result.success;
     } catch (error) {
       console.error("contact insert failed", error);
     }
   }
 
-  if (context.env.RESEND_API_KEY) {
-    const to = context.env.CONTACT_TO || "hello@gadgetstealdeal.com";
-    const from = context.env.CONTACT_FROM || "GadgetStealDeal <site@gadgetstealdeal.com>";
-    context.waitUntil(
-      fetch("https://api.resend.com/emails", {
+  if (env.RESEND_API_KEY) {
+    const to = env.CONTACT_TO || "hello@gadgetstealdeal.com";
+    const from = env.CONTACT_FROM || "GadgetStealDeal <site@gadgetstealdeal.com>";
+    try {
+      const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${context.env.RESEND_API_KEY}`,
+          Authorization: `Bearer ${env.RESEND_API_KEY}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -66,9 +75,17 @@ export const onRequestPost = async (context: {
           subject: `[GadgetStealDeal] ${topic || "Contact form"}`,
           text: `${name} <${email}>\n\n${message}`,
         }),
-      }).catch(() => undefined),
-    );
+      });
+      delivered = response.ok;
+      if (!response.ok) console.error("contact email rejected", response.status, await response.text());
+    } catch (error) {
+      console.error("contact email failed", error);
+    }
   }
 
-  return Response.redirect(`${new URL(context.request.url).origin}/contact?sent=1`, 303);
+  // A stored message is a real submission even if the email provider is down;
+  // a delivered email is also sufficient when D1 is unavailable. Never claim
+  // success when both paths failed.
+  if (!stored && !delivered) return redirect(request, { error: "delivery" });
+  return redirect(request, { sent: "1" });
 };

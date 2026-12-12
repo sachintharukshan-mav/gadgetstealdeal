@@ -3,6 +3,7 @@ import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
 import { site, navCategories, homeCategories } from "../data/site";
 import { CURRENCIES } from "../data/currencies";
+import { accountsEnabled } from "../lib/features";
 
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -42,9 +43,11 @@ const isActive = (href: string) =>
       </form>
 
       <div class="header-actions">
-        <a href="/account" class="icon-link" aria-label="Account">
-          <Icon name="user" />
-        </a>
+        {accountsEnabled && (
+          <a href="/account" class="icon-link" aria-label="Account">
+            <Icon name="user" />
+          </a>
+        )}
 
         <div class="locale" data-locale>
           <button
@@ -143,7 +146,7 @@ const isActive = (href: string) =>
         </div>
         <div class="mobile-cat-list">
           <a href={`/categories/${cat.slug}`}>Shop all</a>
-          <a href={`/categories/${cat.slug}?sort=newest`}>Newest arrivals</a>
+          <a href={`/categories/${cat.slug}?sort=recent`}>Recently checked</a>
           <a href={`/categories/${cat.slug}?sort=price-asc`}>Price: low to high</a>
           <a href={`/categories/${cat.slug}?sort=rating`}>Top rated</a>
         </div>
@@ -154,8 +157,8 @@ const isActive = (href: string) =>
       <a href="/best-sellers">Best Sellers</a>
       <a href="/price-drops">Price Drops</a>
       <a href="/cart">View Cart</a>
-      <a href="/account/register">Create Account</a>
-      <a href="/account/login">Log In</a>
+      {accountsEnabled && <a href="/account/register">Create Account</a>}
+      {accountsEnabled && <a href="/account/login">Log In</a>}
     </div>
   </div>
 </div>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { brands } from "../../data/site";
+import { activeBrands } from "../../data/site";
 ---
 
 <BaseLayout
@@ -17,7 +17,7 @@ import { brands } from "../../data/site";
     <section class="section" aria-labelledby="brands-heading">
       <h2 id="brands-heading" class="sr-only">All Brands</h2>
       <div class="brand-grid">
-        {brands.map((brand) => (
+        {activeBrands.map((brand) => (
           <a class="brand-card" href={`/brands/${brand.slug}`}>
             <div>
               <h3>{brand.name}</h3>

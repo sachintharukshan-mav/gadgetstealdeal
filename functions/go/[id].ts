@@ -44,7 +44,7 @@ export const onRequestGet = async (context: { params: { id?: string }; env: Env;
   let row: { affiliate_url: string | null; ali_express_url: string | null; category_slug: string | null; slug: string | null } | null = null;
   try {
     row = await context.env.DB.prepare(
-      "SELECT affiliate_url, ali_express_url, category_slug, slug FROM products WHERE id = ?",
+      "SELECT affiliate_url, ali_express_url, category_slug, slug FROM products WHERE id = ? AND status = 'active'",
     )
       .bind(id)
       .first<{ affiliate_url: string | null; ali_express_url: string | null; category_slug: string | null; slug: string | null }>();
@@ -53,6 +53,12 @@ export const onRequestGet = async (context: { params: { id?: string }; env: Env;
   }
 
   const rawTarget = row?.affiliate_url || row?.ali_express_url || null;
+  if (!row || !rawTarget || !isAllowed(rawTarget)) {
+    const destination = row?.category_slug ? `/categories/${row.category_slug}/` : fallback;
+    return Response.redirect(new URL(destination, requestUrl.origin).toString(), 302);
+  }
+
+  // Only valid, active products may create an analytics row.
   const country = context.request.headers.get("cf-ipcountry") ?? "";
   const referrer = context.request.headers.get("referer")?.slice(0, 500) ?? "";
 
@@ -91,11 +97,6 @@ export const onRequestGet = async (context: { params: { id?: string }; env: Env;
       }
     })(),
   );
-
-  if (!row || !rawTarget || !isAllowed(rawTarget)) {
-    const destination = row?.category_slug ? `/categories/${row.category_slug}/` : fallback;
-    return Response.redirect(new URL(destination, requestUrl.origin).toString(), 302);
-  }
 
   const targetUrl = new URL(rawTarget);
   if (targetUrl.protocol === "http:") targetUrl.protocol = "https:";

@@ -181,7 +181,7 @@ const brands = ["Anker", "Baseus", "Ugreen", "Xiaomi", "Roborock", "JBL", "Dream
       return `<article class="product-card">
         <div class="product-media">
           <a href="${details}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" width="800" height="800" loading="lazy" decoding="async"></a>
-          ${item.discount > 0 ? `<span class="discount-badge"><span class="tri" aria-hidden="true"></span>${item.discount}%<small>off</small></span>` : ""}
+          ${item.discount > 0 ? `<span class="discount-badge"><span class="tri" aria-hidden="true"></span>${item.discount}%<small>off list</small></span>` : ""}
         </div>
         <div class="product-card-body">
           <h3 class="product-card-title"><a href="${details}">${escapeHtml(item.title)}</a></h3>
@@ -189,7 +189,7 @@ const brands = ["Anker", "Baseus", "Ugreen", "Xiaomi", "Roborock", "JBL", "Dream
             ${verdict}<span>AliExpress</span>
             ${item.droppedLabel ? `<span class="drop">Dropped ${escapeHtml(item.droppedLabel)}</span>` : `<span class="clock"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>Checked ${item.checkedAt ? `<time datetime="${escapeHtml(item.checkedAt)}">${escapeHtml(item.checkedLabel)}</time>` : escapeHtml(item.checkedLabel)}</span>`}
           </div>
-          <div class="rating-row">${stars(item.rating)}<span class="rating" title="AliExpress seller score">${item.rating.toFixed(1)} (${compactNumber(item.reviewCount)})</span><span>seller score</span></div>
+          <div class="rating-row">${stars(item.rating)}<span class="rating" title="AliExpress product rating">${item.rating.toFixed(1)} (${compactNumber(item.reviewCount)})</span><span>product rating</span></div>
           <p class="product-pitch">${escapeHtml(item.pitch)}</p>
           ${item.listPrice != null ? `<p class="product-list-price">List price <s>${money(item.listPrice)}</s></p>` : ""}
           <div class="product-actions">

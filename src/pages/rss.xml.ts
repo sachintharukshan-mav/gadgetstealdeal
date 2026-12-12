@@ -17,7 +17,7 @@ export const GET = () => {
       product.previousPrice != null ? `Was ${formatMoney(product.previousPrice)}` : null,
       product.price != null ? `now ${formatMoney(product.price)}` : null,
       product.droppedLabel ? `Dropped ${product.droppedLabel}` : null,
-      `Seller score ${product.rating.toFixed(1)} / 5.`,
+      `Positive product rating ${product.rating.toFixed(1)} / 5.`,
     ]
       .filter(Boolean)
       .join(". ");

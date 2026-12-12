@@ -4,25 +4,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Our Newsletter"
-  description="One email a week with the AliExpress price drops worth knowing about."
+  description="Occasional emails with verified AliExpress price drops and new buying guides."
 >
   <div class="wrap">
     <div class="page-intro">
       <h1>Our Newsletter</h1>
-      <p>One email a week when something worth knowing about drops in price.</p>
+      <p>Verified price drops and useful buying guides, sent when there is something worth sharing.</p>
       <div class="page-rule"></div>
     </div>
 
     <div class="newsletter-page">
       <div>
-        <h2>The biggest drops, weekly</h2>
+        <h2>Verified deals and useful guides</h2>
         <p>
-          We collect the price moves that are actually worth a look and send one short email. No daily pings,
-          no fake countdowns, no “exclusive” coupon that was already on the listing.
+          Join the list for a short email when there is something worth sharing. No daily pings, no fake
+          countdowns, and no “exclusive” coupon that was already on the listing.
         </p>
         <ul>
-          <li>A handful of genuinely reduced home gadgets.</li>
-          <li>One email a week, usually Sunday.</li>
+          <li>A handful of genuinely reduced home gadgets and practical guides.</li>
+          <li>Occasional emails rather than a fixed daily digest.</li>
           <li>Unsubscribe from any email in one click.</li>
         </ul>
       </div>
@@ -46,10 +46,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     const params = new URLSearchParams(location.search);
     const message = document.querySelector<HTMLElement>("[data-form-message]");
     if (message && params.get("subscribed")) {
-      message.textContent = "Thanks — check your inbox to confirm the subscription.";
+      message.textContent = "Thanks — your signup was saved and a confirmation email was sent. Check your inbox.";
     }
     if (message && params.get("confirmed")) {
       message.textContent = "Your subscription is confirmed. Welcome aboard.";
+    }
+    if (message && params.get("already")) {
+      message.textContent = "This email address is already confirmed on the list.";
+    }
+    if (message && params.get("unsubscribed")) {
+      message.textContent = "You have been unsubscribed. No further newsletter emails will be sent.";
+    }
+    if (message && params.get("error")) {
+      const errors: Record<string, string> = {
+        "invalid-email": "Enter a valid email address.",
+        verification: "The spam verification failed. Please try again.",
+        unavailable: "Newsletter signup is temporarily unavailable while email delivery is being configured.",
+        storage: "We could not save your subscription. Please try again.",
+        email: "Your signup was saved, but the confirmation email could not be sent. Please try again.",
+      };
+      message.textContent = errors[params.get("error") || ""] || "Something went wrong. Please try again.";
     }
   </script>
 </BaseLayout>

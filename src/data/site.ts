@@ -21,6 +21,7 @@ export type Product = {
   badge: ProductBadge;
   checkedLabel: string;
   checkedAt?: string;
+  firstSeenAt?: string | null;
   droppedLabel?: string;
   lowestPrice?: number | null;
   lowestPrice30?: number | null;
@@ -51,6 +52,22 @@ export type Guide = {
   excerpt: string;
   image: string;
   author: string;
+};
+
+export const VERIFIED_DROP_MIN_PCT = 3;
+export const VERIFIED_DROP_MIN_SAVING = 2;
+
+export const isVerifiedDrop = (
+  product: Pick<Product, "price" | "previousPrice" | "lastDropPct">,
+): boolean => {
+  const price = Number(product.price ?? 0);
+  const previousPrice = Number(product.previousPrice ?? 0);
+  return (
+    Number(product.lastDropPct ?? 0) >= VERIFIED_DROP_MIN_PCT &&
+    previousPrice > 0 &&
+    price > 0 &&
+    previousPrice - price >= VERIFIED_DROP_MIN_SAVING
+  );
 };
 
 export const site = {
@@ -774,6 +791,7 @@ type CatalogRow = {
   badge?: ProductBadge;
   checkedLabel?: string;
   checkedAt?: string;
+  firstSeenAt?: string | null;
   droppedLabel?: string;
   lowestPrice?: number | null;
   lowestPrice30?: number | null;
@@ -790,38 +808,49 @@ type CatalogRow = {
 
 const liveProducts: Product[] = (Array.isArray(catalogData) ? (catalogData as CatalogRow[]) : [])
   .filter((row) => row?.id && row?.slug && row?.title)
-  .map((row) => ({
-    id: String(row.id),
-    slug: String(row.slug),
-    title: String(row.title),
-    shortTitle: String(row.shortTitle || row.title),
-    pitch: String(row.pitch || row.summary || "A current AliExpress pick."),
-    image: String(row.image || "/fixtures/products/hero-soundbar.jpg"),
-    images: Array.isArray(row.images) ? row.images.filter(Boolean).map(String) : undefined,
-    alt: String(row.alt || row.title),
-    price: row.price ?? null,
-    listPrice: row.listPrice ?? null,
-    discount: Number(row.discount || 0),
-    rating: Number(row.rating || 0),
-    sellerRating: row.sellerRating ?? null,
-    reviewCount: Number(row.reviewCount || row.recentOrders || 0),
-    recentOrders: Number(row.recentOrders ?? row.reviewCount ?? 0),
-    badge: row.badge || null,
-    checkedLabel: String(row.checkedLabel || "recently"),
-    checkedAt: row.checkedAt,
-    droppedLabel: row.droppedLabel,
-    lowestPrice: row.lowestPrice ?? null,
-    lowestPrice30: row.lowestPrice30 ?? null,
-    averagePrice30: row.averagePrice30 ?? null,
-    historyPoints: Number(row.historyPoints ?? 0),
-    historyDays: Number(row.historyDays ?? 0),
-    lastDropAt: row.lastDropAt ?? null,
-    lastDropPct: row.lastDropPct ?? null,
-    previousPrice: row.previousPrice ?? null,
-    category: String(row.category || "Home Gadgets"),
-    categorySlug: String(row.categorySlug || "home"),
-    featured: Boolean(row.featured),
-  }));
+  .map((row) => {
+    const product: Product = {
+      id: String(row.id),
+      slug: String(row.slug),
+      title: String(row.title),
+      shortTitle: String(row.shortTitle || row.title),
+      pitch: String(row.pitch || row.summary || "A current AliExpress pick."),
+      image: String(row.image || "/fixtures/products/hero-soundbar.jpg"),
+      images: Array.isArray(row.images) ? row.images.filter(Boolean).map(String) : undefined,
+      alt: String(row.alt || row.title),
+      price: row.price ?? null,
+      listPrice: row.listPrice ?? null,
+      discount: Number(row.discount || 0),
+      rating: Number(row.rating || 0),
+      sellerRating: row.sellerRating ?? null,
+      reviewCount: Number(row.reviewCount || row.recentOrders || 0),
+      recentOrders: Number(row.recentOrders ?? row.reviewCount ?? 0),
+      badge: row.badge || null,
+      checkedLabel: String(row.checkedLabel || "recently"),
+      checkedAt: row.checkedAt,
+      firstSeenAt: row.firstSeenAt ?? null,
+      droppedLabel: row.droppedLabel,
+      lowestPrice: row.lowestPrice ?? null,
+      lowestPrice30: row.lowestPrice30 ?? null,
+      averagePrice30: row.averagePrice30 ?? null,
+      historyPoints: Number(row.historyPoints ?? 0),
+      historyDays: Number(row.historyDays ?? 0),
+      lastDropAt: row.lastDropAt ?? null,
+      lastDropPct: row.lastDropPct ?? null,
+      previousPrice: row.previousPrice ?? null,
+      category: String(row.category || "Home Gadgets"),
+      categorySlug: String(row.categorySlug || "home"),
+      featured: Boolean(row.featured),
+    };
+    // Also sanitize older D1 rows until the next sync clears their micro-drops.
+    if (!isVerifiedDrop(product)) {
+      product.droppedLabel = undefined;
+      product.lastDropAt = null;
+      product.lastDropPct = null;
+      product.previousPrice = null;
+    }
+    return product;
+  });
 
 export const products: Product[] = liveProducts.length ? liveProducts : fixtureProducts;
 const preferredHeroCategories = new Set([
@@ -856,18 +885,27 @@ if (liveProducts.length) {
     .filter((value): value is string => Boolean(value))
     .sort()
     .at(-1);
-  if (latestCheck) site.lastCheckedAt = latestCheck;
+  if (latestCheck) {
+    site.lastCheckedAt = latestCheck;
+    // Absolute server-rendered text stays truthful without JavaScript. The
+    // header progressively enhances it into a relative "hours ago" label.
+    site.updatedLabel = new Date(latestCheck).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+    site.lastPriceCheck = site.updatedLabel;
+  }
   site.priceDrops7d = liveProducts.filter((product) => {
-    if (!product.lastDropAt || (product.lastDropPct ?? 0) <= 0) return false;
+    if (!product.lastDropAt || !isVerifiedDrop(product)) return false;
     const age = Date.now() - new Date(product.lastDropAt).getTime();
     return age >= 0 && age <= 7 * 86_400_000;
   }).length;
   for (const category of homeCategories) {
     const matches = liveProducts.filter((product) => product.categorySlug === category.slug);
-    if (matches.length > 0) {
-      category.count = matches.length;
-      category.image = matches[0].image;
-    }
+    category.count = matches.length;
+    if (matches.length > 0) category.image = matches[0].image;
   }
 }
 
@@ -911,14 +949,15 @@ function dollarSaving(product: Product) {
 }
 
 function dealScore(product: Product) {
-  const verifiedDrop = Number(product.lastDropPct ?? 0);
+  const verifiedDrop = isVerifiedDrop(product) ? Number(product.lastDropPct ?? 0) : 0;
   const listDiscount = Number(product.discount ?? 0);
   const price = Number(product.price ?? 0);
   const saving = dollarSaving(product);
   const tier = CATEGORY_TIER[product.categorySlug] ?? "curate";
   const tierWeight = tier === "focus" ? 1.35 : tier === "curate" ? 1 : 0.55;
   const lowTicketPenalty = price > 0 && price < 20 ? 0.72 : 1;
-  // Weight verified drops and real $ savings so higher-commission items surface.
+  // Verified savings and demand lead; price/AOV also affects ordering and is
+  // disclosed in the editorial policy because it can increase commission potential.
   return (
     (verifiedDrop > 0 ? verifiedDrop * 1.6 : listDiscount * 0.25) *
     Math.log10(orderCount(product) + 10) *
@@ -940,7 +979,7 @@ export const homepageDeals = diversify(
     .filter(
       (product) =>
         product.price != null &&
-        ((product.lastDropPct ?? 0) > 0 || product.discount >= 20) &&
+        (isVerifiedDrop(product) || product.discount >= 20) &&
         (isPromoted(product) || (product.price ?? 0) >= 60),
     )
     .sort((a, b) => dealScore(b) - dealScore(a)),
@@ -958,7 +997,7 @@ export const bestSellers = sortedByOrders.slice(0, 100);
 
 export const priceDrops = [...products]
   .filter((product) => {
-    if (!product.lastDropAt || (product.lastDropPct ?? 0) <= 0) return false;
+    if (!product.lastDropAt || !isVerifiedDrop(product)) return false;
     const age = Date.now() - new Date(product.lastDropAt).getTime();
     return age >= 0 && age <= 30 * 86_400_000;
   })
@@ -1012,20 +1051,19 @@ const fixtureTrendingDeals = [
 
 export const trendingDeals = liveProducts.length
   ? [...products]
-      .filter((item) => item.price != null && (item.lastDropPct != null || item.discount > 0))
-      .sort(
-        (a, b) =>
-          (b.lastDropPct ?? 0) * 2 +
-          b.discount * 0.3 -
-          ((a.lastDropPct ?? 0) * 2 + a.discount * 0.3),
-      )
+      .filter((item) => item.price != null && (isVerifiedDrop(item) || item.discount > 0))
+      .sort((a, b) => {
+        const aDrop = isVerifiedDrop(a) ? Number(a.lastDropPct ?? 0) : 0;
+        const bDrop = isVerifiedDrop(b) ? Number(b.lastDropPct ?? 0) : 0;
+        return bDrop * 2 + b.discount * 0.3 - (aDrop * 2 + a.discount * 0.3);
+      })
       .slice(0, 4)
       .map((item) => ({
         title: item.shortTitle,
         image: item.image,
         price: item.price ?? 0,
-        discount: item.lastDropPct != null ? Math.round(item.lastDropPct) : item.discount,
-        kind: item.lastDropPct != null ? "drop" : "off",
+        discount: isVerifiedDrop(item) ? Math.round(item.lastDropPct ?? 0) : item.discount,
+        kind: isVerifiedDrop(item) ? "drop" : "off",
       }))
   : fixtureTrendingDeals;
 
@@ -1189,7 +1227,7 @@ export const popularGuides: Guide[] = [
     slug: "how-to-spot-a-real-aliexpress-deal",
     date: "2026-11-04",
     tag: "How-To",
-    excerpt: "Check the list price history, seller rating and shipping cost before the discount.",
+    excerpt: "Check the list price history, product rating and shipping cost before the discount.",
     image: "/fixtures/articles/bose.jpg",
     author: "Editorial Team",
   },
@@ -1291,7 +1329,7 @@ export const homepageGuides = [...popularGuides].sort((a, b) => {
 export const faqs = [
   {
     q: "How do you choose what to recommend?",
-    a: "We compare products on price, seller rating and what the listing actually includes. We favour products with a clear specification, a real warranty and enough order history to judge. A discount alone is not enough.",
+    a: "We compare products on price, positive product rating, recent orders and what the listing actually includes. We favour clear specifications and enough order history to judge. A seller's list-price discount alone is not enough.",
   },
   {
     q: "Do you sell these yourself?",
@@ -1307,20 +1345,37 @@ export const faqs = [
   },
   {
     q: "Why is a popular product missing?",
-    a: "Usually because it did not earn a place. A shortlist that includes everything is a catalogue, and a catalogue is not a recommendation. We leave out products with weak seller history, unclear specs or prices that are not actually competitive.",
+    a: "Usually because it did not earn a place. A shortlist that includes everything is a catalogue, and a catalogue is not a recommendation. We leave out products with weak order history, unclear specs or prices that are not actually competitive.",
   },
 ];
 
 export const brands = [
-  { name: "Anker", slug: "anker", count: 84, description: "Chargers, power banks, audio and smart home accessories." },
-  { name: "Baseus", slug: "baseus", count: 76, description: "Affordable desk, charging and car accessories." },
-  { name: "Ugreen", slug: "ugreen", count: 68, description: "Cables, hubs, chargers and practical desk tech." },
-  { name: "Xiaomi", slug: "xiaomi", count: 61, description: "Smart home, personal care and everyday electronics." },
-  { name: "Roborock", slug: "roborock", count: 24, description: "Robot vacuums and floor-care machines." },
-  { name: "JBL", slug: "jbl", count: 19, description: "Portable speakers, headphones and TV audio." },
-  { name: "Dreame", slug: "dreame", count: 22, description: "Cordless vacuums, hair tools and floor care." },
-  { name: "TP-Link", slug: "tp-link", count: 31, description: "Wi-Fi, smart plugs, cameras and networking." },
+  { name: "Anker", slug: "anker", count: 0, description: "Chargers, power banks, audio and smart home accessories." },
+  { name: "Baseus", slug: "baseus", count: 0, description: "Affordable desk, charging and car accessories." },
+  { name: "Ugreen", slug: "ugreen", count: 0, description: "Cables, hubs, chargers and practical desk tech." },
+  { name: "Xiaomi", slug: "xiaomi", count: 0, description: "Smart home, personal care and everyday electronics." },
+  { name: "Roborock", slug: "roborock", count: 0, description: "Robot vacuums and floor-care machines." },
+  { name: "JBL", slug: "jbl", count: 0, description: "Portable speakers, headphones and TV audio." },
+  { name: "Dreame", slug: "dreame", count: 0, description: "Cordless vacuums, hair tools and floor care." },
+  { name: "TP-Link", slug: "tp-link", count: 0, description: "Wi-Fi, smart plugs, cameras and networking." },
 ];
+
+const brandAliases: Record<string, string[]> = {
+  "tp-link": ["tp-link", "tp link"],
+};
+
+const brandPattern = (value: string) =>
+  new RegExp(`\\b${value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "[\\s-]+")}\\b`, "i");
+
+export const productsForBrand = (slug: string): Product[] => {
+  const brand = brands.find((item) => item.slug === slug);
+  if (!brand) return [];
+  const patterns = (brandAliases[slug] ?? [brand.name]).map(brandPattern);
+  return allProducts.filter((product) => patterns.some((pattern) => pattern.test(product.title)));
+};
+
+for (const brand of brands) brand.count = productsForBrand(brand.slug).length;
+export const activeBrands = brands.filter((brand) => brand.count > 0);
 
 export const footerGroups = [
   {
@@ -1347,12 +1402,7 @@ export const footerGroups = [
   {
     title: "By brand",
     links: [
-      { label: "Anker", href: "/brands/anker" },
-      { label: "Baseus", href: "/brands/baseus" },
-      { label: "Ugreen", href: "/brands/ugreen" },
-      { label: "Xiaomi", href: "/brands/xiaomi" },
-      { label: "Roborock", href: "/brands/roborock" },
-      { label: "JBL", href: "/brands/jbl" },
+      ...activeBrands.slice(0, 6).map((brand) => ({ label: brand.name, href: `/brands/${brand.slug}` })),
       { label: "All brands", href: "/brands" },
     ],
   },
@@ -1377,7 +1427,7 @@ export const formatMoney = (value: number | null) =>
       });
 
 export const formatDate = (iso: string) => {
-  const date = new Date(`${iso}T12:00:00Z`);
+  const date = new Date(iso.includes("T") ? iso : `${iso}T12:00:00Z`);
   return date.toLocaleDateString("en-US", {
     day: "numeric",
     month: "short",
