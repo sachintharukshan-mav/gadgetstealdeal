@@ -20,13 +20,13 @@ const checkedDate = formatDate(site.lastCheckedAt);
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: `${title} — GadgetStealDeal`,
+  name: `${title} — DealProven`,
   description,
   numberOfItems: items.length,
   itemListElement: items.slice(0, 10).map((product, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    url: `https://gadgetstealdeal.com/products/${product.slug}/`,
+    url: `https://dealproven.com/products/${product.slug}/`,
     name: product.title,
   })),
 };

@@ -1,6 +1,8 @@
-﻿# GadgetStealDeal
+﻿# DealProven
 
 An Astro storefront for AliExpress affiliate deals, built to match the layout and visual system of `gadgetsteal.com` while using original branding and content.
+
+> Rebranded to **DealProven**. The Cloudflare project, D1 database and GitHub repository intentionally retain their existing `gadgetstealdeal` identifiers so deployments and automation keep working.
 
 ## Current status
 
@@ -32,7 +34,7 @@ An Astro storefront for AliExpress affiliate deals, built to match the layout an
 
 ### Still pending
 
-- Custom domain `gadgetstealdeal.com` is not registered yet
+- Custom domain `dealproven.com` is not registered yet
 - R2 is not enabled on the account; product images currently use AliExpress hotlinks
 - **GitHub Actions is connected**: [sachintharukshan-mav/gadgetstealdeal](https://github.com/sachintharukshan-mav/gadgetstealdeal) runs the sync, D1 export, build and deploy every 6 hours
 - Clerk keys are missing, so account login/saved deals/alerts are dormant
@@ -79,7 +81,7 @@ node scripts/screenshot-pages.mjs
 
 ## Cloudflare setup
 
-1. Create a Cloudflare account and add `gadgetstealdeal.com`.
+1. Create a Cloudflare account and add `dealproven.com`.
 2. Create a Pages project connected to this repository.
    - Build command: `npm run build`
    - Output directory: `dist`
@@ -93,7 +95,7 @@ npx wrangler d1 execute gadgetstealdeal --remote --file=db/seed.sql
 ```
 
 6. Bind D1 as `DB` in the Pages project settings (or use `wrangler.toml`).
-7. Add the custom domain `gadgetstealdeal.com` and `www`.
+7. Add the custom domain `dealproven.com` and `www`.
 
 ### Deploying a large build
 
@@ -187,7 +189,7 @@ Local `.env` files may use either the `ALIEXPRESS_*` names or the shorter `AE_AP
 Create a Resend account and verify the sending domain. Add these Pages environment variables:
 
 - `RESEND_API_KEY`
-- `NEWSLETTER_FROM` (e.g. `GadgetStealDeal <newsletter@gadgetstealdeal.com>`)
+- `NEWSLETTER_FROM` (e.g. `DealProven <newsletter@dealproven.com>`)
 - `CONTACT_TO`
 - `CONTACT_FROM`
 - `TURNSTILE_SECRET_KEY` and `PUBLIC_TURNSTILE_SITE_KEY` (set both or neither; the site injects the widget when the public key is present)
@@ -238,7 +240,7 @@ Run the screenshot scripts and compare at 1440 and 390. The Astro dev toolbar is
 
 ## To do before launch
 
-- Register `gadgetstealdeal.com` and attach it to the Pages project
+- Register `dealproven.com` and attach it to the Pages project
 - Complete Clerk account integration and saved/alerts APIs
 - Add R2 image mirroring and WebP resizing to the sync job
 - Add Decap CMS for guides/homepage curation

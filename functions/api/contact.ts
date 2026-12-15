@@ -59,8 +59,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
   }
 
   if (env.RESEND_API_KEY) {
-    const to = env.CONTACT_TO || "hello@gadgetstealdeal.com";
-    const from = env.CONTACT_FROM || "GadgetStealDeal <site@gadgetstealdeal.com>";
+    const to = env.CONTACT_TO || "hello@dealproven.com";
+    const from = env.CONTACT_FROM || "DealProven <site@dealproven.com>";
     try {
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -72,7 +72,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           from,
           to: [to],
           reply_to: email,
-          subject: `[GadgetStealDeal] ${topic || "Contact form"}`,
+          subject: `[DealProven] ${topic || "Contact form"}`,
           text: `${name} <${email}>\n\n${message}`,
         }),
       });

@@ -2,8 +2,8 @@ const CF_ACCOUNT = process.env.CF_ACCOUNT_ID || "";
 const CF_D1 = process.env.CF_D1_DATABASE_ID || "";
 const CF_TOKEN = process.env.CF_API_TOKEN || "";
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
-const FROM = process.env.ALERTS_FROM || "GadgetStealDeal <alerts@gadgetstealdeal.com>";
-const SITE = process.env.SITE_URL || "https://gadgetstealdeal.com";
+const FROM = process.env.ALERTS_FROM || "DealProven <alerts@dealproven.com>";
+const SITE = process.env.SITE_URL || "https://dealproven.com";
 
 if (!CF_ACCOUNT || !CF_D1 || !CF_TOKEN) {
   console.error("Missing Cloudflare D1 credentials.");
@@ -86,7 +86,7 @@ for (const [, group] of groups) {
     .join("");
 
   const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#334155">
-    <p style="font-size:13px;color:#ff6a13;font-weight:700;text-transform:uppercase;letter-spacing:.05em">GadgetStealDeal</p>
+    <p style="font-size:13px;color:#ff6a13;font-weight:700;text-transform:uppercase;letter-spacing:.05em">DealProven</p>
     <h1 style="font-size:24px;color:#0f1f3d">Your saved deals reached the target</h1>
     <p>One weekly check of the deals you saved. Prices are the last figure we recorded; confirm on AliExpress.</p>
     <table style="width:100%;border-collapse:collapse">${items}</table>
@@ -103,7 +103,7 @@ for (const [, group] of groups) {
     body: JSON.stringify({
       from: FROM,
       to: [group.email],
-      subject: "Your GadgetStealDeal price alerts",
+      subject: "Your DealProven price alerts",
       html,
     }),
   });

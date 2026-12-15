@@ -3,7 +3,7 @@ interface Props {
   class?: string;
   label?: string;
 }
-const { class: className = "", label = "GadgetStealDeal home" } = Astro.props;
+const { class: className = "", label = "DealProven home" } = Astro.props;
 ---
 
 <a href="/" class:list={["logo", className]} aria-label={label}>
@@ -23,5 +23,5 @@ const { class: className = "", label = "GadgetStealDeal home" } = Astro.props;
       fill="#fff"
     />
   </svg>
-  <span class="logo-word">Gadget<span class="accent">StealDeal</span></span>
+  <span class="logo-word">Deal<span class="accent">Proven</span></span>
 </a>

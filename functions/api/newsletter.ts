@@ -66,7 +66,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
   }
 
   const origin = new URL(request.url).origin;
-  const from = env.NEWSLETTER_FROM || "GadgetStealDeal <newsletter@gadgetstealdeal.com>";
+  const from = env.NEWSLETTER_FROM || "DealProven <newsletter@dealproven.com>";
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -77,7 +77,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       body: JSON.stringify({
         from,
         to: [email],
-        subject: "Confirm your GadgetStealDeal newsletter",
+        subject: "Confirm your DealProven newsletter",
         html: `<p>One click to confirm your subscription:</p><p><a href="${origin}/api/newsletter/confirm?token=${encodeURIComponent(token)}">Confirm subscription</a></p><p>If you did not ask for this, ignore the email.</p><p><a href="${origin}/api/newsletter/unsubscribe?token=${encodeURIComponent(token)}">Unsubscribe</a></p>`,
       }),
     });

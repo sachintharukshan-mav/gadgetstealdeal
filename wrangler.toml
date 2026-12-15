@@ -16,6 +16,6 @@ database_id = "289ac594-905e-4d22-811d-2d4b9b9572eb"
 # dataset = "gsd_clicks"
 
 [vars]
-SITE_URL = "https://gadgetstealdeal.com"
+SITE_URL = "https://dealproven.com"
 MARKET_COUNTRY = "US"
 MARKET_CURRENCY = "USD"

@@ -16,14 +16,14 @@ const byOver100 = priceDrops.filter((p) => (p.price ?? 0) >= 100).slice(0, 100);
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "GadgetStealDeal verified price drops",
+  name: "DealProven verified price drops",
   description:
-    "AliExpress products whose current price is below the last price recorded by GadgetStealDeal.",
+    "AliExpress products whose current price is below the last price recorded by DealProven.",
   numberOfItems: priceDrops.length,
   itemListElement: priceDrops.slice(0, 10).map((product, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    url: `https://gadgetstealdeal.com/products/${product.slug}/`,
+    url: `https://dealproven.com/products/${product.slug}/`,
     name: product.title,
   })),
 };
@@ -37,7 +37,7 @@ const views = [
 
 <BaseLayout
   title="Verified Price Drops on AliExpress"
-  description="Products whose current AliExpress price is below the last price recorded by GadgetStealDeal. We compare against our own price history, not the seller's list price."
+  description="Products whose current AliExpress price is below the last price recorded by DealProven. We compare against our own price history, not the seller's list price."
 >
   <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 

@@ -51,13 +51,13 @@ const articleSchema = {
   articleSection: guide.tag,
   datePublished: guide.date,
   dateModified: guide.date,
-  publisher: { "@type": "Organization", name: "GadgetStealDeal" },
-  mainEntityOfPage: `https://gadgetstealdeal.com/articles/${guide.slug}/`,
-  image: [new URL(guide.image, Astro.site ?? "https://gadgetstealdeal.com").toString()],
+  publisher: { "@type": "Organization", name: "DealProven" },
+  mainEntityOfPage: `https://dealproven.com/articles/${guide.slug}/`,
+  image: [new URL(guide.image, Astro.site ?? "https://dealproven.com").toString()],
   author: {
     "@type": "Organization",
     name: guide.author,
-    url: "https://gadgetstealdeal.com/authors/editorial-team",
+    url: "https://dealproven.com/authors/editorial-team",
   },
 };
 
@@ -293,7 +293,7 @@ const faqSchema = content
         <div class="article-disclaimer">
           <p>
             Prices and ratings were recorded when this guide was last checked. AliExpress changes prices and
-            availability constantly. The retailer page shows the price you will actually pay. GadgetStealDeal
+            availability constantly. The retailer page shows the price you will actually pay. DealProven
             is an AliExpress affiliate and may earn a commission from links on this page.
           </p>
         </div>
@@ -303,7 +303,7 @@ const faqSchema = content
           <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(Astro.url.toString())}`} target="_blank" rel="noopener">Facebook</a>
           <a href={`https://x.com/intent/post?text=${encodeURIComponent(guide.title)}&url=${encodeURIComponent(Astro.url.toString())}`} target="_blank" rel="noopener">X</a>
           <a href={`https://www.reddit.com/submit?url=${encodeURIComponent(Astro.url.toString())}&title=${encodeURIComponent(guide.title)}`} target="_blank" rel="noopener">Reddit</a>
-          <a href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(Astro.url.toString())}&media=${encodeURIComponent(new URL(guide.image, Astro.site ?? "https://gadgetstealdeal.com").toString())}&description=${encodeURIComponent(guide.title)}`} target="_blank" rel="noopener">Pinterest</a>
+          <a href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(Astro.url.toString())}&media=${encodeURIComponent(new URL(guide.image, Astro.site ?? "https://dealproven.com").toString())}&description=${encodeURIComponent(guide.title)}`} target="_blank" rel="noopener">Pinterest</a>
           <a href={`https://wa.me/?text=${encodeURIComponent(`${guide.title} ${Astro.url.toString()}`)}`} target="_blank" rel="noopener">WhatsApp</a>
           <a href={`mailto:?subject=${encodeURIComponent(guide.title)}&body=${encodeURIComponent(`${guide.title}\n\n${Astro.url.toString()}`)}`}>Email</a>
         </div>

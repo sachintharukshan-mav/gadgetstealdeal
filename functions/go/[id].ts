@@ -20,7 +20,7 @@ const isAllowed = (value: string) => {
 
 const safeRedirect = (value: string) => {
   try {
-    const url = new URL(value, "https://gadgetstealdeal.pages.dev");
+    const url = new URL(value, "https://dealproven.com");
     if (!url.pathname.startsWith("/") || url.pathname.startsWith("//")) return "/price-drops/";
     return `${url.pathname}${url.search}`;
   } catch {

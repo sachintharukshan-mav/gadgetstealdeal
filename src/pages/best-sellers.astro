@@ -14,13 +14,13 @@ const checkedDate = new Date(site.lastCheckedAt).toLocaleDateString("en-US", {
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "GadgetStealDeal Best Sellers",
-  description: "The most-ordered products in the GadgetStealDeal AliExpress catalogue.",
+  name: "DealProven Best Sellers",
+  description: "The most-ordered products in the DealProven AliExpress catalogue.",
   numberOfItems: bestSellers.length,
   itemListElement: bestSellers.slice(0, 10).map((product, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    url: `https://gadgetstealdeal.com/products/${product.slug}/`,
+    url: `https://dealproven.com/products/${product.slug}/`,
     name: product.title,
   })),
 };
@@ -28,7 +28,7 @@ const itemListSchema = {
 
 <BaseLayout
   title="Best Sellers: The Hottest AliExpress Gadgets"
-  description="The most-ordered products in the GadgetStealDeal catalogue, ranked by recent AliExpress order volume and filtered to sellers rated 90% or higher."
+  description="The most-ordered products in the DealProven catalogue, ranked by recent AliExpress order volume and filtered to sellers rated 90% or higher."
 >
   <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 

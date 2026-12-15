@@ -9,7 +9,7 @@ const escape = (value: string) =>
     .replace(/'/g, "&apos;");
 
 export const GET = () => {
-  const siteUrl = "https://gadgetstealdeal.com";
+  const siteUrl = "https://dealproven.com";
   const items = priceDrops.slice(0, 50).map((product) => {
     const url = `${siteUrl}/products/${product.slug}/`;
     const title = `${product.shortTitle} — ${formatMoney(product.price ?? 0)} (−${(product.lastDropPct ?? 0).toFixed(0)}%)`;

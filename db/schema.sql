@@ -1,4 +1,4 @@
--- GadgetStealDeal — Cloudflare D1 schema
+-- DealProven — Cloudflare D1 schema
 -- Run with: npx wrangler d1 execute gadgetstealdeal --remote --file=db/schema.sql
 
 PRAGMA foreign_keys = ON;

@@ -54,7 +54,7 @@ const checkedTime = checkedStamp.toLocaleTimeString("en-GB", {
   minute: "2-digit",
   timeZone: "UTC",
 });
-const shareUrl = new URL(`/products/${product.slug}/`, Astro.site ?? "https://gadgetstealdeal.com").toString();
+const shareUrl = new URL(`/products/${product.slug}/`, Astro.site ?? "https://dealproven.com").toString();
 const shareText = `${product.shortTitle} — ${product.price != null ? formatMoney(product.price) : "price checked"} on AliExpress.`;
 const shareEncodedUrl = encodeURIComponent(shareUrl);
 const shareEncodedText = encodeURIComponent(shareText);
@@ -81,7 +81,7 @@ const highlights = [
 ];
 const description2 =
   "It is a practical pick if you want the job done without paying for features you will never use. The listing shows the full bundle, delivery estimate, product rating and seller details before checkout, and AliExpress handles payment and returns. We do not take payment or ship the product.";
-const productImage = new URL(product.image, Astro.site ?? "https://gadgetstealdeal.com").toString();
+const productImage = new URL(product.image, Astro.site ?? "https://dealproven.com").toString();
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -96,7 +96,7 @@ const productSchema = {
           "@type": "Offer",
           priceCurrency: "USD",
           price: product.price,
-          url: `https://gadgetstealdeal.com/products/${product.slug}/`,
+          url: `https://dealproven.com/products/${product.slug}/`,
         },
       }
     : {}),
@@ -105,13 +105,13 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://gadgetstealdeal.com" },
-    { "@type": "ListItem", position: 2, name: product.category, item: `https://gadgetstealdeal.com${categoryHref}/` },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://dealproven.com" },
+    { "@type": "ListItem", position: 2, name: product.category, item: `https://dealproven.com${categoryHref}/` },
     {
       "@type": "ListItem",
       position: 3,
       name: product.title,
-      item: `https://gadgetstealdeal.com/products/${product.slug}/`,
+      item: `https://dealproven.com/products/${product.slug}/`,
     },
   ],
 };

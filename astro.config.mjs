@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://gadgetstealdeal.com',
+  site: 'https://dealproven.com',
   output: 'static',
   trailingSlash: 'never',
   vite: {

@@ -27,26 +27,26 @@ const canonicalPath =
   Astro.url.pathname === "/" || Astro.url.pathname.endsWith("/")
     ? Astro.url.pathname
     : `${Astro.url.pathname}/`;
-const canonical = new URL(canonicalPath, Astro.site ?? "https://gadgetstealdeal.com");
-const ogImage = new URL(image, Astro.site ?? "https://gadgetstealdeal.com");
-const fullTitle = title.includes("GadgetStealDeal") ? title : `${title} - GadgetStealDeal`;
+const canonical = new URL(canonicalPath, Astro.site ?? "https://dealproven.com");
+const ogImage = new URL(image, Astro.site ?? "https://dealproven.com");
+const fullTitle = title.includes("DealProven") ? title : `${title} - DealProven`;
 
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: site.name,
-  url: "https://gadgetstealdeal.com",
-  logo: "https://gadgetstealdeal.com/favicon.svg",
+  url: "https://dealproven.com",
+  logo: "https://dealproven.com/favicon.svg",
 };
 
 const website = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: site.name,
-  url: "https://gadgetstealdeal.com",
+  url: "https://dealproven.com",
   potentialAction: {
     "@type": "SearchAction",
-    target: "https://gadgetstealdeal.com/search?q={search_term_string}",
+    target: "https://dealproven.com/search?q={search_term_string}",
     "query-input": "required name=search_term_string",
   },
 };
@@ -77,7 +77,7 @@ const website = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title="GadgetStealDeal verified price drops" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="DealProven verified price drops" href="/rss.xml" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />

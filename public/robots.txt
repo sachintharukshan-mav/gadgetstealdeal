@@ -8,4 +8,4 @@ Disallow: /api/
 Disallow: /search
 Disallow: /*?sort=
 
-Sitemap: https://gadgetstealdeal.com/sitemap-index.xml
+Sitemap: https://dealproven.com/sitemap-index.xml

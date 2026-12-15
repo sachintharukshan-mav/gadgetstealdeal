@@ -58,11 +58,11 @@ export type Guide = {
 };
 
 export const site = {
-  name: "GadgetStealDeal",
-  domain: "gadgetstealdeal.com",
+  name: "DealProven",
+  domain: "dealproven.com",
   description:
-    "Price-checked AliExpress deals on well-rated kitchen appliances, vacuums, air purifiers, personal care, TV and audio, and smart home gadgets.",
-  email: "hello@gadgetstealdeal.com",
+    "Verified AliExpress deals, price history, price drops and buying guides for well-rated gadgets and home tech.",
+  email: "hello@dealproven.com",
   currency: "USD",
   country: "USA",
   countryCode: "US",
