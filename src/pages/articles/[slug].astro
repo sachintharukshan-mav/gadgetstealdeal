@@ -1,8 +1,12 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import LongformArticle from "../../components/LongformArticle.astro";
 import { popularGuides, formatDate, formatMoney, type Guide } from "../../data/site";
 import { sectionsForGuide, picksForGuide, productById, categorySlugForTag } from "../../data/articles";
 import { guideContent } from "../../data/guide-content";
+import { longformArticles, ARTICLE_CAMPAIGN } from "../../data/longform";
+import { parseLongformMarkdown, groupLongformSections } from "../../lib/longform-markdown";
 
 export const getStaticPaths = () =>
   popularGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
@@ -13,34 +17,43 @@ interface Props {
 
 const { guide } = Astro.props;
 const content = guideContent[guide.slug];
+const longform = longformArticles[guide.slug];
+const parsedLongform = longform ? parseLongformMarkdown(longform.body) : null;
+const longformSections = parsedLongform ? groupLongformSections(parsedLongform.blocks) : [];
 const categorySlug = categorySlugForTag(guide.tag);
 const picks = picksForGuide(guide);
-const sections = content ? [] : sectionsForGuide(guide);
+const sections = content || longform ? [] : sectionsForGuide(guide);
 const relatedPool = popularGuides.filter((item) => item.slug !== guide.slug);
 const related = [
   ...relatedPool.filter((item) => item.tag === guide.tag),
   ...relatedPool.filter((item) => item.tag !== guide.tag),
 ].slice(0, 3);
 
-const tocSections = content
-  ? [
-      { id: "quick-answer", title: "Quick answer" },
-      { id: "comparison", title: "Quick comparison" },
-      ...content.sections.map((section, index) => ({
-        id: `section-${index + 1}`,
-        title: section.title,
-      })),
-      { id: "pros-cons", title: "Pros and cons" },
-      { id: "who-for", title: "Who each pick is for" },
-      { id: "how-we-chose", title: "How we chose" },
-      { id: "faq", title: "FAQ" },
-    ]
-  : sections.map((section) => ({ id: section.id, title: section.title }));
+const tocSections = parsedLongform
+  ? parsedLongform.toc.map((item) => ({ id: item.id, title: item.text }))
+  : content
+    ? [
+        { id: "quick-answer", title: "Quick answer" },
+        { id: "comparison", title: "Quick comparison" },
+        ...content.sections.map((section, index) => ({
+          id: `section-${index + 1}`,
+          title: section.title,
+        })),
+        { id: "pros-cons", title: "Pros and cons" },
+        { id: "who-for", title: "Who each pick is for" },
+        { id: "how-we-chose", title: "How we chose" },
+        { id: "faq", title: "FAQ" },
+      ]
+    : sections.map((section) => ({ id: section.id, title: section.title }));
 
 const compactNumber = (value: number) =>
   value >= 1000 ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(value);
 const orderCount = (product: (typeof picks)[number]) =>
   product.recentOrders ?? product.reviewCount ?? 0;
+const guideGoHref = (id: string) => {
+  const params = new URLSearchParams({ p: "guide", src: ARTICLE_CAMPAIGN });
+  return `/go/${id}?${params.toString()}`;
+};
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -51,21 +64,24 @@ const articleSchema = {
   articleSection: guide.tag,
   datePublished: guide.date,
   dateModified: guide.date,
+  inLanguage: "en-US",
+  isAccessibleForFree: true,
   publisher: { "@type": "Organization", name: "DealProven" },
   mainEntityOfPage: `https://dealproven.com/articles/${guide.slug}/`,
   image: [new URL(guide.image, Astro.site ?? "https://dealproven.com").toString()],
   author: {
     "@type": "Organization",
     name: guide.author,
-    url: "https://dealproven.com/authors/editorial-team",
+    url: "https://dealproven.com/authors/editorial-team/",
   },
 };
 
-const faqSchema = content
+const faqItems = parsedLongform?.faq ?? content?.faq ?? [];
+const faqSchema = faqItems.length
   ? {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: content.faq.map((item) => ({
+      mainEntity: faqItems.map((item) => ({
         "@type": "Question",
         name: item.q,
         acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -74,7 +90,7 @@ const faqSchema = content
   : null;
 ---
 
-<BaseLayout title={guide.title} description={guide.excerpt} image={guide.image}>
+<BaseLayout title={guide.seoTitle ?? guide.title} description={guide.excerpt} image={guide.image}>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
@@ -98,8 +114,8 @@ const faqSchema = content
     <header class="article-header">
       <h1>{guide.title}</h1>
       <div class="article-meta">
-        <span class="author-avatar" aria-hidden="true">GS</span>
-        <a href="/authors/editorial-team">By {guide.author}</a>
+        <span class="author-avatar" aria-hidden="true">DP</span>
+        <a href="/authors/editorial-team/">By {guide.author}</a>
         <span class="article-dot" aria-hidden="true">·</span>
         <span>Updated {formatDate(guide.date)}</span>
         <span class="article-dot" aria-hidden="true">·</span>
@@ -113,7 +129,9 @@ const faqSchema = content
 
     <div class="article-layout">
       <div class="article-body">
-        {content ? (
+        {longform && parsedLongform ? (
+          <LongformArticle sections={longformSections} picks={longform.picks} />
+        ) : content ? (
           <>
             <section id="quick-answer" class="guide-answer">
               <p class="guide-eyebrow">Quick answer</p>
@@ -240,7 +258,7 @@ const faqSchema = content
                     </div>
                     <a
                       class="btn btn-primary"
-                      href={`/go/${product.id}?p=guide`}
+                      href={guideGoHref(product.id)}
                       target="_blank"
                       rel="nofollow sponsored"
                       data-gsd-go="guide"
@@ -273,7 +291,7 @@ const faqSchema = content
                           </div>
                           <a
                             class="btn btn-primary"
-                            href={`/go/${product.id}?p=guide`}
+                            href={guideGoHref(product.id)}
                             target="_blank"
                             rel="nofollow sponsored"
                             data-gsd-go="guide"
@@ -288,6 +306,23 @@ const faqSchema = content
               </section>
             ))}
           </>
+        )}
+
+        {longform && (
+          <aside class="article-live-callout" aria-labelledby="article-live-drops-heading">
+            <div>
+              <span class="article-live-eyebrow">Live tracker</span>
+              <h2 id="article-live-drops-heading">See every current verified drop</h2>
+              <p>
+                Every listing whose latest AliExpress price is at least 3% and $2 below the last price we
+                recorded, refreshed with each sync.
+              </p>
+            </div>
+            <a class="btn btn-primary" href="/price-drops/">
+              Browse verified drops
+              <Icon name="arrow-right" size={16} stroke class="btn-arrow" />
+            </a>
+          </aside>
         )}
 
         <div class="article-disclaimer">

@@ -49,6 +49,8 @@ export type Category = {
 
 export type Guide = {
   title: string;
+  seoTitle?: string;
+  navTitle?: string;
   slug: string;
   date: string;
   tag: string;
@@ -66,11 +68,11 @@ export const site = {
   currency: "USD",
   country: "USA",
   countryCode: "US",
-  lastPriceCheck: "just now",
-  lastCheckedAt: "2026-12-04T00:03:56.000Z",
-  priceDrops7d: 1097,
-  productsTracked: 2149,
-  updatedLabel: "just now",
+  lastPriceCheck: "17 Dec 2026",
+  lastCheckedAt: "2026-12-17T06:08:39.349Z",
+  priceDrops7d: 526,
+  productsTracked: 4112,
+  updatedLabel: "17 Dec 2026",
 };
 
 export const navCategories = [
@@ -1071,6 +1073,30 @@ export const trendingDeals = liveProducts.length
 
 export const latestGuides: Guide[] = [
   {
+    title:
+      "97.8% of the AliExpress Listings We Track Advertise a Discount. Only 13.9% Had a Verified Price Drop.",
+    seoTitle: "AliExpress: 97.8% Advertise a Discount, 13.9% Had a Real Drop",
+    navTitle: "Data study: 97.8% vs 13.9%",
+    slug: "aliexpress-discounts-vs-verified-drops",
+    date: "2026-12-17",
+    tag: "Data Study",
+    excerpt:
+      "We compared the list-price discount on 4,112 AliExpress listings with our own tracked price history. The median banner says 52% off. The median verified drop was 8.3%, or $3.87.",
+    image: "/fixtures/articles/aliexpress-discounts-vs-verified-drops.jpg",
+    author: "Editorial Team",
+  },
+  {
+    title: "Verified AliExpress Price Drops This Week (17 December 2026)",
+    navTitle: "Verified drops: 17 Dec 2026",
+    slug: "verified-price-drops-17-december-2026",
+    date: "2026-12-17",
+    tag: "Price Drops",
+    excerpt:
+      "Nine verified price drops cleared our headline bar this week, including a 70mai 4K dash cam at $54.99 (down 44.1%) and an OUKITEL P800 power station at $239.09 (down 15.5%). Two smaller drops are worth a look too — and every drop is measured against our own recorded price history, not the seller's list price.",
+    image: "/fixtures/articles/verified-price-drops-17-december-2026.jpg",
+    author: "Editorial Team",
+  },
+  {
     title: "Best Dash Cams Under $100",
     slug: "best-dash-cams-under-100",
     date: "2026-12-05",
@@ -1308,6 +1334,8 @@ export const popularGuides: Guide[] = [
 ];
 
 const featuredGuideOrder = [
+  "aliexpress-discounts-vs-verified-drops",
+  "verified-price-drops-17-december-2026",
   "best-dash-cams-under-100",
   "best-pet-cameras",
   "best-vacuums-under-300",
@@ -1412,10 +1440,12 @@ export const footerGroups = [
   {
     title: "Guides",
     links: [
-      ...latestGuides.map((g) => ({ label: g.title, href: `/articles/${g.slug}` })),
-      ...popularGuides.slice(3, 6).map((g) => ({ label: g.title, href: `/articles/${g.slug}` })),
+      ...latestGuides.slice(0, 5).map((g) => ({ label: g.navTitle ?? g.title, href: `/articles/${g.slug}` })),
+      ...popularGuides
+        .slice(latestGuides.length, latestGuides.length + 1)
+        .map((g) => ({ label: g.navTitle ?? g.title, href: `/articles/${g.slug}` })),
       { label: "All articles", href: "/articles" },
-    ].slice(0, 7),
+    ],
   },
 ];
 

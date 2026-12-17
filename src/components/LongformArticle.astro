@@ -1,0 +1,80 @@
+---
+import LongformBlocks from "./LongformBlocks.astro";
+import RoundupPickCard from "./RoundupPickCard.astro";
+import type { LongformSection } from "../lib/longform-markdown";
+import { slugifyHeading } from "../lib/longform-markdown";
+import type { LongformPick } from "../data/longform";
+
+interface Props {
+  sections: LongformSection[];
+  picks: LongformPick[];
+}
+
+const { sections, picks } = Astro.props;
+const pickByHeadingId = new Map(
+  picks.map((pick) => [slugifyHeading(pick.heading), pick] as const),
+);
+---
+
+{sections.map((section) => {
+  const isQuickAnswer = section.id === "quick-answer";
+  const isTakeaways = section.id === "key-takeaways";
+  const isCitation = section.id === "citation-and-disclosure";
+  const isFaq = section.id === "faq";
+  const isRelated = section.id === "related-reading";
+
+  return (
+    <section
+      id={section.id ?? undefined}
+      class:list={[
+        "longform-section",
+        {
+          "longform-quick-answer": isQuickAnswer,
+          "longform-takeaways": isTakeaways,
+          "longform-citation": isCitation,
+          "longform-faq": isFaq,
+          "longform-related": isRelated,
+        },
+      ]}
+    >
+      {section.heading && <h2>{section.heading.text}</h2>}
+
+      {section.intro.length > 0 && <LongformBlocks blocks={section.intro} />}
+
+      {section.subsections.map((subsection) => {
+        const heading = subsection.heading;
+
+        if (!heading) {
+          return <LongformBlocks blocks={subsection.blocks} />;
+        }
+
+        if (heading.faqQuestion) {
+          return (
+            <div class="guide-faq-item longform-faq-item">
+              <h3 id={heading.id}>{heading.text}</h3>
+              <LongformBlocks blocks={subsection.blocks} />
+            </div>
+          );
+        }
+
+        const pick = pickByHeadingId.get(heading.id);
+        if (pick) {
+          return (
+            <article class="roundup-pick">
+              <h3 id={heading.id} class="roundup-pick-heading">{heading.text}</h3>
+              <RoundupPickCard pick={pick} />
+              <LongformBlocks blocks={subsection.blocks} />
+            </article>
+          );
+        }
+
+        return (
+          <div class="longform-subsection">
+            <h3 id={heading.id}>{heading.text}</h3>
+            <LongformBlocks blocks={subsection.blocks} />
+          </div>
+        );
+      })}
+    </section>
+  );
+})}

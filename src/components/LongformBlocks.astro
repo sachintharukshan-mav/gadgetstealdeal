@@ -1,0 +1,64 @@
+---
+import type { LongformBlock, TableAlignment } from "../lib/longform-markdown";
+
+interface Props {
+  blocks: LongformBlock[];
+}
+
+const { blocks } = Astro.props;
+const alignStyle = (alignment: TableAlignment) =>
+  alignment ? `text-align:${alignment}` : undefined;
+---
+
+{blocks.map((block) => {
+  if (block.type === "paragraph") {
+    return <p set:html={block.html}></p>;
+  }
+  if (block.type === "list") {
+    return (
+      <ul>
+        {block.items.map((item) => <li set:html={item}></li>)}
+      </ul>
+    );
+  }
+  if (block.type === "table") {
+    return (
+      <div
+        class="guide-table-wrap longform-table-wrap"
+        role="region"
+        aria-label="Scrollable data table"
+        tabindex="0"
+      >
+        <table class="longform-table">
+          <thead>
+            <tr>
+              {block.headers.map((header, index) => (
+                <th
+                  scope="col"
+                  style={alignStyle(block.alignments[index] ?? null)}
+                  set:html={header}
+                ></th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row) => (
+              <tr>
+                {row.map((cell, index) => (
+                  <td
+                    style={alignStyle(block.alignments[index] ?? null)}
+                    set:html={cell}
+                  ></td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  if (block.type === "heading") {
+    return <h3 id={block.id}>{block.text}</h3>;
+  }
+  return null;
+})}

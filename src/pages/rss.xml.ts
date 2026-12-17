@@ -1,4 +1,4 @@
-import { priceDrops, site, formatMoney } from "../data/site";
+import { latestGuides, priceDrops, site, formatMoney } from "../data/site";
 
 const escape = (value: string) =>
   value
@@ -10,6 +10,19 @@ const escape = (value: string) =>
 
 export const GET = () => {
   const siteUrl = "https://dealproven.com";
+  const articleItems = latestGuides.map((guide) => {
+    const url = `${siteUrl}/articles/${guide.slug}/`;
+    const published = new Date(`${guide.date}T12:00:00.000Z`);
+    return `    <item>
+      <title>${escape(guide.title)}</title>
+      <link>${escape(url)}</link>
+      <guid isPermaLink="true">${escape(url)}</guid>
+      <pubDate>${published.toUTCString()}</pubDate>
+      <category>${escape(guide.tag)}</category>
+      <description>${escape(guide.excerpt)}</description>
+    </item>`;
+  });
+
   const items = priceDrops.slice(0, 50).map((product) => {
     const url = `${siteUrl}/products/${product.slug}/`;
     const title = `${product.shortTitle} — ${formatMoney(product.price ?? 0)} (−${(product.lastDropPct ?? 0).toFixed(0)}%)`;
@@ -48,6 +61,7 @@ export const GET = () => {
     <language>en-us</language>
     <lastBuildDate>${new Date(site.lastCheckedAt).toUTCString()}</lastBuildDate>
 ${giftItem}
+${articleItems.join("\n")}
 ${items.join("\n")}
   </channel>
 </rss>

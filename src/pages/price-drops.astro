@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { priceDrops, priceDropsByPercent, site, formatMoney } from "../data/site";
+import { latestGuides, priceDrops, priceDropsByPercent, site, formatMoney } from "../data/site";
+const studyGuide = latestGuides.find((guide) => guide.tag === "Data Study");
+const roundupGuide = latestGuides.find((guide) => guide.tag === "Price Drops");
 
 const checkedDate = new Date(site.lastCheckedAt).toLocaleDateString("en-GB", {
   day: "numeric",
@@ -50,6 +52,28 @@ const views = [
       </p>
       <div class="page-rule"></div>
     </div>
+
+    {(studyGuide || roundupGuide) && (
+      <aside class="price-intel" aria-label="From the price tracker">
+        <div>
+          <p class="price-intel-eyebrow">From our tracker</p>
+          <strong>What our own price history says about seller “discounts”</strong>
+          <p>Read the latest data study and weekly verified-drop roundup behind these listings.</p>
+        </div>
+        <div class="price-intel-links">
+          {roundupGuide && (
+            <a class="btn btn-primary" href={`/articles/${roundupGuide.slug}/`}>
+              {roundupGuide.navTitle ?? "Weekly verified drops"}
+            </a>
+          )}
+          {studyGuide && (
+            <a class="btn btn-secondary" href={`/articles/${studyGuide.slug}/`}>
+              {studyGuide.navTitle ?? "AliExpress data study"}
+            </a>
+          )}
+        </div>
+      </aside>
+    )}
 
     <section class="section" aria-labelledby="price-drops-list">
       <div class="section-head">

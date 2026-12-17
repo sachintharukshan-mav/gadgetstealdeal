@@ -1,0 +1,80 @@
+---
+import Icon from "./Icon.astro";
+import { formatDate, formatMoney } from "../data/site";
+import type { LongformPick } from "../data/longform";
+
+interface Props {
+  pick: LongformPick;
+}
+
+const { pick } = Astro.props;
+const goParams = new URLSearchParams({ p: pick.placement });
+if (pick.campaign) goParams.set("src", pick.campaign);
+const goHref = `/go/${pick.id}?${goParams.toString()}`;
+const detailsHref = `/products/${pick.slug}/`;
+const orders = pick.orders.toLocaleString("en-US");
+---
+
+<div class="roundup-pick-card">
+  <a class="roundup-pick-media" href={detailsHref} tabindex="-1" aria-hidden="true">
+    <img
+      src={pick.image}
+      alt={pick.alt}
+      width="240"
+      height="240"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+
+  <div class="roundup-pick-copy">
+    <div class="roundup-pick-badges">
+      {pick.badge === "lowest" ? (
+        <span class="verdict">
+          <Icon name="arrow-down-right" size={12} stroke />
+          Lowest we've seen
+        </span>
+      ) : (
+        <span class="verdict">
+          <Icon name="check" size={12} />
+          Good price
+        </span>
+      )}
+      <span class="roundup-pick-drop">−{pick.dropPct.toFixed(1)}% tracked drop</span>
+    </div>
+
+    <div class="roundup-pick-prices">
+      <strong data-price-usd={pick.price}>{formatMoney(pick.price)}</strong>
+      <span class="roundup-pick-was">
+        Was <s data-price-usd={pick.previousPrice}>{formatMoney(pick.previousPrice)}</s>
+      </span>
+      <span class="roundup-pick-saving">
+        Save <b data-price-usd={pick.saving}>{formatMoney(pick.saving)}</b>
+      </span>
+    </div>
+
+    <p class="roundup-pick-meta">
+      <span title="Positive evaluation reported by AliExpress; not a DealProven review score">
+        {pick.sellerRating}% positive evaluation
+      </span>
+      <span aria-hidden="true">·</span>
+      <span>{orders} recent orders</span>
+      <span aria-hidden="true">·</span>
+      <span>Checked {formatDate(pick.checkedAt)}</span>
+    </p>
+  </div>
+
+  <div class="roundup-pick-actions">
+    <a
+      class="btn btn-primary"
+      href={goHref}
+      target="_blank"
+      rel="nofollow sponsored"
+      data-gsd-go={pick.placement}
+    >
+      View deal
+      <Icon name="arrow-right" size={16} stroke class="btn-arrow" />
+    </a>
+    <a class="roundup-pick-details" href={detailsHref}>Full price history</a>
+  </div>
+</div>
