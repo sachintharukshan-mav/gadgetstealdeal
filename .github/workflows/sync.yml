@@ -62,3 +62,7 @@ jobs:
       - name: Deploy to Cloudflare Pages
         if: steps.due.outputs.due == 'true' && steps.sync.outputs.skip_deploy != 'true'
         run: npm run deploy
+
+      - name: Notify IndexNow of updated URLs
+        if: steps.due.outputs.due == 'true' && steps.sync.outputs.skip_deploy != 'true'
+        run: node scripts/indexnow.mjs --all

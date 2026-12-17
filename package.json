@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "deploy": "node scripts/patch-wrangler-upload.mjs && wrangler pages deploy dist --project-name gadgetstealdeal --branch main --commit-dirty=true",
+    "indexnow": "node scripts/indexnow.mjs --all",
     "screenshot": "node scripts/screenshot.mjs",
     "screenshot:pages": "node scripts/screenshot-pages.mjs"
   },
