@@ -74,7 +74,6 @@ const bands = [
           {collection.items.map((product) => (
             <ProductCard
               product={product}
-              showOrders
               showTrackedSaving
               placement={collection.placement}
               campaign={GIFT_CAMPAIGN}
@@ -99,7 +98,7 @@ const bands = [
       <div class="prose-two-col">
         <p>{buyingNote}</p>
         <p>
-          Gift picks require a positive product rating of at least 4.6, enough recent orders, and either a
+          Gift picks require a positive evaluation rate of at least 92%, enough recent orders, and either a
           verified tracked-price drop or an eligible Lowest/Good price badge. Seller list prices remain separate
           because they are claims, not our price history.
         </p>

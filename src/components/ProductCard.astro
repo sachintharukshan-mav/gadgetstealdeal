@@ -1,13 +1,11 @@
 ---
 import Icon from "./Icon.astro";
-import Stars from "./Stars.astro";
 import { formatMoney, hotProductIds, isVerifiedDrop, type Product } from "../data/site";
 
 interface Props {
   product: Product;
   showPitch?: boolean;
   rank?: number;
-  showOrders?: boolean;
   placement?: string;
   campaign?: string;
   showTrackedSaving?: boolean;
@@ -16,7 +14,6 @@ const {
   product,
   showPitch = false,
   rank,
-  showOrders = false,
   placement = "card",
   campaign,
   showTrackedSaving = false,
@@ -31,6 +28,8 @@ const trackedDrop = showTrackedSaving && isVerifiedDrop(product);
 const trackedSaving = trackedDrop && product.previousPrice != null && product.price != null
   ? Math.max(0, product.previousPrice - product.price)
   : null;
+const evaluationPct = product.sellerRating;
+const orders = product.recentOrders ?? product.reviewCount ?? 0;
 ---
 
 <article class="product-card">
@@ -94,12 +93,12 @@ const trackedSaving = trackedDrop && product.previousPrice != null && product.pr
     </div>
 
     <div class="rating-row">
-      <Stars rating={product.rating} />
-      <span class="rating" title="AliExpress positive product rating">
-        {product.rating.toFixed(1)} ({compactNumber(product.recentOrders ?? product.reviewCount)}
-        {showOrders ? " orders" : ""})
-      </span>
-      <span>product rating</span>
+      {evaluationPct != null && (
+        <span class="rating" title="Positive evaluation reported by AliExpress; not a DealProven review score">
+          {evaluationPct}% positive evaluation
+        </span>
+      )}
+      <span>{compactNumber(orders)} orders</span>
     </div>
 
     {showPitch && <p class="product-pitch">{product.pitch}</p>}

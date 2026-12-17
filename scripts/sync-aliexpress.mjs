@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { computePriceSignals } from "./lib/price-metrics.mjs";
-import { selectProductsToWrite, selectStaleProductIds, shouldFullSync } from "./lib/sync-plan.mjs";
+import { selectDiscoveredButExcludedIds, selectProductsToWrite, selectStaleProductIds, shouldFullSync } from "./lib/sync-plan.mjs";
 
 if (typeof process.loadEnvFile === "function") {
   try {
@@ -988,6 +988,21 @@ const retireStaleProducts = async (previousPrices, seenIds, now) => {
   return staleIds.length;
 };
 
+const retireExcludedProducts = async (previousPrices, discoveredIds, publishedIds, now) => {
+  const excludedIds = selectDiscoveredButExcludedIds(previousPrices, discoveredIds, publishedIds);
+  const batchSize = 100;
+  for (let i = 0; i < excludedIds.length; i += batchSize) {
+    const ids = excludedIds.slice(i, i + batchSize).map(sqlValue).join(",");
+    await d1Query(
+      `UPDATE products SET status = 'inactive', synced_at = ${sqlValue(now)} WHERE status = 'active' AND id IN (${ids})`,
+    );
+  }
+  if (excludedIds.length > 0) {
+    console.log(`Deactivated ${excludedIds.length} discovered products removed by caps or validation.`);
+  }
+  return excludedIds.length;
+};
+
 const main = async () => {
   if (AUDIT) {
     await auditQueries(ONLY_COLLECTION);
@@ -1035,7 +1050,7 @@ const main = async () => {
   const discoveredCatalog = dedupeCatalog(mapped);
   // Retirement uses fresh API evidence only, never products retained by --merge
   // or removed by display caps. Recently seen products are always protected.
-  const seenIds = new Set(discoveredCatalog.map((item) => String(item.id)));
+  const discoveredIds = new Set(discoveredCatalog.map((item) => String(item.id)));
   let catalog = discoveredCatalog;
   if (MERGE) {
     try {
@@ -1052,6 +1067,7 @@ const main = async () => {
   }
   catalog = applyCategoryCaps(catalog);
   catalog = catalog.filter(isCatalogItemValid);
+  const publishedIds = new Set(catalog.map((item) => String(item.id)));
 
   const now = new Date().toISOString();
   let previousPrices = new Map();
@@ -1062,15 +1078,20 @@ const main = async () => {
       readHistoryAggregates(),
     ]);
   }
-  catalog = catalog.map((item) => ({
-    ...item,
-    ...computePriceSignals({
-      price: item.price,
-      previous: previousPrices.get(item.id),
-      aggregate: historyAggregates.get(item.id),
-      now,
-    }),
-  }));
+  catalog = catalog.map((item) => {
+    // A merge-retained row was not verified in this run. Keep its original
+    // timestamps and signals instead of fabricating a fresh check/history point.
+    if (MERGE && !discoveredIds.has(String(item.id))) return item;
+    return {
+      ...item,
+      ...computePriceSignals({
+        price: item.price,
+        previous: previousPrices.get(item.id),
+        aggregate: historyAggregates.get(item.id),
+        now,
+      }),
+    };
+  });
   console.log(
     `Price signals: ${previousPrices.size} previous prices, ${historyAggregates.size} history aggregates.`,
   );
@@ -1083,11 +1104,11 @@ const main = async () => {
   // persist products whose price actually changed.
   const lastFullSync = await readLastFullSync();
   const isFullRun = !MERGE || shouldFullSync(lastFullSync, now);
-  const toWrite = selectProductsToWrite(catalog, previousPrices, isFullRun);
+  const toWrite = selectProductsToWrite(catalog, previousPrices, isFullRun, discoveredIds);
   console.log(
     isFullRun
-      ? `Full refresh: writing all ${toWrite.length} products.`
-      : `Incremental refresh: ${toWrite.length} of ${catalog.length} products changed price.`,
+      ? `Full refresh: writing all ${toWrite.length} freshly discovered products.`
+      : `Incremental refresh: ${toWrite.length} of ${discoveredCatalog.length} discovered products changed price.`,
   );
 
   if (DRY) {
@@ -1103,7 +1124,8 @@ const main = async () => {
     await d1Query("UPDATE products SET status = 'inactive'").catch(() => undefined);
   }
   if (toWrite.length > 0) await upsertProducts(toWrite);
-  const retiredCount = await retireStaleProducts(previousPrices, seenIds, now);
+  const excludedCount = await retireExcludedProducts(previousPrices, discoveredIds, publishedIds, now);
+  const retiredCount = await retireStaleProducts(previousPrices, discoveredIds, now);
   if (isFullRun) {
     await d1Query(
       `INSERT INTO settings (key, value) VALUES ('last_full_sync', ${sqlValue(now)})
@@ -1126,7 +1148,7 @@ const main = async () => {
   ).catch(() => undefined);
   // Optimization: skip rebuild/deploy when nothing changed on an incremental run.
   // Retirements must still publish because they remove stale public products.
-  const skipDeploy = !isFullRun && toWrite.length === 0 && retiredCount === 0;
+  const skipDeploy = !isFullRun && toWrite.length === 0 && excludedCount === 0 && retiredCount === 0;
   await writeFile(".sync-no-deploy", skipDeploy ? "1" : "0", "utf8");
   console.log(skipDeploy ? "No price changes; build/deploy can be skipped." : "Sync complete.");
   if (skipDeploy) console.log("SYNC_NO_DEPLOY=1");

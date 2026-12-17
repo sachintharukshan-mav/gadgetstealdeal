@@ -117,7 +117,7 @@ export const sectionsForGuide = (guide: Guide): ArticleSection[] => {
       id: "what-to-skip",
       title: "What to skip",
       paragraphs: [
-        `Skip listings that hide the product rating, use a generic product photo with no model number, or promise a specification that does not appear anywhere in the description. A very low price on a product with almost no order history is not a deal until the seller can show that they have shipped it before.`,
+        `Skip listings that hide the positive evaluation rate, use a generic product photo with no model number, or promise a specification that does not appear anywhere in the description. A very low price on a product with almost no order history is not a deal until the seller can show that they have shipped it before.`,
         `Also check the plug type, voltage and included accessories. A cheaper bundle that is missing the filter, tray or cable you need is rarely the better buy once you add the missing part.`,
       ],
     },
@@ -134,7 +134,7 @@ export const sectionsForGuide = (guide: Guide): ArticleSection[] => {
       title: "FAQ",
       paragraphs: [
         `Do you sell these products? No. We link to AliExpress and the seller handles payment, delivery and returns.`,
-        `Are the ratings real? We show the seller's rating and order history separately from our own editorial score. We do not invent customer reviews.`,
+        `Are the ratings real? We show AliExpress's positive evaluation rate and recent order count as marketplace signals, separate from our own editorial judgement. We do not invent customer reviews or star scores.`,
         `What if the price changes? Use the price-alert feature in your account. We check saved products several times a day and send a weekly digest when something reaches your target.`,
       ],
     },

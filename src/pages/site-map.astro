@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { homeCategories, activeBrands, popularGuides } from "../data/site";
+import { visibleCategories, activeBrands, popularGuides } from "../data/site";
 ---
 
 <BaseLayout title="Site Map" description="Every page on DealProven.">
@@ -20,7 +20,7 @@ import { homeCategories, activeBrands, popularGuides } from "../data/site";
       </section>
       <section>
         <h2>Categories</h2>
-        {homeCategories.map((category) => <a href={`/categories/${category.slug}`}>{category.name}</a>)}
+        {visibleCategories.map((category) => <a href={`/categories/${category.slug}`}>{category.name}</a>)}
       </section>
       <section>
         <h2>Brands</h2>

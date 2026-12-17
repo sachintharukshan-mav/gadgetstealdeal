@@ -308,6 +308,10 @@ export const homeCategories: Category[] = [
   },
 ];
 
+export const visibleCategories = homeCategories.filter(
+  (category) => CATEGORY_TIER[category.slug] !== "hide",
+);
+
 export const homeCategoryGrid = [
   "coffee-makers",
   "air-fryers",
@@ -322,6 +326,7 @@ export const homeCategoryGrid = [
   "outdoor-patio",
   "gaming",
 ]
+  .filter((slug) => CATEGORY_TIER[slug] !== "hide")
   .map((slug) => homeCategories.find((category) => category.slug === slug))
   .filter((category): category is Category => Boolean(category));
 
@@ -839,6 +844,16 @@ const liveProducts: Product[] = (Array.isArray(catalogData) ? (catalogData as Ca
     return product;
   });
 
+if (
+  import.meta.env.PROD &&
+  liveProducts.length === 0 &&
+  import.meta.env.PUBLIC_ALLOW_FIXTURE_CATALOG !== "1"
+) {
+  throw new Error(
+    "No live catalog products are available. Refusing a production build with fixture deals; export the D1 catalog first.",
+  );
+}
+
 export const products: Product[] = liveProducts.length ? liveProducts : fixtureProducts;
 const preferredHeroCategories = new Set([
   "coffee-makers",
@@ -1214,7 +1229,7 @@ export const popularGuides: Guide[] = [
     slug: "how-to-spot-a-real-aliexpress-deal",
     date: "2026-11-04",
     tag: "How-To",
-    excerpt: "Check the list price history, product rating and shipping cost before the discount.",
+    excerpt: "Check the list price history, positive evaluation rate and shipping cost before the discount.",
     image: "/fixtures/articles/bose.jpg",
     author: "Editorial Team",
   },
@@ -1316,7 +1331,7 @@ export const homepageGuides = [...popularGuides].sort((a, b) => {
 export const faqs = [
   {
     q: "How do you choose what to recommend?",
-    a: "We compare products on price, positive product rating, recent orders and what the listing actually includes. We favour clear specifications and enough order history to judge. A seller's list-price discount alone is not enough.",
+    a: "We compare products on price, positive evaluation rate, recent orders and what the listing actually includes. We favour clear specifications and enough order history to judge. A seller's list-price discount alone is not enough.",
   },
   {
     q: "Do you sell these yourself?",
@@ -1383,7 +1398,7 @@ export const footerGroups = [
       { label: "Best Sellers", href: "/best-sellers" },
       { label: "Price Drops", href: "/price-drops" },
       { label: "Gift Deals", href: "/gifts" },
-      ...homeCategories.slice(0, 6).map((c) => ({ label: c.name, href: `/categories/${c.slug}` })),
+      ...visibleCategories.slice(0, 6).map((c) => ({ label: c.name, href: `/categories/${c.slug}` })),
       { label: "All categories", href: "/categories" },
     ],
   },

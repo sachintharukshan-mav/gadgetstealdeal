@@ -16,6 +16,7 @@ export const GET = () => {
     product.checkedLabel,
     product.droppedLabel ?? null,
     product.badge ?? null,
+    product.sellerRating ?? null,
   ]);
   return new Response(JSON.stringify(rows), {
     headers: { "Content-Type": "application/json; charset=utf-8" },

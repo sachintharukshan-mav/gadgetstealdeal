@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { homeCategories } from "../../data/site";
+import { visibleCategories } from "../../data/site";
 ---
 
 <BaseLayout
@@ -17,7 +17,7 @@ import { homeCategories } from "../../data/site";
     <section class="section" aria-labelledby="all-categories">
       <h2 id="all-categories" class="sr-only">All DealProven Categories</h2>
       <div class="category-grid">
-        {homeCategories.map((category) => (
+        {visibleCategories.map((category) => (
           <a href={`/categories/${category.slug}`}>
             <span class="name">{category.name}</span>
             <span class="count figure">{category.count}</span>

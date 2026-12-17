@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isSyncDue, selectProductsToWrite, selectStaleProductIds, shouldFullSync } from "./sync-plan.mjs";
+import { isSyncDue, selectDiscoveredButExcludedIds, selectProductsToWrite, selectStaleProductIds, shouldFullSync } from "./sync-plan.mjs";
 
 const catalog = [
   { id: "a", price: 10 },
@@ -83,4 +83,23 @@ test("stale retirement selects only old products missing from discovery", () => 
     ["unknown", { last_checked_at: null }],
   ]);
   assert.deepEqual(selectStaleProductIds(rows, new Set(), "2026-12-11T00:00:00.000Z"), ["old"]);
+});
+
+test("merge-retained products are not rewritten as freshly discovered", () => {
+  const discovered = new Set(["a"]);
+  const ids = selectProductsToWrite(catalog, previous, true, discovered).map((item) => item.id);
+  assert.deepEqual(ids, ["a"]);
+});
+
+test("incremental writes require both discovery and a price change", () => {
+  const discovered = new Set(["a", "b"]);
+  const ids = selectProductsToWrite(catalog, previous, false, discovered).map((item) => item.id);
+  assert.deepEqual(ids, ["b"]);
+});
+
+test("products discovered but excluded by caps are deactivated", () => {
+  const previousProducts = new Map([["a", {}], ["b", {}], ["c", {}]]);
+  const discovered = new Set(["a", "b"]);
+  const published = new Set(["a"]);
+  assert.deepEqual(selectDiscoveredButExcludedIds(previousProducts, discovered, published), ["b"]);
 });

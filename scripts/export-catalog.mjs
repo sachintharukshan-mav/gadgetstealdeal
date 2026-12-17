@@ -1,5 +1,6 @@
-import { writeFile } from "node:fs/promises";
+import { readFile, rename, writeFile } from "node:fs/promises";
 import { shortDate } from "./lib/price-metrics.mjs";
+import { catalogSafetyError } from "./lib/catalog-guard.mjs";
 
 if (typeof process.loadEnvFile === "function") {
   try {
@@ -92,5 +93,22 @@ const catalog = rows.map((row) => {
   };
 });
 
-await writeFile("src/data/catalog.json", JSON.stringify(catalog, null, 2), "utf8");
-console.log(`Exported ${catalog.length} active products to src/data/catalog.json`);
+let previousCount = 0;
+try {
+  const previous = JSON.parse(await readFile("src/data/catalog.json", "utf8"));
+  if (Array.isArray(previous)) previousCount = previous.length;
+} catch {
+  // The first export has no previous snapshot to compare against.
+}
+
+const safetyError = catalogSafetyError(catalog, previousCount);
+if (safetyError) {
+  console.error(safetyError);
+  process.exit(1);
+}
+
+const output = "src/data/catalog.json";
+const temporary = `${output}.tmp`;
+await writeFile(temporary, JSON.stringify(catalog, null, 2), "utf8");
+await rename(temporary, output);
+console.log(`Exported ${catalog.length} active products to ${output}`);

@@ -92,7 +92,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           return `<article class="cart-item">
             <img src="${escapeHtml(item.image)}" alt="" width="120" height="120" />
             <div class="cart-item-copy">
-              <a href="/products/${encodeURIComponent(item.slug)}"><strong>${escapeHtml(item.title)}</strong></a>
+              <a href="/products/${encodeURIComponent(item.slug)}/"><strong>${escapeHtml(item.title)}</strong></a>
               <span>${money(item.price)} at AliExpress</span>
             </div>
             <div class="cart-item-actions">

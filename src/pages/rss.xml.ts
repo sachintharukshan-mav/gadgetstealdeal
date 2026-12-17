@@ -17,7 +17,7 @@ export const GET = () => {
       product.previousPrice != null ? `Was ${formatMoney(product.previousPrice)}` : null,
       product.price != null ? `now ${formatMoney(product.price)}` : null,
       product.droppedLabel ? `Dropped ${product.droppedLabel}` : null,
-      `Positive product rating ${product.rating.toFixed(1)} / 5.`,
+      product.sellerRating != null ? `${product.sellerRating}% positive AliExpress evaluation.` : null,
     ]
       .filter(Boolean)
       .join(". ");
@@ -36,7 +36,7 @@ export const GET = () => {
       <link>${giftUrl}</link>
       <guid isPermaLink="true">${giftUrl}</guid>
       <pubDate>${new Date(site.lastCheckedAt).toUTCString()}</pubDate>
-      <description>Curated gifts under $50, $100 and $250, selected for tracked savings, product ratings and recent order history.</description>
+      <description>Curated gifts under $50, $100 and $250, selected for tracked savings, AliExpress evaluation and recent order history.</description>
     </item>`;
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

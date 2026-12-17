@@ -140,7 +140,7 @@ import { accountsEnabled } from "../../lib/features";
           return `<article class="account-saved-item">
             <img src="${escapeHtml(item.image)}" alt="" width="96" height="96" />
             <div>
-              <a href="/products/${encodeURIComponent(item.slug)}"><strong>${escapeHtml(item.title)}</strong></a>
+              <a href="/products/${encodeURIComponent(item.slug)}/"><strong>${escapeHtml(item.title)}</strong></a>
               <span>${escapeHtml(item.category)}</span>
               <span>${money(item.price)} at AliExpress</span>
             </div>

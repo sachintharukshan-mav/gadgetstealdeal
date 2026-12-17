@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductCard from "../../components/ProductCard.astro";
-import Stars from "../../components/Stars.astro";
 import Icon from "../../components/Icon.astro";
 import {
   allProducts,
@@ -31,7 +30,8 @@ const related = [
 const gallery = [product.image, ...(product.images ?? [])]
   .filter((image, index, list) => image && list.indexOf(image) === index)
   .slice(0, 8);
-const positiveRatingPct = product.sellerRating ?? Math.min(99.9, Math.round(product.rating * 20 * 10) / 10);
+const evaluationPct = product.sellerRating;
+const orderCount = product.recentOrders ?? product.reviewCount ?? 0;
 const shortDay = (iso: string | null | undefined) =>
   iso
     ? new Date(iso).toLocaleDateString("en-GB", {
@@ -74,13 +74,13 @@ const verdict = product.badge === "lowest"
   : { label: "Building price history", tone: "neutral", text: "We need more checks before calling this a lowest or good price." };
 const highlights = [
   product.pitch,
-  `${product.category} pick with a ${product.rating.toFixed(1)}/5 positive product rating and ${product.reviewCount.toLocaleString("en-US")} recent orders.`,
+  `${product.category} pick with ${evaluationPct == null ? "an AliExpress marketplace evaluation" : `${evaluationPct}% positive AliExpress evaluation`} and ${orderCount.toLocaleString("en-US")} recent orders.`,
   "Sold and shipped by an AliExpress seller with buyer protection.",
   "Check the listing for the exact plug, size and included accessories.",
   "Price and availability can change quickly — confirm on AliExpress before you buy.",
 ];
 const description2 =
-  "It is a practical pick if you want the job done without paying for features you will never use. The listing shows the full bundle, delivery estimate, product rating and seller details before checkout, and AliExpress handles payment and returns. We do not take payment or ship the product.";
+  "It is a practical pick if you want the job done without paying for features you will never use. The listing shows the full bundle, delivery estimate, marketplace evaluation and seller details before checkout, and AliExpress handles payment and returns. We do not take payment or ship the product.";
 const productImage = new URL(product.image, Astro.site ?? "https://dealproven.com").toString();
 const productSchema = {
   "@context": "https://schema.org",
@@ -192,18 +192,12 @@ const breadcrumbSchema = {
         </p>
         <div class="price-meta">
           <span class="price-retailer">AliExpress</span>
-          <span class="price-rating">{product.rating.toFixed(1)}</span>
-          <span>{product.reviewCount.toLocaleString("en-US")} orders</span>
+          {evaluationPct != null && <span class="price-rating">{evaluationPct}% positive</span>}
+          <span>{orderCount.toLocaleString("en-US")} orders</span>
         </div>
         <p class="price-usd-ref">
           Base price {formatMoney(product.price)} USD · estimated conversion
         </p>
-        <div class="price-stars">
-          <Stars rating={product.rating} />
-          <span>{product.rating.toFixed(1)}</span>
-          <span>{product.reviewCount.toLocaleString("en-US")} orders</span>
-          <a href="#details">Details ›</a>
-        </div>
         <a
           class="btn btn-primary price-buy"
           href={`/go/${product.id}?p=product`}
@@ -333,22 +327,22 @@ const breadcrumbSchema = {
         <ul>
           <li><strong>Confirm the variant.</strong> Price can change by color, size, plug, bundle or storage option.</li>
           <li><strong>Check the final total.</strong> Shipping, coupons, VAT/taxes and local fees are shown at AliExpress checkout.</li>
-          <li><strong>Check listing signals.</strong> This listing shows a {product.rating.toFixed(1)}/5 positive product rating and {product.reviewCount.toLocaleString("en-US")} recent orders; review recent buyer photos and seller details on AliExpress.</li>
+          <li><strong>Check listing signals.</strong> This listing shows {evaluationPct == null ? "an AliExpress marketplace evaluation" : `${evaluationPct}% positive evaluation`} and {orderCount.toLocaleString("en-US")} recent orders; review recent buyer photos and seller details on AliExpress.</li>
           <li><strong>Know the tradeoff.</strong> AliExpress can be good value, but delivery is often slower and returns depend on the seller/policy.</li>
         </ul>
       </section>
 
       <section class="reviews" aria-labelledby="reviews-heading">
-        <h2 id="reviews-heading">Product rating</h2>
-        <p class="reviews-sub">Positive product evaluation reported by AliExpress. We do not host shopper reviews.</p>
+        <h2 id="reviews-heading">Marketplace evaluation</h2>
+        <p class="reviews-sub">Signals reported by AliExpress. We do not host shopper reviews.</p>
         <div class="review-row">
           <span class="review-brand">AliExpress</span>
           <div>
-            <Stars rating={product.rating} />
-            <p>{product.rating.toFixed(1)}/5 product rating</p>
+            <p><strong>{evaluationPct == null ? "Not reported" : `${evaluationPct}% positive`}</strong></p>
+            <p>AliExpress evaluation</p>
           </div>
           <div class="review-copy">
-            <p>{product.reviewCount.toLocaleString("en-US")} recent orders · {positiveRatingPct}% positive product evaluation</p>
+            <p>{orderCount.toLocaleString("en-US")} recent orders · this is an AliExpress marketplace metric, not a DealProven rating</p>
             <a href={`/go/${product.id}?p=product-review`} target="_blank" rel="nofollow sponsored" data-gsd-go="product-review">Read reviews on AliExpress ›</a>
           </div>
         </div>

@@ -1,7 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
-import { site, navCategories, homeCategories } from "../data/site";
+import { site, navCategories, visibleCategories } from "../data/site";
 import { CURRENCIES } from "../data/currencies";
 import { accountsEnabled } from "../lib/features";
 
@@ -135,7 +135,7 @@ const isActive = (href: string) =>
 
     <div class="mobile-menu-label">Browse</div>
 
-    {homeCategories.slice(0, 8).map((cat) => (
+    {visibleCategories.slice(0, 8).map((cat) => (
       <div class="mobile-cat" data-mobile-cat>
         <div class="mobile-cat-row">
           <a href={`/categories/${cat.slug}`}>{cat.name}</a>
@@ -148,7 +148,7 @@ const isActive = (href: string) =>
           <a href={`/categories/${cat.slug}`}>Shop all</a>
           <a href={`/categories/${cat.slug}?sort=recent`}>Recently checked</a>
           <a href={`/categories/${cat.slug}?sort=price-asc`}>Price: low to high</a>
-          <a href={`/categories/${cat.slug}?sort=rating`}>Top rated</a>
+          <a href={`/categories/${cat.slug}?sort=rating`}>Best evaluated</a>
         </div>
       </div>
     ))}

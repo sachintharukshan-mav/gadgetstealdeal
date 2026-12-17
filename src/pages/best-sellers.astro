@@ -64,7 +64,7 @@ const itemListSchema = {
       <div class="product-grid" data-best-grid>
         {bestSellers.map((product, index) => (
           <div data-best-item data-category={product.categorySlug}>
-            <ProductCard product={product} rank={index + 1} showOrders />
+            <ProductCard product={product} rank={index + 1} />
           </div>
         ))}
       </div>
@@ -73,7 +73,7 @@ const itemListSchema = {
         <p>
           We rank by AliExpress's recent order count, not by the discount banner. A high order
           count means the listing has shipped recently; it is not a review score. We also require
-          a product rating of at least 90% and remove accessories, duplicate photos and listings with
+          a positive evaluation rate of at least 90% and remove accessories, duplicate photos and listings with
           too little sales history.
         </p>
         <p>

@@ -3,9 +3,12 @@ export const shouldFullSync = (lastFullSync, now) => {
   return String(lastFullSync).slice(0, 10) < String(now).slice(0, 10);
 };
 
-export const selectProductsToWrite = (catalog, previousPrices, full) => {
-  if (full) return catalog;
+export const selectProductsToWrite = (catalog, previousPrices, full, discoveredIds = null) => {
+  const wasDiscovered = (item) => !discoveredIds || discoveredIds.has(String(item.id));
+  if (full && !discoveredIds) return catalog;
   return catalog.filter((item) => {
+    if (!wasDiscovered(item)) return false;
+    if (full) return true;
     const previous = previousPrices.get(item.id);
     return (
       !previous ||
@@ -15,6 +18,14 @@ export const selectProductsToWrite = (catalog, previousPrices, full) => {
     );
   });
 };
+
+// Products returned by the API but removed by caps/validation must not remain
+// active with frozen prices. Products absent from discovery are handled by the
+// separate age-based retirement rule.
+export const selectDiscoveredButExcludedIds = (previousProducts, discoveredIds, publishedIds) =>
+  [...previousProducts.keys()].filter(
+    (id) => discoveredIds.has(String(id)) && !publishedIds.has(String(id)),
+  );
 
 export const isSyncDue = (lastChecked, now, intervalHours = 6) => {
   if (!lastChecked) return true;

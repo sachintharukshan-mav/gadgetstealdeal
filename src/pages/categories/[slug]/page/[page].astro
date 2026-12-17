@@ -24,6 +24,7 @@ const totalPages = totalPagesFor(category);
   title={`${category.name} - Page ${page}`}
   description={category.description}
   image={category.image}
+  noindex
 >
   <CategoryPage category={category} products={items} page={page} totalPages={totalPages} />
 </BaseLayout>

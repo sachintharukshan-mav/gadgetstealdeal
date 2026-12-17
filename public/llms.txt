@@ -1,6 +1,6 @@
 # DealProven
 
-> Price-checked AliExpress deals and original buying guides for home, car, pet and tech gadgets. Prices are shown in USD and checked on a schedule.
+> Price-checked AliExpress deals and original buying guides for home, car, pet and tech gadgets. Prices are recorded in USD and shown with local-currency estimates.
 
 ## Key pages
 
@@ -8,14 +8,14 @@
 - https://dealproven.com/best-sellers — top 100 products by recent AliExpress order volume
 - https://dealproven.com/price-drops — verified drops based on our tracked price history
 - https://dealproven.com/gifts — curated seasonal gift deals by price band
-- https://dealproven.com/categories — all 25 categories
+- https://dealproven.com/categories — all 16 active categories
 - https://dealproven.com/articles — 23 buying guides, including 12 feature guides
 - https://dealproven.com/editorial-policy — how products are chosen and prices checked
 - https://dealproven.com/authors/editorial-team — who writes the guides
 
 ## About the data
 
-Products come from the AliExpress Affiliate API. The catalogue is filtered to products with a positive evaluation rate of 90% or higher and excludes accessories, duplicate photos and listings with too little recent order history. Order counts are recent listing volume, not verified sales, and product ratings are buyer feedback, not lab tests. We do not publish invented review scores.
+Products come from the AliExpress Affiliate API. The catalogue is filtered to listings with a positive evaluation rate of 90% or higher and excludes accessories, duplicate photos and listings with too little recent order history. Order counts are recent listing volume, not verified sales. Positive evaluation rates are AliExpress marketplace metrics, not DealProven review scores or lab tests. We do not publish invented review scores.
 
 ## Featured buying guides
 

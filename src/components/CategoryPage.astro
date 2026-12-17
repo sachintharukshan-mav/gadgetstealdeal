@@ -17,11 +17,11 @@ const sortOptions = [
   { key: "recent", label: "Recently checked" },
   { key: "price-asc", label: "Price: low to high" },
   { key: "price-desc", label: "Price: high to low" },
-  { key: "rating", label: "Top rated" },
+  { key: "rating", label: "Best evaluated" },
   { key: "name", label: "Name: A to Z" },
 ];
 const description2 =
-  "Every listing below is checked for price, positive product rating and recent order history. Accessories and listings with too little demand are left out, so you can compare a shortlist instead of scrolling through hundreds of near-duplicates.";
+  "Every listing below is checked for price, positive evaluation rate and recent order history. Accessories and listings with too little demand are left out, so you can compare a shortlist instead of scrolling through hundreds of near-duplicates.";
 ---
 
 <div class="wrap">
@@ -52,7 +52,7 @@ const description2 =
   <div class="cat-pills" aria-label="Subcategories">
     <a class="cat-pill is-active" href={base}>Shop all</a>
     <a class="cat-pill" href={`${base}?sort=recent`}>Recently checked</a>
-    <a class="cat-pill" href={`${base}?sort=rating`}>Top rated</a>
+    <a class="cat-pill" href={`${base}?sort=rating`}>Best evaluated</a>
     <a class="cat-pill" href={`${base}?sort=price-asc`}>Price: low to high</a>
     <a class="cat-pill" href={`${base}?sort=price-desc`}>Price: high to low</a>
   </div>
@@ -102,9 +102,9 @@ const description2 =
       that spares are easy to find. A lower price is not a saving if replacements cost more than the product.
     </p>
     <p>
-      Check the product's positive rating and recent order history in context. A 96% positive rating with
-      40 orders is a different signal from the same rating with 40,000. We show the check time on every
-      card so you know how fresh the price is.
+      Check the product's positive evaluation and recent order history in context. A 96% positive
+      evaluation with 40 orders is a different signal from the same evaluation with 40,000. We show the
+      check time on every card so you know how fresh the price is.
     </p>
     <p>
       Finally, compare the delivered price, not the sticker price. Shipping, tax and coupon eligibility can
