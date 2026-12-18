@@ -1,3 +1,5 @@
+import { isLikelyBot } from "../_bots.mjs";
+
 interface Env {
   DB?: D1Database;
   ALIEXPRESS_FALLBACK_URL?: string;
@@ -29,6 +31,17 @@ const safeRedirect = (value: string) => {
 };
 
 export const onRequestGet = async (context: { params: { id?: string }; env: Env; request: Request; waitUntil: (p: Promise<unknown>) => void }) => {
+  // Never send crawlers to AliExpress or count their requests as clicks.
+  if (isLikelyBot(context.request)) {
+    return new Response("Not found", {
+      status: 404,
+      headers: {
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
+  }
+
   const id = context.params.id;
   const requestUrl = new URL(context.request.url);
   const placement = requestUrl.searchParams.get("p")?.slice(0, 40) ?? "";
@@ -61,6 +74,7 @@ export const onRequestGet = async (context: { params: { id?: string }; env: Env;
   // Only valid, active products may create an analytics row.
   const country = context.request.headers.get("cf-ipcountry") ?? "";
   const referrer = context.request.headers.get("referer")?.slice(0, 500) ?? "";
+  const userAgent = context.request.headers.get("user-agent")?.slice(0, 300) ?? "";
 
   context.waitUntil(
     (async () => {
@@ -80,19 +94,27 @@ export const onRequestGet = async (context: { params: { id?: string }; env: Env;
       if (!context.env.DB) return;
       try {
         await context.env.DB.prepare(
-          "INSERT INTO clicks (product_id, country, referrer, placement, campaign) VALUES (?, ?, ?, ?, ?)",
+          "INSERT INTO clicks (product_id, country, referrer, placement, campaign, user_agent) VALUES (?, ?, ?, ?, ?, ?)",
         )
-          .bind(id, country, referrer, placement, campaign)
+          .bind(id, country, referrer, placement, campaign, userAgent)
           .run();
       } catch {
         try {
           await context.env.DB.prepare(
-            "INSERT INTO clicks (product_id, country, referrer) VALUES (?, ?, ?)",
+            "INSERT INTO clicks (product_id, country, referrer, placement, campaign) VALUES (?, ?, ?, ?, ?)",
           )
-            .bind(id, country, referrer)
+            .bind(id, country, referrer, placement, campaign)
             .run();
         } catch {
-          // never block a click
+          try {
+            await context.env.DB.prepare(
+              "INSERT INTO clicks (product_id, country, referrer) VALUES (?, ?, ?)",
+            )
+              .bind(id, country, referrer)
+              .run();
+          } catch {
+            // never block a click
+          }
         }
       }
     })(),
