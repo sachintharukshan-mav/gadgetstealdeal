@@ -212,24 +212,6 @@ const website = {
           }
         });
       });
-
-      const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
-      if (turnstileKey) {
-        document
-          .querySelectorAll<HTMLFormElement>('form[action="/api/newsletter"], form[action="/api/contact"]')
-          .forEach((form) => {
-            const widget = document.createElement("div");
-            widget.className = "cf-turnstile";
-            widget.dataset.sitekey = turnstileKey;
-            widget.dataset.theme = "light";
-            form.appendChild(widget);
-          });
-        const script = document.createElement("script");
-        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-        script.async = true;
-        script.defer = true;
-        document.head.appendChild(script);
-      }
     </script>
   </body>
 </html>
