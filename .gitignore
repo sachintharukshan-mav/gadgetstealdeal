@@ -16,3 +16,10 @@ cloudflare R2*.txt
 *secrets*.txt
 
 .sync-no-deploy
+
+# Semantic SEO audit environments, model/embedding caches and generated reports
+.venv-seo/
+.seo-audit/
+reports/semantic-audit/
+__pycache__/
+*.pyc
