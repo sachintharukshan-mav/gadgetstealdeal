@@ -13,12 +13,12 @@ const featuredPicks: Record<string, string[]> = {
     "3256806910727749",
     "3256806026503408",
   ],
-  "best-pet-cameras": ["3256812711081447", "3256808447881227", "3256806062054518"],
-  "best-vacuums-under-300": ["3256810347566028", "3256810304505714", "3256812354695692"],
+  "best-pet-cameras": ["3256807290351894", "3256806062054518", "3256812236305069"],
+  "best-vacuums-under-300": ["3256811914945094", "3256810304505714", "3256812354695692"],
   "best-air-fryers-small-kitchens": [
     "3256805929057048",
-    "3256807460001849",
-    "3256811512546546",
+    "3256811561487878",
+    "3256808137977519",
   ],
   "coffee-makers-under-100": ["3256809026243081", "3256807131189574", "3256805995955220"],
   "smart-bulbs-that-work-everywhere": [
@@ -36,9 +36,9 @@ const featuredPicks: Record<string, string[]> = {
     "3256808917990654",
     "3256812038768028",
   ],
-  "best-portable-power-stations-under-300": ["3256812235097914", "3256809849898202"],
+  "best-portable-power-stations-under-300": ["3256812235097914", "3256811512041383"],
   "best-massage-guns-under-50": ["3256807157643251", "3256807988861518", "3256808311204287"],
-  "mechanical-keyboards-under-80": ["3256807353643961", "3256809729895014", "3256806824200421"],
+  "mechanical-keyboards-under-80": ["3256812990171960", "3256809729895014", "3256806824200421"],
   "best-mini-projectors-under-150": [
     "3256806596476075",
     "3256812727886397",
@@ -135,7 +135,7 @@ export const sectionsForGuide = (guide: Guide): ArticleSection[] => {
       paragraphs: [
         `Do you sell these products? No. We link to AliExpress and the seller handles payment, delivery and returns.`,
         `Are the ratings real? We show AliExpress's positive evaluation rate and recent order count as marketplace signals, separate from our own editorial judgement. We do not invent customer reviews or star scores.`,
-        `What if the price changes? Use the price-alert feature in your account. We check saved products several times a day and send a weekly digest when something reaches your target.`,
+        `What if the price changes? We re-check prices with every sync, and each product page shows the last check time plus our tracked history. There is no price-alert feature right now, so compare the current listing with the tracked average and lowest price before buying.`,
       ],
     },
   ];

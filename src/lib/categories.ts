@@ -14,6 +14,9 @@ export const productsForCategory = (category: Category, page: number): Product[]
   return matches.slice(start, start + PER_PAGE);
 };
 
+export const allProductsForCategory = (category: Category): Product[] =>
+  products.filter((product) => product.categorySlug === category.slug);
+
 export const categoryStaticPaths = homeCategories.map((category) => ({
   params: { slug: category.slug },
   props: { category },

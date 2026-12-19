@@ -1,29 +1,81 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { visibleCategories } from "../../data/site";
+import { activeBrands, homeCategories, popularGuides, site } from "../../data/site";
 ---
 
 <BaseLayout
   title="All DealProven Categories"
-  description="Browse all DealProven categories for home gadgets, kitchen appliances, floor care, audio and smart home deals."
+  description="Browse every DealProven product category, with the brands, guides and price tools for each part of the catalogue."
 >
   <div class="wrap">
     <div class="page-intro">
       <h1>All DealProven Categories</h1>
-      <p>All the product categories on our store</p>
+      <p>
+        Every category we track on AliExpress, with the brands, buying guides and price tools
+        that go with it. We check prices against our own history; see
+        <a href="/about">how we work</a> for the method.
+      </p>
       <div class="page-rule"></div>
     </div>
 
     <section class="section" aria-labelledby="all-categories">
-      <h2 id="all-categories" class="sr-only">All DealProven Categories</h2>
-      <div class="category-grid">
-        {visibleCategories.map((category) => (
-          <a href={`/categories/${category.slug}`}>
-            <span class="name">{category.name}</span>
-            <span class="count figure">{category.count}</span>
+      <h2 id="all-categories" class="sr-only">All categories</h2>
+      <div class="cat-card-grid">
+        {homeCategories.map((category) => (
+          <a class="cat-card" href={`/categories/${category.slug}`}>
+            <span class="cat-card-head">
+              <span class="name">{category.name}</span>
+              <span class="count figure">{category.count}</span>
+            </span>
+            {category.description && <span class="cat-card-desc">{category.description}</span>}
           </a>
         ))}
       </div>
+      <p class="cat-meta">
+        Counts reflect the tracked catalogue as of {site.lastPriceCheck}. A category can include
+        accessories, spare parts and listings that are not a complete product in the usual sense;
+        each category page explains what is actually inside it.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="category-brands">
+      <div class="section-head section-head--home">
+        <div class="head-left"><h2 id="category-brands">Brands</h2></div>
+      </div>
+      <ul class="brand-link-list">
+        {activeBrands.map((brand) => (
+          <li>
+            <a href={`/brands/${brand.slug}`}>{brand.name}</a>
+            <span class="figure"> ({brand.count})</span>
+          </li>
+        ))}
+        <li><a href="/brands">All brands and how matches work</a></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="category-guides">
+      <div class="section-head section-head--home">
+        <div class="head-left"><h2 id="category-guides">Guides across categories</h2></div>
+      </div>
+      <ul class="brand-link-list">
+        {popularGuides.slice(0, 12).map((guide) => (
+          <li><a href={`/articles/${guide.slug}`}>{guide.title}</a></li>
+        ))}
+        <li><a href="/articles">All guides and articles</a></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="category-tools">
+      <div class="section-head section-head--home">
+        <div class="head-left"><h2 id="category-tools">Price and browsing tools</h2></div>
+      </div>
+      <ul class="brand-link-list">
+        <li><a href="/products">All tracked products</a></li>
+        <li><a href="/price-drops">Verified price drops</a> &mdash; below our own tracked history</li>
+        <li><a href="/special-offers">Seller special offers</a> &mdash; marketplace list-price discounts</li>
+        <li><a href="/best-sellers">Best sellers by order history</a></li>
+        <li><a href="/gifts">Gift guides by budget</a></li>
+      </ul>
     </section>
   </div>
 </BaseLayout>

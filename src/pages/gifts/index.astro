@@ -1,6 +1,6 @@
 ---
 import GiftPage from "../../components/GiftPage.astro";
-import { getGiftHubCollections } from "../../lib/gift-pages";
+import { GIFT_HUB, getGiftHubCollections } from "../../lib/gift-pages";
 
 const collections = getGiftHubCollections();
 ---
@@ -12,4 +12,7 @@ const collections = getGiftHubCollections();
   buyingNote="A good gift is useful after the season ends. We favour practical tech, home upgrades and outdoor gear with enough order history to judge, rather than novelty products chosen only for a seasonal headline."
   activeBand="all"
   collections={collections}
+  priorities={GIFT_HUB.priorities}
+  faqs={GIFT_HUB.faqs}
+  relatedLinks={GIFT_HUB.relatedLinks}
 />

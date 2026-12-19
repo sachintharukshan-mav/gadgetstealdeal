@@ -7,7 +7,7 @@ import {
   productsForCategory,
   totalPagesFor,
 } from "../../lib/categories";
-import { CATEGORY_TIER, type Category } from "../../data/site";
+import type { Category } from "../../data/site";
 
 export const getStaticPaths = () => categoryStaticPaths;
 
@@ -24,7 +24,6 @@ const totalPages = totalPagesFor(category);
   title={category.name}
   description={category.description}
   image={category.image}
-  noindex={CATEGORY_TIER[category.slug] === "hide"}
 >
   <CategoryPage category={category} products={items} page={1} totalPages={totalPages} />
 </BaseLayout>

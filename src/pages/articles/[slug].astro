@@ -318,10 +318,15 @@ const faqSchema = faqItems.length
                 recorded, refreshed with each sync.
               </p>
             </div>
-            <a class="btn btn-primary" href="/price-drops/">
-              Browse verified drops
-              <Icon name="arrow-right" size={16} stroke class="btn-arrow" />
-            </a>
+            <div class="article-live-links">
+              <a class="btn btn-primary" href="/price-drops/">
+                Browse verified drops
+                <Icon name="arrow-right" size={16} stroke class="btn-arrow" />
+              </a>
+              <a class="btn btn-secondary" href="/special-offers/">
+                Seller list-price offers
+              </a>
+            </div>
           </aside>
         )}
 
@@ -332,6 +337,18 @@ const faqSchema = faqItems.length
             is an AliExpress affiliate and may earn a commission from links on this page.
           </p>
         </div>
+
+        <nav class="context-links" aria-label="Related pages">
+          <h2>Keep going</h2>
+          <ul>
+            {categorySlug && (
+              <li><a href={`/categories/${categorySlug}`}>All products and buying notes in this category</a></li>
+            )}
+            <li><a href="/price-drops/">Verified price drops</a> &mdash; below our own tracked history</li>
+            <li><a href="/special-offers/">Seller special offers</a> &mdash; marketplace list-price discounts</li>
+            <li><a href="/articles">All guides and articles</a></li>
+          </ul>
+        </nav>
 
         <div class="share-row">
           <strong>Pass this on</strong>

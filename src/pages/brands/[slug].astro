@@ -1,13 +1,35 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import ProductCard from "../../components/ProductCard.astro";
-import { activeBrands, productsForBrand } from "../../data/site";
+import { activeBrands, formatMoney, homeCategories, popularGuides, productsForBrand } from "../../data/site";
+import { categoryContent } from "../../data/category-content";
 
 export const getStaticPaths = () =>
   activeBrands.map((brand) => ({ params: { slug: brand.slug }, props: { brand } }));
 
 const { brand } = Astro.props;
-const items = productsForBrand(brand.slug).slice(0, 12);
+const matches = productsForBrand(brand.slug);
+const groups = homeCategories
+  .map((category) => ({
+    category,
+    items: matches.filter((product) => product.categorySlug === category.slug),
+  }))
+  .filter((group) => group.items.length > 0);
+const prices = matches
+  .map((product) => product.price)
+  .filter((price): price is number => price != null);
+const priceRange =
+  prices.length > 0
+    ? `${formatMoney(Math.min(...prices))} – ${formatMoney(Math.max(...prices))}`
+    : "No tracked price yet";
+const categorySlugs = new Set(groups.map((group) => group.category.slug));
+const relatedGuides = [...categorySlugs]
+  .flatMap((slug) => categoryContent[slug]?.guideSlugs ?? [])
+  .filter((slug, index, list) => list.indexOf(slug) === index)
+  .flatMap((slug) => {
+    const guide = popularGuides.find((item) => item.slug === slug);
+    return guide ? [guide] : [];
+  })
+  .slice(0, 8);
 ---
 
 <BaseLayout
@@ -31,16 +53,67 @@ const items = productsForBrand(brand.slug).slice(0, 12);
       <div class="page-rule"></div>
     </div>
 
-    <section class="section" aria-labelledby="brand-products-heading">
-      <div class="section-head section-head--home">
-        <div class="head-left">
-          <h2 id="brand-products-heading">{brand.name} products</h2>
-          <span class="count figure">{brand.count}</span>
+    <div class="brand-method">
+      <p>{brand.matchNote}</p>
+      <ul>
+        <li><strong class="figure">{matches.length}</strong> tracked listings match the title.</li>
+        <li>Tracked price range: <strong>{priceRange}</strong>.</li>
+        <li>Represented in <strong class="figure">{groups.length}</strong> categories.</li>
+      </ul>
+    </div>
+
+    {groups.length > 0 && (
+      <section class="section" aria-labelledby="brand-products-heading">
+        <div class="section-head section-head--home">
+          <div class="head-left">
+            <h2 id="brand-products-heading">{brand.name} products by category</h2>
+            <span class="count figure">{brand.count}</span>
+          </div>
         </div>
-      </div>
-      <div class="product-grid">
-        {items.map((product) => <ProductCard product={product} showPitch />)}
-      </div>
+
+        {groups.map(({ category, items }) => (
+          <section class="brand-group" aria-labelledby={`brand-${category.slug}`}>
+            <h3 id={`brand-${category.slug}`}>
+              <a href={`/categories/${category.slug}`}>{category.name}</a>
+              <span class="figure"> {items.length}</span>
+            </h3>
+            <ul class="cat-index-list">
+              {items.map((product) => (
+                <li>
+                  <a href={`/products/${product.slug}`}>{product.shortTitle}</a>
+                  <span class="figure" data-price-usd={product.price ?? undefined}>
+                    {formatMoney(product.price)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </section>
+    )}
+
+    {relatedGuides.length > 0 && (
+      <section class="section" aria-labelledby="brand-guides-heading">
+        <h2 id="brand-guides-heading" class="cat-block-title">Guides for these categories</h2>
+        <ul class="brand-link-list">
+          {relatedGuides.map((guide) => (
+            <li><a href={`/articles/${guide.slug}`}>{guide.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="section" aria-labelledby="brand-context-heading">
+      <h2 id="brand-context-heading" class="cat-block-title">Keep browsing</h2>
+      <ul class="brand-link-list">
+        {groups.map(({ category }) => (
+          <li><a href={`/categories/${category.slug}`}>{category.name} category</a></li>
+        ))}
+        <li><a href="/brands">All brands</a></li>
+        <li><a href="/price-drops">Verified price drops</a></li>
+        <li><a href="/special-offers">Seller special offers</a></li>
+        <li><a href="/articles">All guides and articles</a></li>
+      </ul>
     </section>
   </div>
 </BaseLayout>

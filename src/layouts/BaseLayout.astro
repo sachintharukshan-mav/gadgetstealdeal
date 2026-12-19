@@ -14,6 +14,8 @@ interface Props {
   noindex?: boolean;
   nofollow?: boolean;
   bodyClass?: string;
+  /** Set to null to omit the canonical link (used by the 404 page). */
+  canonicalPath?: string | null;
 }
 
 const {
@@ -23,13 +25,18 @@ const {
   noindex = false,
   nofollow = false,
   bodyClass = "",
+  canonicalPath,
 } = Astro.props;
 
-const canonicalPath =
+const defaultCanonicalPath =
   Astro.url.pathname === "/" || Astro.url.pathname.endsWith("/")
     ? Astro.url.pathname
     : `${Astro.url.pathname}/`;
-const canonical = new URL(canonicalPath, Astro.site ?? "https://dealproven.com");
+const resolvedCanonicalPath = canonicalPath === undefined ? defaultCanonicalPath : canonicalPath;
+const canonical = resolvedCanonicalPath
+  ? new URL(resolvedCanonicalPath, Astro.site ?? "https://dealproven.com")
+  : null;
+const ogUrl = canonical?.toString() ?? Astro.url.toString();
 const ogImage = new URL(image, Astro.site ?? "https://dealproven.com");
 const fullTitle = title.includes("DealProven") ? title : `${title} - DealProven`;
 
@@ -73,7 +80,7 @@ const website = {
     />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" title="DealProven verified price drops" href="/rss.xml" />
     {noindex && <meta name="robots" content={`noindex, ${nofollow ? "nofollow" : "follow"}`} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -83,7 +90,7 @@ const website = {
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={ogUrl} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />

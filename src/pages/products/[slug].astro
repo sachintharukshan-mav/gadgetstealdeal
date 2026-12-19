@@ -4,12 +4,16 @@ import ProductCard from "../../components/ProductCard.astro";
 import Icon from "../../components/Icon.astro";
 import {
   allProducts,
+  brandsForProduct,
   products,
   formatMoney,
   formatDate,
+  popularGuides,
+  productSeoTitle,
   site,
   type Product,
 } from "../../data/site";
+import { categoryContent } from "../../data/category-content";
 
 export const getStaticPaths = () =>
   allProducts.map((product) => ({
@@ -27,6 +31,13 @@ const related = [
   ...products.filter((item) => item.categorySlug === product.categorySlug && item.id !== product.id),
   ...products.filter((item) => item.categorySlug !== product.categorySlug && item.id !== product.id),
 ].slice(0, 4);
+const matchedBrands = brandsForProduct(product);
+const categoryGuides = (categoryContent[product.categorySlug]?.guideSlugs ?? []).flatMap(
+  (slug) => {
+    const guide = popularGuides.find((item) => item.slug === slug);
+    return guide ? [guide] : [];
+  },
+);
 const gallery = [product.image, ...(product.images ?? [])]
   .filter((image, index, list) => image && list.indexOf(image) === index)
   .slice(0, 8);
@@ -79,9 +90,14 @@ const highlights = [
   "Check the listing for the exact plug, size and included accessories.",
   "Price and availability can change quickly — confirm on AliExpress before you buy.",
 ];
-const description2 =
-  "It is a practical pick if you want the job done without paying for features you will never use. The listing shows the full bundle, delivery estimate, marketplace evaluation and seller details before checkout, and AliExpress handles payment and returns. We do not take payment or ship the product.";
 const productImage = new URL(product.image, Astro.site ?? "https://dealproven.com").toString();
+const seoTitle = productSeoTitle(product);
+const metaSignals = [
+  product.price != null ? formatMoney(product.price) : null,
+  evaluationPct != null ? `${evaluationPct}% positive evaluation` : null,
+  orderCount > 0 ? `${orderCount.toLocaleString("en-US")} recent orders` : null,
+].filter(Boolean).join(", ");
+const metaDescription = `${product.shortTitle} in ${product.category}${metaSignals ? `: ${metaSignals}` : ""}. Price history on DealProven.`;
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -117,7 +133,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<BaseLayout title={product.shortTitle} description={product.pitch} image={product.image}>
+<BaseLayout title={seoTitle} description={metaDescription} image={product.image}>
   <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
@@ -361,6 +377,20 @@ const breadcrumbSchema = {
           <div class="details-value">
             <a class="blue-link" href={categoryHref}>{product.category}</a>
           </div>
+          {matchedBrands.length > 0 && (
+            <>
+              <div class="details-label">Brand match</div>
+              <div class="details-value">
+                {matchedBrands.map((brand, index) => (
+                  <>
+                    {index > 0 ? ", " : ""}
+                    <a class="blue-link" href={`/brands/${brand.slug}`}>{brand.name}</a>
+                  </>
+                ))}
+                <span> (matched from the listing title, so it may be a compatible accessory rather than a product made by the brand)</span>
+              </div>
+            </>
+          )}
           <div class="details-label">Seller</div>
           <div class="details-value">AliExpress marketplace seller</div>
           <div class="details-label">Orders</div>
@@ -399,7 +429,10 @@ const breadcrumbSchema = {
       <div class="product-description">
         <div>
           <p>{product.pitch}</p>
-          <p>{description2}</p>
+          <p>
+            Filed under <a class="blue-link" href={categoryHref}>{product.category}</a>. DealProven
+            links to AliExpress for checkout; we do not take payment or ship the product.
+          </p>
         </div>
         <div class="inline-product">
           <div class="inline-product-main">
@@ -413,6 +446,22 @@ const breadcrumbSchema = {
           </a>
         </div>
       </div>
+
+      <nav class="context-links" aria-label="Related pages">
+        <h2>More {product.category} context</h2>
+        <ul>
+          <li><a href={categoryHref}>All {product.category} products and buying notes</a></li>
+          {categoryGuides.map((guide) => (
+            <li><a href={`/articles/${guide.slug}`}>{guide.title}</a></li>
+          ))}
+          {matchedBrands.map((brand) => (
+            <li><a href={`/brands/${brand.slug}`}>{brand.name} listings on DealProven</a></li>
+          ))}
+          <li><a href="/price-drops">Verified price drops</a> &mdash; products below our own tracked history</li>
+          <li><a href="/special-offers">Seller special offers</a> &mdash; marketplace list-price discounts</li>
+          <li><a href="/categories">All categories</a></li>
+        </ul>
+      </nav>
     </div>
   </div>
 

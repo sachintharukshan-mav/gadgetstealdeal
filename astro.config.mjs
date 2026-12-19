@@ -14,17 +14,6 @@ export default defineConfig({
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/+$/, "") || "/";
         const privatePaths = ["/account", "/cart", "/search"];
-        const lowValuePaths = ["/newsletter", "/site-map"];
-        const hiddenCategories = [
-          "air-fryers",
-          "home-office",
-          "baby-kids",
-          "cleaning-organization",
-          "smart-home",
-          "personal-care",
-          "phone-accessories",
-          "kitchen-gadgets",
-        ];
         if (
           privatePaths.some(
             (prefix) => path === prefix || path.startsWith(`${prefix}/`),
@@ -32,8 +21,7 @@ export default defineConfig({
         ) {
           return false;
         }
-        if (lowValuePaths.includes(path) || path.split("/").includes("page")) return false;
-        if (hiddenCategories.some((slug) => path === `/categories/${slug}`)) return false;
+        if (path.split("/").includes("page")) return false;
         return !path.endsWith("/404");
       },
       serialize: (item) => ({

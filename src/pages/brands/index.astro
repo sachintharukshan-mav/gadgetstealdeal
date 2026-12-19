@@ -1,21 +1,21 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { activeBrands } from "../../data/site";
+import { activeBrands, inactiveBrands } from "../../data/site";
 ---
 
 <BaseLayout
   title="All Brands"
-  description="Browse AliExpress brands tracked by DealProven."
+  description="Browse AliExpress brands tracked by DealProven, including how title matches are counted."
 >
   <div class="wrap">
     <div class="page-intro">
       <h1>All Brands</h1>
-      <p>The names we see most often in the categories we track.</p>
+      <p>Names that appear in the titles of the listings we track.</p>
       <div class="page-rule"></div>
     </div>
 
     <section class="section" aria-labelledby="brands-heading">
-      <h2 id="brands-heading" class="sr-only">All Brands</h2>
+      <h2 id="brands-heading" class="sr-only">Brands with tracked listings</h2>
       <div class="brand-grid">
         {activeBrands.map((brand) => (
           <a class="brand-card" href={`/brands/${brand.slug}`}>
@@ -27,6 +27,40 @@ import { activeBrands } from "../../data/site";
           </a>
         ))}
       </div>
+    </section>
+
+    <section class="section brand-method" aria-labelledby="brand-method-heading">
+      <h2 id="brand-method-heading">How brand matches work</h2>
+      <p>
+        We group listings by matching a brand name, and known aliases such as Mijia for Xiaomi,
+        as whole words in the AliExpress listing title. This is a title match, not an
+        authenticity check: it can include compatible accessories, replacement parts and
+        third-party listings that name the brand only to describe what they fit. Each brand page
+        states what its current matches actually are.
+      </p>
+    </section>
+
+    {inactiveBrands.length > 0 && (
+      <section class="section brand-method" aria-labelledby="brand-empty-heading">
+        <h2 id="brand-empty-heading">Brands with no current matches</h2>
+        <ul>
+          {inactiveBrands.map((brand) => (
+            <li>
+              <strong>{brand.name}</strong> &mdash; {brand.matchNote}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="section brand-method" aria-labelledby="brand-context-heading">
+      <h2 id="brand-context-heading">Keep browsing</h2>
+      <ul>
+        <li><a href="/categories">All product categories</a></li>
+        <li><a href="/articles">Buying guides and articles</a></li>
+        <li><a href="/price-drops">Verified price drops</a></li>
+        <li><a href="/special-offers">Seller special offers</a></li>
+      </ul>
     </section>
   </div>
 </BaseLayout>

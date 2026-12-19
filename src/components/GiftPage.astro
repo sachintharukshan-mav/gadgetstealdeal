@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductCard from "./ProductCard.astro";
 import Icon from "./Icon.astro";
 import { formatDate, site } from "../data/site";
-import { GIFT_CAMPAIGN, type GiftCollection } from "../lib/gift-pages";
+import { GIFT_CAMPAIGN, type GiftCollection, type GiftFaq, type GiftLink } from "../lib/gift-pages";
 
 interface Props {
   title: string;
@@ -12,9 +12,22 @@ interface Props {
   buyingNote: string;
   activeBand: string;
   collections: GiftCollection[];
+  priorities?: string[];
+  faqs?: GiftFaq[];
+  relatedLinks?: GiftLink[];
 }
 
-const { title, description, intro, buyingNote, activeBand, collections } = Astro.props;
+const {
+  title,
+  description,
+  intro,
+  buyingNote,
+  activeBand,
+  collections,
+  priorities = [],
+  faqs = [],
+  relatedLinks = [],
+} = Astro.props;
 const items = collections.flatMap((collection) => collection.items);
 const checkedDate = formatDate(site.lastCheckedAt);
 const itemListSchema = {
@@ -80,6 +93,13 @@ const bands = [
             />
           ))}
         </div>
+        {activeBand === "all" && (
+          <p>
+            <a class="blue-link" href={`/gifts/${collection.id}`}>
+              See the full {collection.title.toLowerCase()} list
+            </a>
+          </p>
+        )}
       </section>
     ))}
 
@@ -98,25 +118,41 @@ const bands = [
       <div class="prose-two-col">
         <p>{buyingNote}</p>
         <p>
-          Gift picks require a positive evaluation rate of at least 92%, enough recent orders, and either a
-          verified tracked-price drop or an eligible Lowest/Good price badge. Seller list prices remain separate
-          because they are claims, not our price history.
+          Gift picks require a product rating of at least 4.6 out of 5, enough recent orders, a curated
+          category and either a verified tracked-price drop or an eligible Lowest/Good price badge. Seller
+          list prices remain separate because they are claims, not our price history.
         </p>
       </div>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary><span>Are these verified holiday discounts?</span><Icon name="chevron-down" size={20} /></summary>
-          <div class="faq-answer">Only the tracked-price savings are verified. We compare the current price with our own recorded prices; a seller's list-price percentage is not treated as proof.</div>
-        </details>
-        <details class="faq-item">
-          <summary><span>Can you guarantee delivery by Christmas?</span><Icon name="chevron-down" size={20} /></summary>
-          <div class="faq-answer">No. Delivery varies by seller, destination and date. Check the estimate and returns terms on AliExpress before ordering, especially for a time-sensitive gift.</div>
-        </details>
-        <details class="faq-item">
-          <summary><span>Do these pages cost more to keep updated?</span><Icon name="chevron-down" size={20} /></summary>
-          <div class="faq-answer">No additional product sync is needed. Gift selections are rebuilt from the same catalogue and price history used by the rest of the site.</div>
-        </details>
-      </div>
+      {priorities.length > 0 && (
+        <div class="cat-checks">
+          <ul>
+            {priorities.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      )}
+      {faqs.length > 0 && (
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <details class="faq-item">
+              <summary><span>{faq.q}</span><Icon name="chevron-down" size={20} /></summary>
+              <div class="faq-answer">{faq.a}</div>
+            </details>
+          ))}
+        </div>
+      )}
     </section>
+
+    {relatedLinks.length > 0 && (
+      <section class="section" aria-labelledby="gift-related">
+        <div class="section-head">
+          <h2 id="gift-related">Related pages</h2>
+        </div>
+        <ul class="brand-link-list">
+          {relatedLinks.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 </BaseLayout>

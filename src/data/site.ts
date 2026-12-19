@@ -1,4 +1,5 @@
 import catalogData from "./catalog.json";
+import { categoryContent } from "./category-content";
 import { isVerifiedDrop, VERIFIED_DROP_MIN_PCT, VERIFIED_DROP_MIN_SAVING } from "../lib/deal-rules";
 
 export { isVerifiedDrop, VERIFIED_DROP_MIN_PCT, VERIFIED_DROP_MIN_SAVING };
@@ -87,7 +88,7 @@ export const navCategories = [
   { name: "Smart Speakers", href: "/categories/smart-speakers" },
 ];
 
-export const CATEGORY_TIER: Record<string, "focus" | "curate" | "hide"> = {
+export const CATEGORY_TIER: Record<string, "focus" | "curate"> = {
   "projectors": "focus",
   "outdoor-patio": "focus",
   "tv-audio": "focus",
@@ -95,7 +96,6 @@ export const CATEGORY_TIER: Record<string, "focus" | "curate" | "hide"> = {
   "vacuums-floor-care": "focus",
   "smart-speakers": "focus",
   "streaming-devices": "focus",
-  "ai-gadgets": "curate",
   "gaming": "curate",
   "car-tech": "curate",
   "security-cameras": "curate",
@@ -105,216 +105,51 @@ export const CATEGORY_TIER: Record<string, "focus" | "curate" | "hide"> = {
   "air-climate": "curate",
   "kitchen-appliances": "curate",
   "toys-hobby": "curate",
-  "air-fryers": "hide",
-  "home-office": "hide",
-  "baby-kids": "hide",
-  "cleaning-organization": "hide",
-  "smart-home": "hide",
-  "personal-care": "hide",
-  "phone-accessories": "hide",
-  "kitchen-gadgets": "hide",
+  "air-fryers": "curate",
+  "home-office": "curate",
+  "baby-kids": "curate",
+  "cleaning-organization": "curate",
+  "smart-home": "curate",
+  "personal-care": "curate",
+  "phone-accessories": "curate",
+  "kitchen-gadgets": "curate",
 };
 
 export const homeCategories: Category[] = [
-  {
-    name: "Coffee Makers & Espresso",
-    slug: "coffee-makers",
-    count: 137,
-    description:
-      "Drip machines, espresso makers, pour-over setups and pod brewers, all in one place so you can match a machine to how you like your coffee.",
-    image: "/fixtures/products/ninja-ce251.jpg",
-  },
-  {
-    name: "Air Fryers & Smart Ovens",
-    slug: "air-fryers",
-    count: 132,
-    description:
-      "Connected cookers, air fryers and countertop ovens that make weeknight meals quicker and a lot less fiddly to pull together.",
-    image: "/fixtures/products/ninja-dz950.jpg",
-  },
-  {
-    name: "Smart Speakers & Displays",
-    slug: "smart-speakers",
-    count: 39,
-    description:
-      "Compact speakers and smart displays for music, timers, announcements and hands-free control around the house.",
-    image: "/fixtures/products/monster-soundbar.jpg",
-  },
-  {
-    name: "Security Cameras & Doorbells",
-    slug: "security-cameras",
-    count: 43,
-    description:
-      "Indoor, outdoor and doorbell cameras that let you check on home from your phone without a monthly contract.",
-    image: "/fixtures/products/switchbot.jpg",
-  },
-  {
-    name: "Streaming Devices",
-    slug: "streaming-devices",
-    count: 45,
-    description:
-      "Sticks, boxes and remotes that bring the apps you use to any TV, including older sets that still have a good picture.",
-    image: "/fixtures/products/monster-soundbar.jpg",
-  },
-  {
-    name: "E-Readers & Accessories",
-    slug: "e-readers",
-    count: 34,
-    description:
-      "E-ink readers, cases and accessories for people who read a lot and would rather not do it on a bright phone screen.",
-    image: "/fixtures/products/switchbot.jpg",
-  },
-  {
-    name: "Vacuums & Floor Care",
-    slug: "vacuums-floor-care",
-    count: 115,
-    description:
-      "Robot vacuums, stick vacuums and mops that keep hard floors and carpets under control without turning it into a weekend project.",
-    image: "/fixtures/products/shark-av2501s.jpg",
-  },
-  {
-    name: "Air Purifiers & Climate",
-    slug: "air-climate",
-    count: 141,
-    description:
-      "Fans, heaters, humidifiers and air purifiers that keep each room at a temperature and air quality you actually like.",
-    image: "/fixtures/products/knka.jpg",
-  },
-  {
-    name: "Personal Care & Grooming",
-    slug: "personal-care",
-    count: 128,
-    description:
-      "Electric shavers, hair stylers, trimmers and other grooming tools that make daily routines quicker and easier to manage at home.",
-    image: "/fixtures/products/hot-tools.jpg",
-  },
-  {
-    name: "TV & Audio",
-    slug: "tv-audio",
-    count: 114,
-    description:
-      "Soundbars, speakers and streaming accessories that make a living-room TV sound clearer without a full surround system.",
-    image: "/fixtures/products/hero-soundbar.jpg",
-  },
-  {
-    name: "Kitchen Appliances",
-    slug: "kitchen-appliances",
-    count: 129,
-    description:
-      "Everyday kitchen machines for cooking, baking and brewing, from compact countertop tools to full-size appliances.",
-    image: "/fixtures/products/ninja-bn601.jpg",
-  },
-  {
-    name: "Home Office & Desk",
-    slug: "home-office",
-    count: 96,
-    description:
-      "Monitors, lamps, keyboards and desk accessories that make a workspace easier to sit at for a full day.",
-    image: "/fixtures/products/phomemo.jpg",
-  },
-  {
-    name: "Smart Home & Lighting",
-    slug: "smart-home",
-    count: 108,
-    description:
-      "Smart bulbs, plugs, sensors and lighting that make a room easier to control without replacing everything.",
-    image: "/fixtures/products/dazzle.jpg",
-  },
-  {
-    name: "Outdoor & Patio",
-    slug: "outdoor-patio",
-    count: 86,
-    description:
-      "Cordless tools and practical outdoor gear for gardens, patios and quick clean-ups.",
-    image: "/fixtures/products/greenworks.jpg",
-  },
-  {
-    name: "Car & Auto Gadgets",
-    slug: "car-tech",
-    count: 0,
-    description:
-      "Dash cams, jump starters, tire inflators, phone mounts and practical tech that earns its place in the car.",
-    image: "/fixtures/products/switchbot.jpg",
-  },
-  {
-    name: "Pet Tech & Supplies",
-    slug: "pet-tech",
-    count: 0,
-    description:
-      "Smart feeders, water fountains, pet cameras, clippers and grooming tools for cats and dogs.",
-    image: "/fixtures/products/switchbot.jpg",
-  },
-  {
-    name: "Gaming & Controllers",
-    slug: "gaming",
-    count: 0,
-    description:
-      "Controllers, gaming mice, headsets, retro handhelds and capture gear for PC and console setups.",
-    image: "/fixtures/products/monster-soundbar.jpg",
-  },
-  {
-    name: "Projectors & Home Cinema",
-    slug: "projectors",
-    count: 0,
-    description:
-      "Mini and portable projectors for movie nights, bedrooms and outdoor screens.",
-    image: "/fixtures/products/hero-soundbar.jpg",
-  },
-  {
-    name: "Phone & Charging",
-    slug: "phone-accessories",
-    count: 0,
-    description:
-      "GaN chargers, power banks, MagSafe mounts, cables and charging stations for phones and laptops.",
-    image: "/fixtures/products/switchbot.jpg",
-  },
-  {
-    name: "Kitchen Gadgets",
-    slug: "kitchen-gadgets",
-    count: 0,
-    description:
-      "Small countertop tools that make cooking easier, from oil sprayers and thermometers to choppers and scales.",
-    image: "/fixtures/products/ninja-bn601.jpg",
-  },
-  {
-    name: "Cleaning & Organization",
-    slug: "cleaning-organization",
-    count: 0,
-    description:
-      "Spin scrubbers, steam cleaners, mops and storage solutions for quicker cleaning and tidier rooms.",
-    image: "/fixtures/products/shark.jpg",
-  },
-  {
-    name: "Baby & Kids",
-    slug: "baby-kids",
-    count: 0,
-    description:
-      "Baby monitors, bottle warmers, night lights and practical tech for parents and kids.",
-    image: "/fixtures/products/switchbot.jpg",
-  },
-  {
-    name: "Toys & Hobby",
-    slug: "toys-hobby",
-    count: 0,
-    description:
-      "RC cars, drones, building sets and hobby gear for kids and grown-ups.",
-    image: "/fixtures/products/hero-soundbar.jpg",
-  },
-  {
-    name: "Fitness & Wellness",
-    slug: "fitness-wellness",
-    count: 0,
-    description:
-      "Smart scales, massage guns, recovery tools and fitness trackers for home workouts.",
-    image: "/fixtures/products/mountrax.jpg",
-  },
+  { name: "Coffee Makers & Espresso", slug: "coffee-makers", count: 84, image: "/fixtures/products/ninja-ce251.jpg" },
+  { name: "Air Fryers & Toaster Ovens", slug: "air-fryers", count: 11, image: "/fixtures/products/ninja-dz950.jpg" },
+  { name: "Smart Speakers", slug: "smart-speakers", count: 170, image: "/fixtures/products/monster-soundbar.jpg" },
+  { name: "Security Cameras & Doorbells", slug: "security-cameras", count: 105, image: "/fixtures/products/switchbot.jpg" },
+  { name: "Streaming Devices", slug: "streaming-devices", count: 48, image: "/fixtures/products/monster-soundbar.jpg" },
+  { name: "E-Readers & Accessories", slug: "e-readers", count: 51, image: "/fixtures/products/switchbot.jpg" },
+  { name: "Vacuums & Floor Care", slug: "vacuums-floor-care", count: 74, image: "/fixtures/products/shark-av2501s.jpg" },
+  { name: "Air Purifiers & Climate", slug: "air-climate", count: 98, image: "/fixtures/products/knka.jpg" },
+  { name: "Personal Care & Grooming", slug: "personal-care", count: 117, image: "/fixtures/products/hot-tools.jpg" },
+  { name: "TV & Audio", slug: "tv-audio", count: 324, image: "/fixtures/products/hero-soundbar.jpg" },
+  { name: "Kitchen Appliances", slug: "kitchen-appliances", count: 137, image: "/fixtures/products/ninja-bn601.jpg" },
+  { name: "Home Office & Desk", slug: "home-office", count: 246, image: "/fixtures/products/phomemo.jpg" },
+  { name: "Smart Home & Lighting", slug: "smart-home", count: 252, image: "/fixtures/products/dazzle.jpg" },
+  { name: "Outdoor & Patio", slug: "outdoor-patio", count: 163, image: "/fixtures/products/greenworks.jpg" },
+  { name: "Car & Auto Gadgets", slug: "car-tech", count: 559, image: "/fixtures/products/switchbot.jpg" },
+  { name: "Pet Tech & Supplies", slug: "pet-tech", count: 162, image: "/fixtures/products/switchbot.jpg" },
+  { name: "Gaming & Controllers", slug: "gaming", count: 366, image: "/fixtures/products/monster-soundbar.jpg" },
+  { name: "Projectors & Home Cinema", slug: "projectors", count: 102, image: "/fixtures/products/hero-soundbar.jpg" },
+  { name: "Phone & Charging", slug: "phone-accessories", count: 141, image: "/fixtures/products/switchbot.jpg" },
+  { name: "Kitchen Gadgets", slug: "kitchen-gadgets", count: 293, image: "/fixtures/products/ninja-bn601.jpg" },
+  { name: "Cleaning & Organization", slug: "cleaning-organization", count: 166, image: "/fixtures/products/shark.jpg" },
+  { name: "Baby & Kids", slug: "baby-kids", count: 213, image: "/fixtures/products/switchbot.jpg" },
+  { name: "Toys & Hobby", slug: "toys-hobby", count: 136, image: "/fixtures/products/hero-soundbar.jpg" },
+  { name: "Fitness & Wellness", slug: "fitness-wellness", count: 94, image: "/fixtures/products/mountrax.jpg" },
 ];
 
-export const visibleCategories = homeCategories.filter(
-  (category) => CATEGORY_TIER[category.slug] !== "hide",
-);
+for (const category of homeCategories) {
+  const content = categoryContent[category.slug];
+  if (content) category.description = content.summary;
+}
 
-export const homeCategoryGrid = [
+export const visibleCategories = homeCategories;
+
+const homeCategoryGridSlugs = [
   "coffee-makers",
   "air-fryers",
   "car-tech",
@@ -327,8 +162,21 @@ export const homeCategoryGrid = [
   "home-office",
   "outdoor-patio",
   "gaming",
-]
-  .filter((slug) => CATEGORY_TIER[slug] !== "hide")
+  "projectors",
+  "phone-accessories",
+  "kitchen-gadgets",
+  "cleaning-organization",
+  "baby-kids",
+  "toys-hobby",
+  "fitness-wellness",
+  "e-readers",
+  "streaming-devices",
+  "smart-speakers",
+  "air-climate",
+  "kitchen-appliances",
+];
+
+export const homeCategoryGrid = homeCategoryGridSlugs
   .map((slug) => homeCategories.find((category) => category.slug === slug))
   .filter((category): category is Category => Boolean(category));
 
@@ -976,7 +824,7 @@ const sortedByOrders = [...products].sort(byOrders);
 
 export const hotProducts = diversify(sortedByOrders, 8, 1);
 
-const isPromoted = (product: Product) => (CATEGORY_TIER[product.categorySlug] ?? "curate") !== "hide";
+const isPromoted = (_product: Product) => true;
 
 export const homepageDeals = diversify(
   sortedByOrders
@@ -1380,32 +1228,107 @@ export const faqs = [
 ];
 
 export const brands = [
-  { name: "Anker", slug: "anker", count: 0, description: "Chargers, power banks, audio and smart home accessories." },
-  { name: "Baseus", slug: "baseus", count: 0, description: "Affordable desk, charging and car accessories." },
-  { name: "Ugreen", slug: "ugreen", count: 0, description: "Cables, hubs, chargers and practical desk tech." },
-  { name: "Xiaomi", slug: "xiaomi", count: 0, description: "Smart home, personal care and everyday electronics." },
-  { name: "Roborock", slug: "roborock", count: 0, description: "Robot vacuums and floor-care machines." },
-  { name: "JBL", slug: "jbl", count: 0, description: "Portable speakers, headphones and TV audio." },
-  { name: "Dreame", slug: "dreame", count: 0, description: "Cordless vacuums, hair tools and floor care." },
-  { name: "TP-Link", slug: "tp-link", count: 0, description: "Wi-Fi, smart plugs, cameras and networking." },
+  {
+    name: "Anker",
+    slug: "anker",
+    count: 0,
+    description: "No current title matches for Anker chargers, power banks or audio.",
+    matchNote:
+      "No tracked listing currently has Anker as a whole word in its title. Compatible cables or chargers that name Anker only in body copy are not counted.",
+  },
+  {
+    name: "Baseus",
+    slug: "baseus",
+    count: 0,
+    description:
+      "Chargers, cables, power banks, car chargers, air pumps, dash cams, earbuds and speakers whose titles carry the Baseus name.",
+    matchNote:
+      "Matched by the whole word Baseus in the listing title. These are Baseus-branded listings, but a title match is not a check of authenticity or stock.",
+  },
+  {
+    name: "Ugreen",
+    slug: "ugreen",
+    count: 0,
+    description:
+      "USB-C hubs and docks, chargers, capture cards, webcams, car mounts and a tire inflator whose titles name UGREEN.",
+    matchNote:
+      "Matched by the whole word UGREEN in the listing title. Counts include every tracked listing naming UGREEN, not only a single product line.",
+  },
+  {
+    name: "Xiaomi",
+    slug: "xiaomi",
+    count: 0,
+    description:
+      "Xiaomi and Mijia listings plus compatible accessories and chargers whose titles name Xiaomi or Mijia.",
+    matchNote:
+      "Matched by the whole words Xiaomi or Mijia in the listing title. The count includes genuine Xiaomi/Mijia ecosystem items such as toothbrushes, pumps, light bars and vacuums, as well as third-party chargers, cables and holders that mention Xiaomi for compatibility.",
+  },
+  {
+    name: "Roborock",
+    slug: "roborock",
+    count: 0,
+    description: "No current title matches for Roborock robot vacuums or accessories.",
+    matchNote:
+      "No tracked listing currently has Roborock as a whole word in its title. Robot vacuums from other names are listed under Vacuums & Floor Care.",
+  },
+  {
+    name: "JBL",
+    slug: "jbl",
+    count: 0,
+    description:
+      "Two JBL-branded portable speakers plus third-party replacement drivers and repair parts whose titles say they are for JBL models.",
+    matchNote:
+      "Matched by the whole word JBL in the listing title. Most matches are third-party speaker parts described as compatible with JBL models, not JBL-manufactured products; check the seller and listing before assuming a part is genuine.",
+  },
+  {
+    name: "Dreame",
+    slug: "dreame",
+    count: 0,
+    description:
+      "Two accessories for Dreame vacuums: a floor-cleaning solution and a pet-hair brush kit.",
+    matchNote:
+      "Matched by the whole word Dreame in the listing title. Both current matches are accessories for Dreame vacuums rather than complete Dreame machines, and one is a cleaning solution.",
+  },
+  {
+    name: "TP-Link",
+    slug: "tp-link",
+    count: 0,
+    description:
+      "One baby-monitor floor stand whose title lists TP-Link among compatible brands; it is not a TP-Link networking product.",
+    matchNote:
+      "Matched by TP-Link or TP Link in the listing title. The single current match is a third-party floor stand that names TP-Link as one compatible baby-monitor brand, not a TP-Link router, plug or camera.",
+  },
 ];
 
 const brandAliases: Record<string, string[]> = {
   "tp-link": ["tp-link", "tp link"],
+  "xiaomi": ["xiaomi", "mijia"],
 };
 
 const brandPattern = (value: string) =>
   new RegExp(`\\b${value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "[\\s-]+")}\\b`, "i");
 
+const brandPatterns: Record<string, RegExp[]> = Object.fromEntries(
+  brands.map((brand) => [
+    brand.slug,
+    (brandAliases[brand.slug] ?? [brand.name]).map(brandPattern),
+  ]),
+);
+
 export const productsForBrand = (slug: string): Product[] => {
-  const brand = brands.find((item) => item.slug === slug);
-  if (!brand) return [];
-  const patterns = (brandAliases[slug] ?? [brand.name]).map(brandPattern);
+  const patterns = brandPatterns[slug];
+  if (!patterns) return [];
   return allProducts.filter((product) => patterns.some((pattern) => pattern.test(product.title)));
 };
 
 for (const brand of brands) brand.count = productsForBrand(brand.slug).length;
 export const activeBrands = brands.filter((brand) => brand.count > 0);
+export const inactiveBrands = brands.filter((brand) => brand.count === 0);
+
+export const brandsForProduct = (product: Product): typeof brands =>
+  activeBrands.filter((brand) =>
+    (brandPatterns[brand.slug] ?? []).some((pattern) => pattern.test(product.title)),
+  );
 
 export const footerGroups = [
   {
@@ -1475,4 +1398,26 @@ export const formatShortDate = (iso: string) => {
     day: date.toLocaleDateString("en-US", { day: "numeric", month: "short", timeZone: "UTC" }),
     year: date.toLocaleDateString("en-US", { year: "numeric", timeZone: "UTC" }),
   };
+};
+
+// Near-duplicate marketplace listings can share a short title. Keep the
+// concise title when it is unique, and add a factual differentiator only when
+// it is not: the full listing title if that is unique, then the tracked price,
+// then the listing id. No product is renamed or merged.
+const shortTitleCounts = new Map<string, number>();
+for (const product of allProducts) {
+  shortTitleCounts.set(product.shortTitle, (shortTitleCounts.get(product.shortTitle) ?? 0) + 1);
+}
+
+export const productSeoTitle = (product: Product): string => {
+  if ((shortTitleCounts.get(product.shortTitle) ?? 0) <= 1) return product.shortTitle;
+  const group = allProducts.filter((item) => item.shortTitle === product.shortTitle);
+  if (group.filter((item) => item.title === product.title).length === 1) return product.title;
+  if (
+    product.price != null &&
+    group.filter((item) => item.price === product.price).length === 1
+  ) {
+    return `${product.shortTitle} · ${formatMoney(product.price)}`;
+  }
+  return `${product.shortTitle} · ${product.id.slice(-6)}`;
 };

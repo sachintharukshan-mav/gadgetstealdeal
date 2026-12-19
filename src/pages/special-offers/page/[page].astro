@@ -35,6 +35,10 @@ const items = offersForPage(page);
         {items.map((product) => <ProductCard product={product} showPitch />)}
       </div>
       <NumberedPagination current={page} total={totalOfferPages} base="/special-offers" />
+      <p class="cat-back-link">
+        <a href="/special-offers">Page 1 explains list-price discounts and how they differ from verified drops</a>
+        · <a href="/price-drops">Verified price drops</a>
+      </p>
     </section>
   </div>
 </BaseLayout>

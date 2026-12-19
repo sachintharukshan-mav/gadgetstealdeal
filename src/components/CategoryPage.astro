@@ -1,7 +1,18 @@
 ---
 import ProductCard from "./ProductCard.astro";
 import NumberedPagination from "./NumberedPagination.astro";
-import type { Category, Product } from "../data/site";
+import {
+  activeBrands,
+  formatMoney,
+  homeCategories,
+  popularGuides,
+  productsForBrand,
+  site,
+  type Category,
+  type Product,
+} from "../data/site";
+import { categoryContent } from "../data/category-content";
+import { allProductsForCategory } from "../lib/categories";
 
 interface Props {
   category: Category;
@@ -12,6 +23,48 @@ interface Props {
 
 const { category, products, page, totalPages } = Astro.props;
 const base = `/categories/${category.slug}`;
+const isFirstPage = page === 1;
+const content = categoryContent[category.slug];
+
+const guides = (content?.guideSlugs ?? []).flatMap((slug) => {
+  const guide = popularGuides.find((item) => item.slug === slug);
+  return guide ? [guide] : [];
+});
+
+const relatedCategories = (content?.relatedCategories ?? []).flatMap((slug) => {
+  const related = homeCategories.find((item) => item.slug === slug);
+  return related ? [related] : [];
+});
+
+const categoryBrands = activeBrands
+  .map((brand) => ({
+    brand,
+    count: productsForBrand(brand.slug).filter(
+      (product) => product.categorySlug === category.slug,
+    ).length,
+  }))
+  .filter((entry) => entry.count > 0)
+  .sort((a, b) => b.count - a.count);
+
+const indexProducts = isFirstPage
+  ? [...allProductsForCategory(category)].sort((a, b) =>
+      a.shortTitle.localeCompare(b.shortTitle, "en", { sensitivity: "base" }),
+    )
+  : [];
+
+const faqSchema =
+  isFirstPage && content && content.faqs.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: content.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: { "@type": "Answer", text: faq.a },
+        })),
+      }
+    : null;
+
 const sortOptions = [
   { key: "featured", label: "Featured" },
   { key: "recent", label: "Recently checked" },
@@ -20,8 +73,6 @@ const sortOptions = [
   { key: "rating", label: "Best evaluated" },
   { key: "name", label: "Name: A to Z" },
 ];
-const description2 =
-  "Every listing below is checked for price, positive evaluation rate and recent order history. Accessories and listings with too little demand are left out, so you can compare a shortlist instead of scrolling through hundreds of near-duplicates.";
 ---
 
 <div class="wrap">
@@ -36,17 +87,25 @@ const description2 =
   </nav>
 </div>
 
-<section class="wrap cat-hero">
+<section class="wrap cat-hero cat-hero--simple">
   <div class="cat-head">
     <h1>{category.name}</h1>
     <p class="cat-intro">{category.description}</p>
     <div class="cat-rule"></div>
   </div>
-  <p class="cat-desc">{description2}</p>
   <div class="cat-image">
     <img src={category.image} alt="" width="560" height="373" loading="eager" />
   </div>
 </section>
+
+{isFirstPage && content && (
+  <section class="wrap cat-overview" aria-labelledby="cat-overview-heading">
+    <h2 id="cat-overview-heading" class="cat-block-title">About this category</h2>
+    <div class="prose-two-col">
+      {content.overview.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+)}
 
 <div class="wrap">
   <div class="cat-pills" aria-label="Subcategories">
@@ -95,24 +154,107 @@ const description2 =
 
   <NumberedPagination current={page} total={totalPages} base={base} />
 
-  <div class="cat-seo prose-two-col">
-    <p>
-      Start with how you actually use the product. If it is something you use every day, spend a little
-      more on the parts that wear out, and check that the listing includes the accessories you need and
-      that spares are easy to find. A lower price is not a saving if replacements cost more than the product.
+  {!isFirstPage && (
+    <p class="cat-back-link">
+      <a href={base}>Read the {category.name} overview and full product list on page 1</a>
     </p>
-    <p>
-      Check the product's positive evaluation and recent order history in context. A 96% positive
-      evaluation with 40 orders is a different signal from the same evaluation with 40,000. We show the
-      check time on every card so you know how fresh the price is.
-    </p>
-    <p>
-      Finally, compare the delivered price, not the sticker price. Shipping, tax and coupon eligibility can
-      change which listing is actually cheaper. The button goes to AliExpress, where the final price and
-      delivery estimate are shown before you pay.
-    </p>
-  </div>
+  )}
+
+  {isFirstPage && content && (
+    <>
+      <section class="cat-context" aria-labelledby="cat-context-heading">
+        <h2 id="cat-context-heading" class="cat-block-title">Keep planning</h2>
+        <div class="cat-context-grid">
+          <div class="cat-context-group">
+            <h3>Buying guides</h3>
+            <ul>
+              {guides.map((guide) => (
+                <li><a href={`/articles/${guide.slug}`}>{guide.title}</a></li>
+              ))}
+              <li><a href="/articles">All guides and articles</a></li>
+            </ul>
+          </div>
+          <div class="cat-context-group">
+            <h3>Price context</h3>
+            <ul>
+              <li><a href="/price-drops">Verified price drops</a> &mdash; products below our own tracked history</li>
+              <li><a href="/special-offers">Seller special offers</a> &mdash; list-price discounts from the marketplace</li>
+              <li><a href="/best-sellers">Best sellers by order history</a></li>
+            </ul>
+          </div>
+          <div class="cat-context-group">
+            <h3>Related categories</h3>
+            <ul>
+              {relatedCategories.map((related) => (
+                <li><a href={`/categories/${related.slug}`}>{related.name}</a></li>
+              ))}
+              <li><a href="/categories">All categories</a></li>
+            </ul>
+          </div>
+          {categoryBrands.length > 0 && (
+            <div class="cat-context-group">
+              <h3>Brands in this category</h3>
+              <ul>
+                {categoryBrands.map(({ brand, count }) => (
+                  <li>
+                    <a href={`/brands/${brand.slug}`}>{brand.name}</a>
+                    <span class="figure"> ({count})</span>
+                  </li>
+                ))}
+                <li><a href="/brands">All brands</a></li>
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section class="cat-checks" aria-labelledby="cat-checks-heading">
+        <h2 id="cat-checks-heading" class="cat-block-title">What to check before buying</h2>
+        <ul>
+          {content.checks.map((check) => <li>{check}</li>)}
+        </ul>
+      </section>
+
+      {indexProducts.length > 0 && (
+        <details class="cat-index">
+          <summary>
+            <span class="cat-block-title">All {indexProducts.length} products in {category.name}</span>
+          </summary>
+          <ul class="cat-index-list">
+            {indexProducts.map((product) => (
+              <li>
+                <a href={`/products/${product.slug}`}>{product.shortTitle}</a>
+                <span class="figure" data-price-usd={product.price ?? undefined}>
+                  {formatMoney(product.price)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <section class="cat-faqs" aria-labelledby="cat-faq-heading">
+        <h2 id="cat-faq-heading" class="cat-block-title">Questions about {category.name}</h2>
+        <div class="faq-list">
+          {content.faqs.map((faq) => (
+            <div class="faq-item">
+              <h3>{faq.q}</h3>
+              <p class="faq-answer">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <p class="cat-meta">
+        Prices are checked against our tracked catalog and last updated {site.lastPriceCheck}. Counts
+        and badges come from the marketplace listings and our own price history; they are not lab
+        tests or endorsements.
+      </p>
+    </>
+  )}
 </div>
+
+{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
 <script>
   const params = new URLSearchParams(location.search);

@@ -1,6 +1,24 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { popularGuides, formatDate } from "../../data/site";
+
+const groupDefs = [
+  { title: "Price research and weekly drops", tags: ["Data Study", "Price Drops"] },
+  { title: "Home and kitchen", tags: ["Coffee", "Air Fryers", "Vacuums", "Kitchen", "Air & Climate"] },
+  { title: "Tech, desk and entertainment", tags: ["Home Office", "Tech", "Projectors", "TV & Audio", "Smart Home", "Security", "Reading"] },
+  { title: "Outdoor and car", tags: ["Outdoor", "Car Tech"] },
+  { title: "Care and family", tags: ["Personal Care", "Pet Tech"] },
+  { title: "How-to", tags: ["How-To"] },
+];
+const groups = groupDefs
+  .map((group) => ({
+    title: group.title,
+    guides: popularGuides.filter((guide) => group.tags.includes(guide.tag)),
+  }))
+  .filter((group) => group.guides.length > 0);
+const groupedTags = new Set(groupDefs.flatMap((group) => group.tags));
+const ungrouped = popularGuides.filter((guide) => !groupedTags.has(guide.tag));
+if (ungrouped.length > 0) groups.push({ title: "More guides", guides: ungrouped });
 ---
 
 <BaseLayout
@@ -10,27 +28,46 @@ import { popularGuides, formatDate } from "../../data/site";
   <div class="wrap">
     <div class="page-intro">
       <h1>Buying Guides</h1>
-      <p>Practical comparisons and buying advice, with current AliExpress prices.</p>
+      <p>
+        Practical comparisons and buying advice from the DealProven Editorial Team, with current
+        AliExpress prices. Picks link to the exact listings we tracked; we do not invent specs or
+        reviews.
+      </p>
       <div class="page-rule"></div>
     </div>
 
-    <section class="section" aria-labelledby="articles-heading">
-      <h2 id="articles-heading" class="sr-only">All Articles</h2>
-      <div class="article-index-grid">
-        {popularGuides.map((guide) => (
-          <a class="article-index-card" href={`/articles/${guide.slug}`}>
-            <div class="article-index-media">
-              <img src={guide.image} alt="" width="800" height="500" loading="lazy" />
-            </div>
-            <div class="article-index-copy">
-              <span class="guides-tag">{guide.tag}</span>
-              <h3>{guide.title}</h3>
-              <p>{guide.excerpt}</p>
-              <span class="article-index-meta">{formatDate(guide.date)} · {guide.author}</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
+    <ul class="brand-link-list">
+      <li><a href="/price-drops">Verified price drops</a> &mdash; below our own tracked history</li>
+      <li><a href="/special-offers">Seller special offers</a> &mdash; marketplace list-price discounts</li>
+      <li><a href="/categories">All product categories</a></li>
+      <li><a href="/products">All tracked products</a></li>
+      <li><a href="/brands">Brands and how matches work</a></li>
+    </ul>
+
+    {groups.map((group) => (
+      <section class="section" aria-labelledby={`articles-${group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
+        <div class="section-head section-head--home">
+          <div class="head-left">
+            <h2 id={`articles-${group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{group.title}</h2>
+            <span class="count figure">{group.guides.length}</span>
+          </div>
+        </div>
+        <div class="article-index-grid">
+          {group.guides.map((guide) => (
+            <a class="article-index-card" href={`/articles/${guide.slug}`}>
+              <div class="article-index-media">
+                <img src={guide.image} alt="" width="800" height="500" loading="lazy" />
+              </div>
+              <div class="article-index-copy">
+                <span class="guides-tag">{guide.tag}</span>
+                <h3>{guide.title}</h3>
+                <p>{guide.excerpt}</p>
+                <span class="article-index-meta">{formatDate(guide.date)} · {guide.author}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </BaseLayout>

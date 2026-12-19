@@ -3,8 +3,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductCard from "../components/ProductCard.astro";
 import NumberedPagination from "../components/NumberedPagination.astro";
 import { offers, offersForPage, totalOfferPages } from "../lib/offers";
+import { latestGuides, site } from "../data/site";
 
 const items = offersForPage(1);
+const trackedDrops = offers.filter((product) => product.droppedLabel).length;
+const studyGuide = latestGuides.find((guide) => guide.tag === "Data Study");
+const roundupGuide = latestGuides.find((guide) => guide.tag === "Price Drops");
+const faqs = [
+  {
+    q: "Is a large list-price discount a real saving?",
+    a: "Not necessarily. The list price is set by the seller, and a discount off it does not prove the product ever sold at that price. We show it as a seller claim and keep our own tracked price history separate.",
+  },
+  {
+    q: "Why is a product here but not on Price Drops?",
+    a: "Price Drops only includes products whose current price is at least 3% and $2 below the last price we recorded. A listing can be discounted against the seller's list price without falling below our own history.",
+  },
+  {
+    q: "What does DealProven earn from these listings?",
+    a: "We may earn an AliExpress affiliate commission when you order through our link, at no extra cost to you. It does not change the price you pay or which listings are tracked.",
+  },
+];
 ---
 
 <BaseLayout
@@ -14,9 +32,38 @@ const items = offersForPage(1);
   <div class="wrap">
     <div class="page-intro">
       <h1>Current list-price discounts</h1>
-      <p>Seller discounts off the list price, sorted by percentage. A list-price discount is a seller claim; only tracked price drops are verified against our own history.</p>
+      <p>
+        Seller discounts off the list price, sorted by percentage. A list-price discount is a
+        seller claim; only <a href="/price-drops/">tracked price drops</a> are verified against our
+        own history.
+      </p>
       <div class="page-rule"></div>
     </div>
+
+    <aside class="price-intel" aria-label="List price versus tracked price">
+      <div>
+        <p class="price-intel-eyebrow">Two different numbers</p>
+        <strong>{offers.length} listings are at least 30% below the seller's list price.</strong>
+        <p>
+          {trackedDrops} of them also carry a verified drop against our own recorded price. The
+          rest may still be a fair price, but the discount figure is the seller's claim, not our
+          measurement.
+        </p>
+      </div>
+      <div class="price-intel-links">
+        <a class="btn btn-primary" href="/price-drops/">Verified price drops</a>
+        {studyGuide && (
+          <a class="btn btn-secondary" href={`/articles/${studyGuide.slug}/`}>
+            {studyGuide.navTitle ?? "AliExpress data study"}
+          </a>
+        )}
+        {roundupGuide && (
+          <a class="btn btn-secondary" href={`/articles/${roundupGuide.slug}/`}>
+            {roundupGuide.navTitle ?? "Weekly verified drops"}
+          </a>
+        )}
+      </div>
+    </aside>
 
     <section class="section" aria-labelledby="offers-heading">
       <h2 id="offers-heading" class="sr-only">Product List</h2>
@@ -27,6 +74,33 @@ const items = offersForPage(1);
         {items.map((product) => <ProductCard product={product} showPitch />)}
       </div>
       <NumberedPagination current={1} total={totalOfferPages} base="/special-offers" />
+    </section>
+
+    <section class="section" aria-labelledby="offers-explained">
+      <h2 id="offers-explained" class="cat-block-title">How to read these offers</h2>
+      <div class="prose-two-col">
+        <p>
+          The percentage is calculated from the seller's list price and the current listing price.
+          A high percentage can mean a genuine markdown or an inflated list price; we cannot tell
+          which from the numbers alone. Prices were last checked {site.lastPriceCheck}.
+        </p>
+        <p>
+          Before ordering, open the listing and compare the final total, including variant,
+          shipping, coupons and tax, with other sellers of the same product. Our
+          {" "}<a href="/price-drops/">verified drops</a> page shows where the current price is below
+          our own tracked history, and <a href="/categories">the categories</a> explain what each
+          part of the catalogue actually contains.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <div class="faq-item">
+            <h3>{faq.q}</h3>
+            <p class="faq-answer">{faq.a}</p>
+          </div>
+        ))}
+      </div>
     </section>
   </div>
 </BaseLayout>

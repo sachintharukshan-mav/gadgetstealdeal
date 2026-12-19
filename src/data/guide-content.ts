@@ -132,7 +132,7 @@ export const guideContent: Record<string, GuideContent> = {
 
   "best-pet-cameras": {
     quickAnswer:
-      "The BoyKeep 2K pet camera is the best standalone pick under $150 if you mainly want to check on a pet from your phone. If you also want to feed them, a camera-equipped automatic feeder is more useful than a second camera. The 2L and 4L Wi-Fi feeders are the two to compare first.",
+      "The BoyKeep 2K pet camera is the best standalone pick under $150 if you mainly want to check on a pet from your phone. If you also want to feed them, a camera-equipped automatic feeder is more useful than a second camera. The 4L and 8.5L camera feeders are the two to compare first.",
     keyTakeaways: [
       "A standalone camera is better for watching; a camera feeder is better for watching and feeding.",
       "Night vision and a wide field of view matter more than treat tossing.",
@@ -146,8 +146,8 @@ export const guideContent: Record<string, GuideContent> = {
     ],
     comparison: [
       { pick: 0, bestFor: "Best standalone camera", note: "2K video, pan and tilt, phone app, no feeder" },
-      { pick: 1, bestFor: "Best budget camera feeder", note: "2L hopper, Wi-Fi control, camera built in" },
-      { pick: 2, bestFor: "Best larger feeder", note: "4L capacity, camera, better for bigger pets" },
+      { pick: 1, bestFor: "Best budget camera feeder", note: "4L hopper, HD camera, remote feeding" },
+      { pick: 2, bestFor: "Best larger feeder", note: "8.5L 2-in-1 feeder and fountain, camera, 5L kibble + 3.5L water" },
     ],
     sections: [
       {
@@ -844,7 +844,7 @@ export const guideContent: Record<string, GuideContent> = {
 
   "best-portable-power-stations-under-300": {
     quickAnswer:
-      "The OUKITEL P800 is the best portable power station under $300 in this catalogue: 512Wh of LiFePO4 capacity, 800W AC output and enough ports for a small camping or emergency setup. The ALLPOWERS P300 is the budget pick for shorter outages and lighter loads. True power stations under $300 are thin in the current feed, so we kept the shortlist to two rather than padding it with power banks.",
+      "The OUKITEL P800 is the best portable power station under $300 in this catalogue: 512Wh of LiFePO4 capacity, 800W AC output and enough ports for a small camping or emergency setup. The ALLPOWERS VOLIX P300 is the budget pick for shorter outages and lighter loads. True power stations under $300 are thin in the current feed, so we kept the shortlist to two rather than padding it with power banks.",
     keyTakeaways: [
       "Watt-hours (Wh) decide how long it runs; watts (W) decide what it can start.",
       "LiFePO4 batteries last longer and are safer than older lithium-ion packs.",
@@ -1056,7 +1056,7 @@ export const guideContent: Record<string, GuideContent> = {
       "We focused on boards with a real model name, a standard layout and a positive evaluation rate of 90% or higher. The picks cover a 75% do-everything board, a 60% compact board and a cheap hot-swap mini for experimenting.",
     ],
     comparison: [
-      { pick: 0, bestFor: "Best overall", note: "75% layout, hot-swap, wired and wireless versions" },
+      { pick: 0, bestFor: "Best overall", note: "75% layout, rotary knob, hot-swap, wired" },
       { pick: 1, bestFor: "Best compact", note: "60% layout, hot-swap, very low price" },
       { pick: 2, bestFor: "Best budget hot-swap", note: "Mini layout, RGB, cheap way to try switches" },
     ],
@@ -1099,7 +1099,7 @@ export const guideContent: Record<string, GuideContent> = {
       "Hot-swap sockets make customization easy.",
       "75% layout balances size and usability.",
       "Good stabilizers and foam for the price.",
-      "Wired and wireless options under $80.",
+      "Three different layouts under $80.",
     ],
     cons: [
       "Budget keycaps can shine quickly.",
