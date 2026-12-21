@@ -16,6 +16,8 @@ interface Props {
   bodyClass?: string;
   /** Set to null to omit the canonical link (used by the 404 page). */
   canonicalPath?: string | null;
+  /** Append " - DealProven" to the title (default true). Article titles omit it. */
+  titleSuffix?: boolean;
 }
 
 const {
@@ -26,6 +28,7 @@ const {
   nofollow = false,
   bodyClass = "",
   canonicalPath,
+  titleSuffix = true,
 } = Astro.props;
 
 const defaultCanonicalPath =
@@ -38,7 +41,7 @@ const canonical = resolvedCanonicalPath
   : null;
 const ogUrl = canonical?.toString() ?? Astro.url.toString();
 const ogImage = new URL(image, Astro.site ?? "https://dealproven.com");
-const fullTitle = title.includes("DealProven") ? title : `${title} - DealProven`;
+const fullTitle = !titleSuffix || title.includes("DealProven") ? title : `${title} - DealProven`;
 
 const organization = {
   "@context": "https://schema.org",

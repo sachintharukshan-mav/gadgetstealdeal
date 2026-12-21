@@ -54,6 +54,7 @@ export type Guide = {
   navTitle?: string;
   slug: string;
   date: string;
+  published?: string;
   tag: string;
   excerpt: string;
   image: string;
@@ -946,11 +947,13 @@ export const latestGuides: Guide[] = [
   },
   {
     title: "Best Dash Cams Under $100",
+    seoTitle: "Best Dash Cams Under $100: 1080p, 2K and 3-Camera Picks",
     slug: "best-dash-cams-under-100",
-    date: "2026-12-05",
+    date: "2026-12-21",
+    published: "2026-12-05",
     tag: "Car Tech",
     excerpt:
-      "A good sub-$100 dash cam records automatically, survives summer heat and produces a file you can actually read.",
+      "We compared sub-$100 dash cams on video, heat resistance and seller history. See why the 70mai A210 is our pick, plus a 2K step-up and a 3-camera option.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/S63c7bdb9af6c4d3f8060a67a61012806x.jpg",
     author: "Editorial Team",
@@ -983,11 +986,13 @@ export const popularGuides: Guide[] = [
   ...latestGuides,
   {
     title: "Best Coffee Makers Under $100",
+    seoTitle: "Best Coffee Maker Under $100: Espresso & Capsule Picks",
     slug: "coffee-makers-under-100",
-    date: "2026-11-26",
+    date: "2026-12-21",
+    published: "2026-11-26",
     tag: "Coffee",
     excerpt:
-      "Espresso, capsules or drip? The right machine depends on the drink you make, not the size of the discount.",
+      "Espresso or capsules? We compare three coffee makers under $100 on price, seller rating and order history, and explain what to skip before you buy.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Sb8248c8d0d3d4b4985a6ba0df594d72bj.jpg",
     author: "Editorial Team",
@@ -1027,11 +1032,13 @@ export const popularGuides: Guide[] = [
   },
   {
     title: "Best Soundbars for Small Living Rooms",
+    seoTitle: "Best Soundbar for a Small Living Room: 3 Picks Compared",
     slug: "best-soundbars-small-living-rooms",
-    date: "2026-11-29",
+    date: "2026-12-21",
+    published: "2026-11-29",
     tag: "TV & Audio",
     excerpt:
-      "You do not need a subwoofer the size of a side table to hear dialogue clearly. Fit and inputs matter more.",
+      "You do not need a subwoofer the size of a side table to hear dialogue clearly. We compare three soundbars for small rooms on inputs, size and price.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/S30e5fa5dcd2d443e9d3528e5377fec44I.jpg",
     author: "Editorial Team",
@@ -1070,40 +1077,51 @@ export const popularGuides: Guide[] = [
     author: "Editorial Team",
   },
   {
-    title: "Best Mini Projectors Under $150",
+    title: "Best Portable Projectors Under $150",
+    seoTitle: "Best Portable Projector Under $150: 3 Picks Compared",
     slug: "best-mini-projectors-under-150",
-    date: "2026-11-24",
+    date: "2026-12-21",
+    published: "2026-11-24",
     tag: "Projectors",
     excerpt:
-      "Native resolution and ANSI brightness matter more than an '8K supported' label. A dark room helps more than a bigger number.",
+      "Native resolution and ANSI brightness matter more than an '8K supported' label. We compare three portable projectors under $150 for dark rooms and travel.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Se3c91ab1866c4f00975d2126e3b1cb46v.jpeg",
     author: "Editorial Team",
   },
   {
     title: "Smart Speakers vs Smart Displays: Which Belongs in Your Kitchen?",
+    seoTitle: "Smart Speaker vs Smart Display: Which Is Better for a Kitchen?",
     slug: "smart-speakers-vs-displays",
-    date: "2026-11-16",
+    date: "2026-12-21",
+    published: "2026-11-16",
     tag: "Smart Home",
-    excerpt: "A screen is useful for recipes and video calls; a speaker is smaller and cheaper.",
+    excerpt:
+      "A screen helps with recipes and video calls; a speaker is smaller and usually cheaper. How to choose for your kitchen, and when a display is not worth it.",
     image: "/fixtures/articles/bose.jpg",
     author: "Editorial Team",
   },
   {
-    title: "The Best E-Readers Under $150",
+    title: "Best E-Readers Under $150",
+    seoTitle: "Best E-Reader Under $150: 3 Pocket Picks Compared",
     slug: "best-e-readers-under-150",
-    date: "2026-11-08",
+    date: "2026-12-21",
+    published: "2026-11-08",
     tag: "Reading",
-    excerpt: "A front light and a good screen matter more than a larger storage number.",
+    excerpt:
+      "A front light and a good screen matter more than a larger storage number. We compare the pocket e-readers actually selling under $150 on screen, size and price.",
     image: "/fixtures/articles/survival.jpg",
     author: "Editorial Team",
   },
   {
     title: "How to Spot a Real AliExpress Deal",
+    seoTitle: "How to Spot a Real AliExpress Deal: 5 Checks Before Buying",
     slug: "how-to-spot-a-real-aliexpress-deal",
-    date: "2026-11-04",
+    date: "2026-12-21",
+    published: "2026-11-04",
     tag: "How-To",
-    excerpt: "Check the list price history, positive evaluation rate and shipping cost before the discount.",
+    excerpt:
+      "Check the tracked price, positive evaluation rate and shipping cost before the discount. We use our own price data to show which signals actually matter.",
     image: "/fixtures/articles/bose.jpg",
     author: "Editorial Team",
   },

@@ -2,12 +2,30 @@
 export type GuideComparison = { pick: number; bestFor: string; note: string };
 export type GuideWhoFor = { pick: number; text: string };
 export type GuideSection = { title: string; paragraphs: string[]; bullets?: string[] };
+export type GuideDecisionRow = { aspect: string; left: string; right: string };
+export type GuideDecisionTable = {
+  title?: string;
+  leftLabel: string;
+  rightLabel: string;
+  rows: GuideDecisionRow[];
+  note?: string;
+};
+export type GuideCallout = {
+  eyebrow?: string;
+  title: string;
+  text: string;
+  href: string;
+  label: string;
+};
 
 export type GuideContent = {
   quickAnswer: string;
   keyTakeaways: string[];
   intro: string[];
   comparison: GuideComparison[];
+  decisionTable?: GuideDecisionTable;
+  noProducts?: boolean;
+  callout?: GuideCallout;
   sections: GuideSection[];
   pros: string[];
   cons: string[];
@@ -106,6 +124,13 @@ export const guideContent: Record<string, GuideContent> = {
       "We filtered to sellers rated 90% or higher and kept products with enough recent orders to show the listing is active.",
       "We compared the published specifications, the price after discount and the included accessories, then chose three cameras for different buyers rather than three versions of the same one.",
     ],
+    callout: {
+      eyebrow: "Before you buy",
+      title: "Check the tracked price before you trust the discount",
+      text: "A 50% banner is not proof of a price drop. Our guide explains how to check tracked history, seller rating and shipping before you order.",
+      href: "/articles/how-to-spot-a-real-aliexpress-deal/",
+      label: "How to spot a real deal",
+    },
     faq: [
       {
         q: "Is 1080p enough for a dash cam?",
@@ -444,7 +469,7 @@ export const guideContent: Record<string, GuideContent> = {
 
   "coffee-makers-under-100": {
     quickAnswer:
-      "The DENOKIN portable espresso machine is the best coffee maker under $100 for most people who want espresso without a counter-hogging machine. It takes capsules and ground coffee, heats its own water and costs less than a mid-range pod machine. If you want a capsule machine for the kitchen, the HiBREW 6-in-1 is the better fit; the wireless portable model is the travel pick.",
+      "The DENOKIN portable espresso machine is the best coffee maker under $100 for most people who want espresso without a counter-hogging machine. It is a 3-in-1 capsule machine with a digital display and sits well below the $100 limit. If you want a capsule-compatible machine that can also heat water for home and travel, the HiBREW H4A is the pick; the wireless portable model is the travel option.",
     keyTakeaways: [
       "Decide first whether you want espresso, drip coffee or pods.",
       "A portable espresso maker is not the same as a kitchen espresso machine.",
@@ -453,13 +478,13 @@ export const guideContent: Record<string, GuideContent> = {
       "A $40 machine can make good coffee if the water and beans are right.",
     ],
     intro: [
-      "Coffee makers under $100 split into three families: portable espresso, capsule machines and simple drip brewers. They make different drinks, so the first question is not which machine is best but which one matches your morning.",
-      "We looked for machines with a real model name, a positive evaluation rate of 90% or higher and enough recent orders to judge. The picks below cover espresso on the go, capsules at home and a manual option for people who want to skip electricity entirely.",
+      "Coffee makers under $100 in this catalogue are mostly portable espresso and capsule-compatible machines. They make different drinks from a drip brewer, so the first question is not which machine is best but which one matches your morning.",
+      "We looked for machines with a real model name, a positive evaluation rate of 90% or higher and enough recent orders to judge. We also excluded capsule machines priced above $100, even when their order history was strong. The three picks below cover espresso at home, espresso on the go and a capsule-compatible machine that heats its own water.",
     ],
     comparison: [
-      { pick: 0, bestFor: "Best overall portable espresso", note: "Capsule and ground coffee, digital display, self-heating" },
+      { pick: 0, bestFor: "Best overall portable espresso", note: "3-in-1 capsule machine, digital display, strong order history" },
       { pick: 1, bestFor: "Best for travel", note: "Wireless, compact, car and camping use" },
-      { pick: 2, bestFor: "Best capsule machine", note: "Six brewing modes, hot and cold, kitchen format" },
+      { pick: 2, bestFor: "Best capsule-compatible pick", note: "Fits Nespresso-style capsules and ground coffee, heats water, under $100" },
     ],
     sections: [
       {
@@ -477,7 +502,7 @@ export const guideContent: Record<string, GuideContent> = {
       {
         title: "Capsule compatibility",
         paragraphs: [
-          "Not every capsule machine takes every pod. Some use a proprietary capsule, some take Nespresso-style pods, and some accept both capsules and ground coffee. Check the listing carefully before you stock up on pods.",
+          "Not every capsule machine takes every pod. Some use a proprietary capsule, some take Nespresso-style pods, and some accept both capsules and ground coffee. The HiBREW H4A listing says it fits Nespresso-style capsules and ground coffee; check the listing carefully before you stock up on pods.",
           "A machine that accepts ground coffee is more flexible, but it also needs a grind that suits the basket. Too fine and it clogs; too coarse and the shot is weak. If you do not have a grinder, ask the seller which grind they recommend.",
         ],
       },
@@ -485,7 +510,30 @@ export const guideContent: Record<string, GuideContent> = {
         title: "Water, heat and cleaning",
         paragraphs: [
           "The fastest way to improve cheap coffee is to use fresh water and a clean machine. Descale every few weeks if your water is hard. A machine with a removable water tank and an accessible brew head is much easier to clean than one with a narrow opening.",
-          "Portable espresso makers often heat a small amount of water with a built-in element. That is convenient, but it also means the machine needs a few minutes between shots. Check the battery or power requirement if you plan to use it in a car.",
+          "Portable espresso makers often heat a small amount of water with a built-in element. That is convenient, but it also means the machine needs a few minutes between shots. Check the battery or power requirement if you plan to use it in a car; the HiBREW H4A listing says it heats water, while the wireless model is sold for car and camping use.",
+        ],
+      },
+      {
+        title: "How much does each cup cost?",
+        paragraphs: [
+          "The sticker price is only the first cost. Capsule machines lock you into a pod format, and the price per pod usually matters more over a year than the price of the machine. Ground coffee is cheaper per cup, but you need a grinder that can produce a consistent espresso grind and you need to use it fresh.",
+          "The three picks here are all compact espresso-style machines rather than drip brewers. The DENOKIN and the wireless model are sold for car, home and camping use; the HiBREW H4A is a portable machine that heats water and accepts Nespresso-style capsules or ground coffee. None of them is a bulk brewer for a household that drinks several large cups at once.",
+          "Before you buy, price the pods you would actually use and compare that with the coffee you already drink. A cheap machine with expensive pods can cost more after a few months than a slightly dearer machine that takes the coffee you prefer.",
+        ],
+      },
+      {
+        title: "Voltage, power and where you will use it",
+        paragraphs: [
+          "Portable espresso makers are often designed for travel, cars and camping, so the power source is part of the decision. Some heat water with a built-in element, some rely on a battery, and others expect hot water from a kettle. Check the listing for the exact power requirement and whether a car adapter or battery is included.",
+          "If the machine is going into a US kitchen, confirm it works on 110–120V and comes with a US-compatible plug. A 220V appliance needs a converter, and a converter that can handle a heating element is bulky and expensive. A travel machine that only works from a car socket is not the right kitchen appliance.",
+          "Also think about where it will sit. These are small machines, so they need less counter space than a full-size espresso maker, but they still need a stable surface, room for the portafilter or capsule holder, and a place to cool down after use.",
+        ],
+      },
+      {
+        title: "Milk drinks and what these machines do not do",
+        paragraphs: [
+          "A portable espresso maker is built for short shots, not for steaming a jug of milk. If your usual order is a latte or cappuccino, budget for a separate milk frother or choose a machine whose listing specifically says it has a steam wand. Do not assume a capsule machine can steam milk just because it makes espresso.",
+          "The same applies to grind size and pressure. A portable machine can make a good short coffee when the grind and dose are right, but it is not a substitute for a full-size machine with a larger boiler and a proper portafilter. If you mostly drink large cups of filter coffee, a drip brewer or a French press is simpler and cheaper to run.",
         ],
       },
       {
@@ -511,13 +559,20 @@ export const guideContent: Record<string, GuideContent> = {
     whoFor: [
       { pick: 0, text: "People who want espresso at home or in a small kitchen without a full-size machine." },
       { pick: 1, text: "Travellers and campers who want espresso without mains power." },
-      { pick: 2, text: "Kitchen users who want a fast capsule machine with hot and cold options." },
+      { pick: 2, text: "Buyers who want Nespresso-style capsules and ground coffee in one machine that heats its own water, for home or travel." },
     ],
     howWeChose: [
       "We removed grinders, frothers, replacement parts and accessories from the coffee-maker category.",
       "We filtered to sellers rated 90% or higher and kept products with recent order history.",
-      "We picked three different formats â€” portable espresso, travel espresso and a capsule machine â€” instead of three near-identical pod machines.",
+      "We excluded capsule machines priced above $100, even when their order history was strong, then picked three different formats — portable espresso, wireless travel espresso and a capsule-compatible machine — instead of three near-identical pod machines.",
     ],
+    callout: {
+      eyebrow: "Before you buy",
+      title: "Check the tracked price before you trust the discount",
+      text: "A 50% banner is not proof of a price drop. Our guide explains how to check tracked history, seller rating and shipping before you order.",
+      href: "/articles/how-to-spot-a-real-aliexpress-deal/",
+      label: "How to spot a real deal",
+    },
     faq: [
       {
         q: "Can a cheap espresso machine make good coffee?",
@@ -532,12 +587,24 @@ export const guideContent: Record<string, GuideContent> = {
         a: "It depends on the model. Some take Nespresso-style capsules, some take a proprietary pod, and some accept both capsules and ground coffee. The listing should state the compatible format; if it does not, ask before buying.",
       },
       {
+        q: "Can I get a capsule machine under $100?",
+        a: "Yes. The HiBREW H4A was $96.39 at our last check and its listing says it fits Nespresso-style capsules and ground coffee. Prices change often, so confirm the current price and capsule format on the listing before buying.",
+      },
+      {
         q: "Is a pod machine cheaper than a drip brewer?",
         a: "The machine can be cheaper, but the pods usually cost more per cup than ground coffee. Add up the cost per drink over a month before you decide. A drip brewer or French press is usually cheaper to run.",
       },
       {
         q: "How often should I descale?",
         a: "Every one to three months, depending on how hard your water is and how often you use the machine. A descaling solution or a citric-acid mix works for most models. Check the manual before using a home remedy.",
+      },
+      {
+        q: "Do these machines steam milk?",
+        a: "The picks in this guide are espresso machines, not milk frothers, and their listings do not claim a steam wand. If you drink lattes or cappuccinos, budget for a separate frother or look for a machine whose listing specifically says it can steam milk.",
+      },
+      {
+        q: "Can I use a portable espresso maker in a car?",
+        a: "Some are sold for car and camping use, but check the listing for the power source and whether a car adapter or battery is included. A machine that heats its own water draws more power than one that expects hot water from a kettle.",
       },
     ],
   },
@@ -757,9 +824,9 @@ export const guideContent: Record<string, GuideContent> = {
       "The current catalogue has a lot of compact USB soundbars and a few real TV bars. We separated the two so you can choose based on the job, not the marketing.",
     ],
     comparison: [
-      { pick: 0, bestFor: "Best TV soundbar", note: "2.1ch, 240W, wireless subwoofer, HDMI/optical" },
-      { pick: 1, bestFor: "Best budget bar", note: "Compact, USB-powered, clear dialogue for the price" },
-      { pick: 2, bestFor: "Best desk or bedroom bar", note: "Small footprint, USB and AUX, easy to place" },
+      { pick: 0, bestFor: "Best TV soundbar", note: "2.1ch, 240W, wireless subwoofer, HDMI" },
+      { pick: 1, bestFor: "Best budget bar", note: "Compact, USB-powered, 3.5mm input, good tracked price" },
+      { pick: 2, bestFor: "Best desk or bedroom bar", note: "Mini USB wired speaker, clip design, lowest price" },
     ],
     sections: [
       {
@@ -809,15 +876,22 @@ export const guideContent: Record<string, GuideContent> = {
       "Some models need a second remote.",
     ],
     whoFor: [
-      { pick: 0, text: "A small living room where the TV speakers are the weak point." },
-      { pick: 1, text: "A bedroom or desk setup where space and budget are tight." },
-      { pick: 2, text: "A secondary TV or monitor where a compact bar is enough." },
+      { pick: 0, text: "A small living room where the TV speakers are the weak point and you want a wireless subwoofer." },
+      { pick: 1, text: "A bedroom or desk setup where space and budget are tight and you want a 3.5mm input." },
+      { pick: 2, text: "A secondary TV, laptop or monitor where a mini USB-powered speaker is enough." },
     ],
     howWeChose: [
       "We separated real TV soundbars from compact USB speakers that are sold as soundbars.",
       "We filtered to sellers rated 90% or higher and kept products with recent order history.",
-      "We picked a full 2.1 TV bar and two compact options so the guide covers living rooms, bedrooms and desks.",
+      "We picked a full 2.1 TV bar and two compact options so the guide covers living rooms, bedrooms and desks. The ULTIMEA is the only pick with a wireless subwoofer; the two cheaper bars are wired USB speakers, not TV soundbars with HDMI or optical inputs.",
     ],
+    callout: {
+      eyebrow: "Before you buy",
+      title: "Check the tracked price before you trust the discount",
+      text: "The list-price banner is not a price history. Our guide shows how to read tracked prices, seller ratings and shipping costs before you order.",
+      href: "/articles/how-to-spot-a-real-aliexpress-deal/",
+      label: "How to spot a real deal",
+    },
     faq: [
       {
         q: "Do I need a subwoofer with a soundbar?",
@@ -869,7 +943,7 @@ export const guideContent: Record<string, GuideContent> = {
         ],
         bullets: [
           "Wh = run time; W = what it can start.",
-          "Add 10â€“20% for inverter losses.",
+          "Add 10–20% for inverter losses.",
           "Motors and compressors need a surge margin.",
         ],
       },
@@ -883,7 +957,7 @@ export const guideContent: Record<string, GuideContent> = {
       {
         title: "Solar input and charging time",
         paragraphs: [
-          "Solar charging is useful for camping, but it is slow. A 200W panel in good sun might deliver 120â€“160W in practice, so a 500Wh station can take several hours to recharge. Check the station's maximum solar input and the panel's connector before buying.",
+          "Solar charging is useful for camping, but it is slow. A 200W panel in good sun might deliver 120–160W in practice, so a 500Wh station can take several hours to recharge. Check the station's maximum solar input and the panel's connector before buying.",
           "Wall charging is faster and should be the default for emergency prep. Look for a station that can recharge from a standard outlet in a few hours, and check whether it supports pass-through charging while plugged in.",
         ],
       },
@@ -963,7 +1037,7 @@ export const guideContent: Record<string, GuideContent> = {
       {
         title: "Amplitude and stall force",
         paragraphs: [
-          "Amplitude is the distance the head travels with each stroke. A 10mm amplitude is a light massage; a 12â€“16mm amplitude reaches deeper. Under $50, most guns are in the 8â€“12mm range, which is fine for warm-ups and general recovery.",
+          "Amplitude is the distance the head travels with each stroke. A 10mm amplitude is a light massage; a 12–16mm amplitude reaches deeper. Under $50, most guns are in the 8–12mm range, which is fine for warm-ups and general recovery.",
           "Stall force is how much pressure the motor can take before it stops. A weak gun stalls when you lean into a tight muscle. Look for a brushless motor and a stall force rating if the listing provides one; otherwise, read the reviews for complaints about stopping under pressure.",
         ],
       },
@@ -1143,7 +1217,7 @@ export const guideContent: Record<string, GuideContent> = {
 
   "best-mini-projectors-under-150": {
     quickAnswer:
-      "The Magcubic 8K Wi-Fi 6 projector is the best mini projector under $150 for most people: it has a bright enough image for a dark room, Android built in and a price that leaves room for a screen. The Xgody Gimbal 3 Pro is the compact alternative; the 900ANSI Magcubic is the step-up for a slightly brighter picture.",
+      "The Magcubic L018 is the best portable projector under $150 for most people: it lists native 1080p resolution, 650 ANSI lumens, Android 14 and auto keystone, and has the longest recent order history of the three. The XGODY Gimbal 3 Pro is the low-price compact alternative at $41.24; the Magcubic HY350Max is the brighter 900 ANSI step-up with autofocus and was at its lowest tracked price at our last check.",
     keyTakeaways: [
       "Native resolution matters more than the '8K supported' label.",
       "ANSI lumens are the number to compare; marketing lumens are not.",
@@ -1156,9 +1230,9 @@ export const guideContent: Record<string, GuideContent> = {
       "We filtered the projector category for real projectors, not screens, mounts or galaxy night lights. The picks below are the ones we would compare first for a bedroom, a living room or a backyard movie night.",
     ],
     comparison: [
-      { pick: 0, bestFor: "Best overall", note: "Android 14, Wi-Fi 6, 290ANSI, compact" },
-      { pick: 1, bestFor: "Best compact alternative", note: "Gimbal design, 300ANSI, Android, low price" },
-      { pick: 2, bestFor: "Best brighter step-up", note: "900ANSI, autofocus, native 1080p" },
+      { pick: 0, bestFor: "Best overall", note: "Native 1080p, 650ANSI, Android 14, auto keystone" },
+      { pick: 1, bestFor: "Best low-price portable", note: "Gimbal design, native 720p, 300ANSI, Android 14" },
+      { pick: 2, bestFor: "Best brighter step-up", note: "900ANSI, autofocus, native 1080p support, at tracked low" },
     ],
     sections: [
       {
@@ -1175,8 +1249,8 @@ export const guideContent: Record<string, GuideContent> = {
           "Do not expect a mini projector to replace a TV in a bright living room. A cheap screen or a white wall helps, but the room light matters more than the projector's marketing numbers.",
         ],
         bullets: [
-          "Dark room: 200â€“300 ANSI is enough for a 60â€“80 inch image.",
-          "Some ambient light: 600â€“900 ANSI is more comfortable.",
+          "Dark room: 200–300 ANSI is enough for a 60–80 inch image.",
+          "Some ambient light: 600–900 ANSI is more comfortable.",
           "Bright room: a TV is the better tool.",
         ],
       },
@@ -1208,15 +1282,22 @@ export const guideContent: Record<string, GuideContent> = {
       "Built-in apps may not be updated.",
     ],
     whoFor: [
-      { pick: 0, text: "A bedroom or dark living room where a 60â€“80 inch image is enough." },
-      { pick: 1, text: "A portable setup for camping, a backyard or a small apartment." },
-      { pick: 2, text: "A slightly brighter room or a larger image where 900ANSI helps." },
+      { pick: 0, text: "A dark bedroom or living room where you want native 1080p without paying for a bigger brand." },
+      { pick: 1, text: "A portable setup for camping, a backyard or a small apartment where the lowest price matters." },
+      { pick: 2, text: "A room with a little ambient light, or a larger image, where 900ANSI and autofocus help." },
     ],
     howWeChose: [
       "We removed projector screens, mounts, tripods, lenses and galaxy night lights from the projector category.",
       "We filtered to sellers rated 90% or higher and kept products with recent order history.",
-      "We compared native resolution, ANSI brightness, focus and built-in apps, then picked three models for different rooms.",
+      "We compared native resolution, ANSI brightness, focus and built-in apps, then picked three models for different rooms. The Magcubic L018 has the strongest order history of the three; the XGODY is the cheapest; the 900ANSI Magcubic is the brightest and was at its tracked low.",
     ],
+    callout: {
+      eyebrow: "Before you buy",
+      title: "Check the tracked price before you trust the discount",
+      text: "The list-price banner is not a price history. Our guide shows how to read tracked prices, seller ratings and shipping costs before you order.",
+      href: "/articles/how-to-spot-a-real-aliexpress-deal/",
+      label: "How to spot a real deal",
+    },
     faq: [
       {
         q: "Can a mini projector replace a TV?",
@@ -1228,7 +1309,7 @@ export const guideContent: Record<string, GuideContent> = {
       },
       {
         q: "How bright is 300 ANSI lumens?",
-        a: "It is enough for a dark room and a 60â€“80 inch image. It is not enough for a bright living room. For daylight viewing, look for 900 ANSI or more, or use a TV.",
+        a: "It is enough for a dark room and a 60–80 inch image. It is not enough for a bright living room. For daylight viewing, look for 900 ANSI or more, or use a TV.",
       },
       {
         q: "Do I need a projector screen?",
@@ -1237,6 +1318,378 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "Can I use a mini projector outdoors?",
         a: "Yes, after dark. Ambient light from street lamps or a porch will wash out the image. Use a screen, keep the projector dry and check that the power cable reaches.",
+      },
+      {
+        q: "Which projector is best under $150?",
+        a: "For most people, the Magcubic L018 is the best balance: it lists native 1080p resolution, 650 ANSI lumens and Android 14, and it has the longest recent order history of our three picks. If you want the lowest price, the XGODY Gimbal 3 Pro is $41.24; if you need more brightness, the 900 ANSI Magcubic HY350Max is $88.14 at our last check.",
+      },
+    ],
+  },
+
+  "best-e-readers-under-150": {
+    quickAnswer:
+      "The XTEINK X4 Classic (X4 V2) is the best e-reader under $150 for most people who want a 4.3-inch pocket screen: it has the strongest order history and seller rating of our three picks, plus a listed 4.9mm body and 920mAh battery. The XTEINK X3 is the compact 3.7-inch pick with a 16GB microSD card included; the XTEINK X4 is the cheaper 4.3-inch alternative.",
+    keyTakeaways: [
+      "Screen size is the first decision: 3.7 inches is pocket-small, 4.3 inches is closer to a small phone.",
+      "Check the listing for a front light and waterproofing; do not assume either is included.",
+      "Storage is easy to expand only if the listing says a card slot or card is included.",
+      "E-ink readers are for text, not video or colour magazines.",
+      "None of our three picks is flagged as a verified drop right now; check the tracked price before buying.",
+    ],
+    intro: [
+      "E-readers under $150 in this catalogue are mostly pocket-size XTEINK models. That makes the choice simpler than the usual Kindle-versus-Kobo comparison: the main differences are screen size, thickness, storage and the price you pay today.",
+      "We filtered the e-readers category for actual reading devices, not replacement screens, cases or styluses, and kept models with a real name, a seller rated 90% or higher and recent order history. We then compared the listings for what they actually state. That last point matters: if a listing does not mention a front light or water resistance, we do not assume the device has it.",
+    ],
+    comparison: [
+      { pick: 0, bestFor: "Best overall", note: "4.3in e-paper, 4.9mm body, 920mAh, 852 orders" },
+      { pick: 1, bestFor: "Best compact pick", note: "3.7in E-Ink, 5.1mm, 16GB microSD card included" },
+      { pick: 2, bestFor: "Best budget 4.3in", note: "4.3in E Ink, 5.9mm, magnetic body, lowest price" },
+    ],
+    sections: [
+      {
+        title: "Screen size: 3.7 or 4.3 inches?",
+        paragraphs: [
+          "The XTEINK X3 has a 3.7-inch E-Ink screen; the X4 Classic and X4 both have 4.3-inch screens. A smaller screen fits more easily in a pocket, but a larger screen shows more text at once and is usually easier to read for long sessions. Neither is objectively better; it depends on whether you want a device that disappears in a jacket pocket or one that feels closer to a small paperback.",
+          "None of the three listings we compared gives a pixel density figure, so we are not going to invent one. If sharp text matters to you, check the product page and the seller's specification for resolution and PPI before you order, and compare it with the size of the text you normally read.",
+        ],
+      },
+      {
+        title: "What the listings say, and what they leave out",
+        paragraphs: [
+          "The X4 Classic listing says it is a 4.3-inch magnetic pocket ebook reader, 4.9mm thin, with an e-paper screen and a 920mAh battery. The X3 listing says it has a 3.7-inch E-Ink screen, a 5.1mm body and a 16GB microSD card in the box. The X4 listing says it is a 4.3-inch E Ink reader, 5.9mm slim, with a magnetic electronic paper screen.",
+          "None of those listings mentions a front light, waterproof rating or a specific bookstore ecosystem. That does not mean the devices lack those features; it means the listing does not promise them. If you read in bed and want a front light, look for a listing that states it explicitly. If you read in the bath, do not assume water resistance.",
+        ],
+      },
+      {
+        title: "Storage, files and ecosystem",
+        paragraphs: [
+          "The X3 listing is the only one of the three that states a storage figure, and it is a 16GB microSD card included with the device. That is a useful inclusion because ebooks are small files and 16GB holds a very large library, but check whether the card sits flush or protrudes if pocketability matters.",
+          "The listings describe the devices as unlocked global versions. Before buying, check which file formats the seller lists, how books are transferred (USB, memory card or an app), and whether the store or app you use for bought books works with the device. If you buy DRM-protected books, confirm compatibility with the seller before ordering; do not assume a Kindle or Kobo library will open on another brand.",
+        ],
+      },
+      {
+        title: "Price history: what you pay today",
+        paragraphs: [
+          "At our last check the X4 Classic was $116.59, the X3 was $77.09 and the X4 was $63.39. All three are under the $150 ceiling, but none was flagged as a verified drop or a tracked low. The lowest prices we have recorded for them in the tracked window were $76.39, $56.99 and $60.69 respectively, so the first two in particular were well above their tracked lows.",
+          "That does not make them bad devices; it does mean the current prices are not unusually good. Check each product page for the price history and tracked average, and if you are not in a hurry, wait for a drop that clears our 3% and $2 rule. The X4 at $63.39 is closest to its tracked low of the three.",
+        ],
+      },
+      {
+        title: "What to skip",
+        paragraphs: [
+          "Skip listings that are actually replacement screens, cases, covers or styluses rather than a complete reader. Several e-reader search results are spare parts for other brands, and they are easy to mistake for a cheap device at a glance.",
+          "Also skip listings with no screen size, no model name, no storage information and a seller rated below 90%. A very cheap reader with almost no order history is a gamble, not a deal. And if you need colour, note-taking or apps, a pocket e-ink reader is the wrong tool; look for a tablet instead.",
+        ],
+      },
+    ],
+    pros: [
+      "Pocket-size 3.7-inch and 4.3-inch options under $150.",
+      "X3 listing includes a 16GB microSD card.",
+      "X4 Classic has 852 recent orders and a 99% seller rating.",
+      "E-ink screens are easy on the eyes for long reading sessions.",
+    ],
+    cons: [
+      "Listings do not mention a front light or waterproofing.",
+      "Current prices are above the tracked lows for the top two picks.",
+      "Small screens mean more page turns.",
+      "DRM-protected bookstore compatibility needs checking before purchase.",
+    ],
+    whoFor: [
+      { pick: 0, text: "Readers who want the 4.3-inch screen and the strongest seller history, and can wait for a better price." },
+      { pick: 1, text: "Readers who want the smallest pocket device and a memory card included." },
+      { pick: 2, text: "Buyers who want a 4.3-inch reader at the lowest price of the three and accept a lower seller rating." },
+    ],
+    howWeChose: [
+      "We removed replacement screens, cases, covers and styluses from the e-readers category.",
+      "We filtered to sellers rated 90% or higher and kept listings with recent order history.",
+      "We compared screen size, thickness, storage, listed features and tracked price, then chose three models at different sizes and prices. We did not credit features the listings do not mention.",
+    ],
+    callout: {
+      eyebrow: "Before you buy",
+      title: "Check the tracked price before you trust the discount",
+      text: "The list-price banner is not a price history. Our guide shows how to read tracked prices, seller ratings and shipping costs before you order.",
+      href: "/articles/how-to-spot-a-real-aliexpress-deal/",
+      label: "How to spot a real deal",
+    },
+    faq: [
+      {
+        q: "What is the best e-reader under $150?",
+        a: "The XTEINK X4 Classic is our best overall pick for its 4.3-inch screen, 852 recent orders and 99% seller rating. The XTEINK X3 is the compact 3.7-inch choice with a 16GB microSD card, and the XTEINK X4 is the cheaper 4.3-inch alternative.",
+      },
+      {
+        q: "Do these e-readers have a front light?",
+        a: "The listings we compared do not mention a front light. That does not prove there is none, but we do not credit a feature the listing does not state. If a front light matters, look for a listing that explicitly says so.",
+      },
+      {
+        q: "Can I read Kindle or Kobo books on them?",
+        a: "Check the listing and the seller before buying. The devices are described as unlocked global versions, but that does not guarantee compatibility with a particular DRM-protected bookstore. Ask the seller about the formats and stores you use.",
+      },
+      {
+        q: "Is 16GB enough for ebooks?",
+        a: "Yes for most people. Text ebooks are small files, and the X3 listing includes a 16GB microSD card. Comics, PDFs and audiobooks take much more space, so check whether you need more storage if those are part of your reading.",
+      },
+      {
+        q: "Why is the X4 Classic price higher than its tracked low?",
+        a: "Prices on AliExpress move. At our last check the X4 Classic was $116.59 against a tracked low of $76.39, so it was not at a low or a verified drop. Check the product page history and wait if you are not in a hurry.",
+      },
+      {
+        q: "Are pocket e-readers good for PDFs and comics?",
+        a: "They can display them, but a small 3.7-inch or 4.3-inch screen is better suited to text novels than to large PDF pages or comics. If PDFs and comics are your main reading, a larger screen or a tablet is usually a better fit.",
+      },
+    ],
+  },
+
+  "smart-speakers-vs-displays": {
+    quickAnswer:
+      "For most kitchens, a smart speaker is the better buy: it handles voice timers, shopping lists, music and smart-home commands without taking up counter space or adding a screen to clean. A smart display is worth it only if you will actually use the screen for step-by-step recipes, video calls or camera feeds. Our AliExpress catalogue currently has no Amazon Echo or Google Nest smart speakers or displays, so this guide is a buying explainer rather than a product shortlist.",
+    keyTakeaways: [
+      "Choose a speaker for voice and music; choose a display only if you will use the screen.",
+      "Match the assistant to the smart-home devices you already own.",
+      "A display needs counter space, a nearby outlet and regular screen cleaning.",
+      "Look for a camera shutter and a microphone mute switch on any display.",
+      "Check whether the features you want need a subscription.",
+    ],
+    intro: [
+      "Smart speakers and smart displays do many of the same jobs. Both can set timers, add items to a shopping list, play music and control smart lights, plugs and sensors with your voice. The difference is the screen: a display adds visual information, video calls and camera feeds, but it also adds size, cost and one more thing to wipe down in a kitchen.",
+      "This guide is for buyers deciding between the two formats, not for comparing specific models. Our tracked AliExpress catalogue does not currently include Amazon Echo or Google Nest smart speakers or smart displays; the smart-speakers category is mostly Bluetooth speakers, and the smart-home category is sensors, switches, bulbs and plugs. We have not forced unrelated products into a shortlist. Instead, the table below sets out the trade-offs, and the rest of the guide explains how to choose.",
+    ],
+    comparison: [],
+    noProducts: true,
+    decisionTable: {
+      title: "Smart speaker vs smart display at a glance",
+      leftLabel: "Smart speaker",
+      rightLabel: "Smart display",
+      rows: [
+        { aspect: "What it is best at", left: "Voice commands, timers, lists, music and smart-home control", right: "Voice commands plus visual recipes, video calls and camera feeds" },
+        { aspect: "Kitchen footprint", left: "Small, usually fits beside a toaster or on a shelf", right: "Larger; needs counter space, a clear view and a nearby outlet" },
+        { aspect: "Recipes", left: "Reads steps aloud or answers questions; you follow along without a screen", right: "Shows ingredient lists and steps; useful if you follow recipes visually" },
+        { aspect: "Video calls", left: "Audio only", right: "Video calls where the service and model support them" },
+        { aspect: "Cleaning and splashes", left: "Simple surface with few controls", right: "A screen to wipe, so keep it away from the hob and sink" },
+        { aspect: "Privacy controls", left: "Look for a microphone mute switch", right: "Look for a microphone mute and a physical camera shutter" },
+        { aspect: "Typical price", left: "Usually cheaper than a display with similar audio", right: "Usually costs more because of the screen and camera" },
+        { aspect: "Skip it if", left: "You want visual recipes, video calls or camera feeds", right: "You will not use the screen, or counter space is tight" },
+      ],
+      note: "General buying guidance, not a specification for a particular model. Features vary by brand, model and region; check the listing or manufacturer page before buying.",
+    },
+    sections: [
+      {
+        title: "What a smart speaker does in a kitchen",
+        paragraphs: [
+          "A smart speaker is a microphone and speaker with a voice assistant. In a kitchen it is most useful for the small jobs that otherwise need wet or floury hands: setting a timer, converting measurements, adding an item to a shopping list, playing a podcast or radio station, and turning a smart light on or off.",
+          "Because there is no screen, a speaker takes up very little space. It is easy to wipe down and it does not compete for your attention while you cook. If you mostly listen to music, set timers and control smart-home devices by voice, a speaker covers those jobs without paying for a display you will rarely look at.",
+        ],
+      },
+      {
+        title: "What a smart display adds",
+        paragraphs: [
+          "A smart display adds a screen to the same voice assistant. In a kitchen the screen earns its place when you want to see a recipe, follow a video, make a video call or check a security camera feed. It can also show a visual timer or a shopping list, which some people find easier than listening to a reply.",
+          "The costs are physical. A display is larger than a speaker, so it needs a spot on the counter or a shelf with a clear view and a power outlet nearby. In a small kitchen that space may be more useful for a chopping board or an appliance. A screen near the hob also collects grease and splashes, so placement matters.",
+        ],
+        bullets: [
+          "Buy a display only if you will use the screen regularly.",
+          "Keep it away from the sink and hob.",
+          "Check that the video-calling service you use works on the model.",
+          "Look for a physical camera shutter if the display will sit in a shared room.",
+        ],
+      },
+      {
+        title: "The recipe question",
+        paragraphs: [
+          "Recipes are the most common reason to want a screen in the kitchen. If you already prop up a phone or tablet to cook, a smart display can replace that with a hands-free device that stays on the counter. You can ask it for the next step, set a timer and adjust without touching it.",
+          "If you usually cook from memory or prefer listening, a speaker can read a recipe aloud step by step. It is less useful for a long ingredient list or a technique you need to see. Be honest about how you actually cook: a display is a poor purchase if you only look at it to check the time.",
+        ],
+      },
+      {
+        title: "Ecosystem, smart-home and compatibility",
+        paragraphs: [
+          "The assistant matters more than the screen size. Choose the ecosystem your household already uses, because a speaker or display is most useful when it can control your lights, plugs, sensors and cameras without extra bridges or apps. If one person uses an iPhone and another uses Android, check which assistants and services work with both before you commit.",
+          "In our own catalogue, many smart-home listings mention Alexa or Google Home, but compatibility depends on the exact device and whether a hub is needed. Zigbee sensors and switches often need a Zigbee hub or bridge; Wi-Fi bulbs and plugs usually connect directly to your router. Matter and Thread devices are designed to work across ecosystems, but the listing should say so explicitly. Read the compatibility section of each listing rather than relying on the brand name in the title.",
+        ],
+      },
+      {
+        title: "Privacy, microphones and cameras",
+        paragraphs: [
+          "A speaker in the kitchen is always listening for its wake word, and a display may also have a camera. Look for a physical microphone mute switch on either device, and a camera shutter or a way to disconnect the camera on a display. Check where the device stores voice recordings and whether you can review or delete them.",
+          "Think about who sees the screen. A kitchen display can show calendar events, messages or video-call callers to anyone standing nearby. If the kitchen is a shared or high-traffic room, set up the screen with that in mind, or choose a speaker without a camera instead.",
+        ],
+      },
+      {
+        title: "What to skip",
+        paragraphs: [
+          "Skip a display if you cannot name three things you will use the screen for in a normal week. Skip any smart speaker or display whose listing does not clearly state the assistant, the supported smart-home ecosystems and whether a hub is required. And skip a model that needs a subscription for the features you actually want unless you have counted that cost.",
+          "If you are buying on AliExpress, check the plug type and voltage, the seller rating and the recent order history. A cheap import that needs a converter or a separate hub is not the bargain it looks like.",
+        ],
+      },
+    ],
+    pros: [
+      "A smart speaker is smaller, simpler and usually cheaper.",
+      "Voice timers and lists are useful when your hands are busy.",
+      "A smart display adds visual recipes, video calls and camera feeds.",
+      "Choosing the right ecosystem makes smart-home control simpler.",
+    ],
+    cons: [
+      "A display takes counter space and needs a nearby outlet.",
+      "Screens collect grease and fingerprints in a kitchen.",
+      "Camera and microphone privacy need checking before you buy.",
+      "Some features may need a subscription or a separate hub.",
+    ],
+    whoFor: [],
+    howWeChose: [
+      "We compared the two formats on the jobs people actually do in a kitchen: timers, lists, music, recipes, calls and smart-home control.",
+      "We checked our AliExpress catalogue for current smart speakers and smart displays. The smart-speakers category is mostly Bluetooth speakers and the smart-home category is sensors, switches, bulbs and plugs, so we did not attach unrelated product picks to this guide.",
+      "The trade-offs here are general buying guidance. Features vary by brand, model and region; check the specific listing or manufacturer page before buying.",
+    ],
+    callout: {
+      eyebrow: "Related guide",
+      title: "Make sure your smart bulbs work with your assistant",
+      text: "If you are building a smart kitchen around a speaker or display, start with lights and plugs that support your ecosystem without an extra hub.",
+      href: "/articles/smart-bulbs-that-work-everywhere/",
+      label: "Smart bulbs that work everywhere",
+    },
+    faq: [
+      {
+        q: "Do I need a smart display in the kitchen?",
+        a: "Only if you will use the screen. A smart speaker handles voice timers, lists, music and smart-home commands in less space and usually for less money. A display makes sense if you follow visual recipes, make video calls or check cameras while cooking.",
+      },
+      {
+        q: "Can a smart speaker read recipes aloud?",
+        a: "Yes, many assistants can read recipe steps or answer cooking questions by voice. It is less practical for a long ingredient list or a technique you need to see, which is where a display helps.",
+      },
+      {
+        q: "Which smart assistant should I choose?",
+        a: "Choose the one your household and your smart-home devices already use. Check that the lights, plugs, sensors and cameras you own or plan to buy work with that assistant before you choose the speaker or display.",
+      },
+      {
+        q: "Do smart displays have cameras?",
+        a: "Many do, but not all. If a model has a camera, look for a physical shutter or a way to disconnect it, and check where recordings are stored. If you do not want a camera in the kitchen, buy a speaker or a display without one.",
+      },
+      {
+        q: "Do smart speakers need a subscription?",
+        a: "The basic voice assistant, timers, lists and smart-home control usually do not. Music services, video calling and some camera features may need a subscription. Check the features you want before buying.",
+      },
+      {
+        q: "Why are there no Echo or Google Nest picks in this guide?",
+        a: "Our tracked AliExpress catalogue does not currently include Amazon Echo or Google Nest smart speakers or smart displays. Rather than recommend unrelated Bluetooth speakers, we have kept this guide as a comparison of the two formats.",
+      },
+    ],
+  },
+
+  "how-to-spot-a-real-aliexpress-deal": {
+    quickAnswer:
+      "A real AliExpress deal is a price that is actually below the price we previously recorded for that listing, not a big banner. In our 17 December 2026 snapshot of 4,112 active listings, 97.8% advertised a list-price discount with a median of 52% off, but only 13.9% had a verified tracked drop of at least 3% and $2 below the previous price we recorded. Check five things before buying: the tracked price history, the seller's positive evaluation rate, recent order history, the delivered cost with shipping and coupons, and the exact model and accessories.",
+    keyTakeaways: [
+      "97.8% of tracked listings advertised a discount; only 13.9% had a verified price drop.",
+      "Bigger banners were not more reliable: the 50–59% band had a 12.1% drop rate, below the 1–29% band at 25.5%.",
+      "A verified drop must be at least 3% and $2 below the previous price we recorded.",
+      "Check seller evaluation, recent orders and the delivered cost before you buy.",
+      "A product page with price history is more useful than a countdown timer.",
+    ],
+    intro: [
+      "AliExpress is designed to make a discount feel urgent. The banner is large, the countdown is loud and almost every listing has a strikethrough price. None of that tells you whether the price in front of you is better than the price the same listing charged last week.",
+      "DealProven tracks prices across the AliExpress catalogue and compares them with the seller's list price separately. On 17 December 2026 we measured the gap between the two across 4,112 active listings. The result is not a claim that every discount is fake. It is a practical guide to the checks that separate a real price move from a marketing number.",
+    ],
+    comparison: [],
+    noProducts: true,
+    sections: [
+      {
+        title: "1. Ignore the advertised discount first",
+        paragraphs: [
+          "In our 17 December snapshot, 4,022 of 4,112 active listings (97.8%) showed a list-price discount. The median was 52% off, and half of all listings sat between 50% and 56% off. More than three-quarters (75.4%) advertised at least 50% off, while only 106 listings (2.6%) advertised 70% or more.",
+          "That distribution is too narrow to be a useful signal on its own. The list price is set by the seller for the listing; it is not a record of what the product sold for. A 50% banner is the normal state of the catalogue, not evidence that something unusual has happened. Treat the banner as a starting point to investigate, not a reason to buy.",
+        ],
+      },
+      {
+        title: "2. Check the tracked price history",
+        paragraphs: [
+          "A verified drop is a move below the previous price we recorded for the same listing: at least 3% and at least $2 lower, and still below that baseline at the snapshot. By that stricter rule, 571 listings (13.9%) had a verified drop on 17 December. The median drop was 8.3%, or $3.87; the mean was 11.7%, and the 90th percentile was 19.9%.",
+          "Longer histories show more real moves. Among the 2,972 listings tracked for at least seven days, 511 (17.2%) had a verified drop, a higher rate than the catalogue-wide 13.9%. Open the product page and look at the price history and tracked average. If the current price is not below the previous price we recorded, the banner is not a drop.",
+          "The age of the tracking matters too. Our price history began on 4 December 2026, so the '30-day' low and average on each listing cover the days recorded so far, not a full 30 days. A short history is still useful, but it cannot tell you as much as a longer one.",
+        ],
+      },
+      {
+        title: "3. Check the seller, not just the price",
+        paragraphs: [
+          "Price history tells you whether the listing moved; it does not tell you whether the seller is reliable. Look at the positive evaluation rate and the recent order count. The median seller evaluation in our snapshot was 98% positive and the median recent order count was 319, but those are catalogue medians, not a guarantee for any one listing.",
+          "We use a 90% seller rating as a floor when choosing products for guides, and we look for listings with enough recent orders to show the product is actually shipping. Be cautious with a listing that has a very low price, no model number and almost no order history. Also check whether the seller has been responsive in the listing's questions and whether the product photos are generic or show the actual model.",
+        ],
+      },
+      {
+        title: "4. Add the delivered cost and the exact variant",
+        paragraphs: [
+          "The price on the listing is not always the price you pay. Shipping, coupons, taxes and the selected variant can change the total at checkout. The prices in our data study are USD as displayed on AliExpress at check time, before coupons and shipping, so add those costs before you compare two listings.",
+          "Check the plug type and voltage for anything mains-powered, and confirm the capacity, colour, size or bundle in the variant selector. A cheap listing that defaults to a smaller capacity or a different plug is not the same deal. If the listing shows a coupon, check the minimum spend and expiry before counting on it.",
+        ],
+      },
+      {
+        title: "5. Read the badges correctly",
+        paragraphs: [
+          "'Lowest we've seen' means the current price is the lowest we have recorded after at least seven days and four checks. 'Good price' means the price is not a new low, but it is at least 10% below its tracked average or within 3% of its 30-day low. Those labels answer a different question from a fresh drop: a listing can sit at a low for days without a new drop, or creep down in steps too small to trigger the 3% and $2 rule.",
+          "The overlap is partial. Of 630 listings at a tracked low, 166 (26.3%) also had an active verified drop. Of 715 'Good price' listings, 103 (14.4%) did. And 302 of the 571 verified drops (52.9%) had no badge at all, because a drop can be real without being the lowest price we have ever recorded. Use the badge as one signal, not a verdict.",
+        ],
+      },
+      {
+        title: "The five-minute checklist",
+        paragraphs: [
+          "Before you pay, run through the same checks in order. It takes less time than returning a bad order.",
+        ],
+        bullets: [
+          "Ignore the banner and open the product page price history.",
+          "Confirm the current price is below the previous recorded price, or accept that it is not a fresh drop.",
+          "Check the seller's positive evaluation rate and recent order count.",
+          "Add shipping and the exact variant, plug and voltage.",
+          "Confirm what is in the box and whether the model is the one you actually want.",
+        ],
+      },
+    ],
+    pros: [
+      "Tracked price history shows whether the price actually moved.",
+      "Seller evaluation and recent orders help judge reliability.",
+      "Comparing the delivered cost avoids checkout surprises.",
+      "The 3% and $2 rule filters out tiny price movements.",
+    ],
+    cons: [
+      "A 50% banner is the norm, not a signal.",
+      "Bigger advertised discounts were not more reliable in our data.",
+      "Short price histories cannot show a full 30 days yet.",
+      "Coupons and shipping can change the final price.",
+    ],
+    whoFor: [],
+    howWeChose: [
+      "The data in this guide comes from our 17 December 2026 snapshot of 4,112 active AliExpress listings across 24 categories, built from the 06:08 UTC sync. Price history ran from 4 to 17 December 2026, with a median of 11 days and 13 checks per listing.",
+      "A verified drop means the current price is at least 3% and $2 below the previous price we recorded and still below that baseline at the snapshot. Advertised discounts are the whole-number percentage shown on the listing banner, stored separately from our tracked history.",
+      "Prices are USD as displayed on AliExpress at check time, before coupons and shipping. We do not claim to know a seller's cost, margin or intent, and we do not treat the list price as a real transaction price.",
+    ],
+    callout: {
+      eyebrow: "Data study",
+      title: "Read the full AliExpress discount study",
+      text: "See the tables behind these numbers: discount bands, drop rates, price bands and the overlap between badges and verified drops across 4,112 listings.",
+      href: "/articles/aliexpress-discounts-vs-verified-drops/",
+      label: "Read the data study",
+    },
+    faq: [
+      {
+        q: "Are AliExpress discounts real?",
+        a: "Almost every listing advertises one: 4,022 of 4,112 (97.8%) in our 17 December 2026 snapshot, with a median of 52% off. But only 571 listings (13.9%) had a verified price drop of at least 3% and $2 below the previous price we recorded. A discount is real when the tracked price actually falls, not when the banner says so.",
+      },
+      {
+        q: "What is a verified price drop on DealProven?",
+        a: "It is a current price at least 3% and $2 below the previous price we recorded for the same listing, and still below that baseline at the snapshot. The median verified drop in our 17 December snapshot was 8.3%, or $3.87.",
+      },
+      {
+        q: "What does 'Lowest we've seen' mean?",
+        a: "It means the current price is the lowest we have recorded after at least seven days and four price checks. It does not have to be a fresh drop; a listing can sit at a low for days.",
+      },
+      {
+        q: "What does 'Good price' mean?",
+        a: "It means the price is not a new low, but it is at least 10% below its tracked average or within 3% of its 30-day low. The 30-day window covers the days we have tracked so far.",
+      },
+      {
+        q: "Do bigger discounts mean bigger savings?",
+        a: "Not reliably. Listings advertising 50–59% off had a 12.1% verified-drop rate, lower than the 25.5% rate in the 1–29% band. The median size of a verified drop did rise with the banner, but the chance of a drop did not.",
+      },
+      {
+        q: "How often are prices checked?",
+        a: "We re-check prices regularly and each product page shows when that product was last checked. Prices, coupons and shipping can change between checks, so confirm the final amount on AliExpress before you pay.",
       },
     ],
   },
