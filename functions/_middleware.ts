@@ -20,6 +20,13 @@ export const onRequest = async (context: {
   env: Env;
   next: () => Promise<Response>;
 }) => {
+  const requestUrl = new URL(context.request.url);
+  if (requestUrl.hostname === "www.dealproven.com") {
+    requestUrl.hostname = "dealproven.com";
+    requestUrl.protocol = "https:";
+    return Response.redirect(requestUrl.toString(), 301);
+  }
+
   const response = await context.next();
   const siteKey = context.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
   if (!siteKey || context.request.method !== "GET") return response;

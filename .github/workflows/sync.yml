@@ -6,6 +6,11 @@ on:
     # top-of-hour mark, but only run the expensive sync when it is due.
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      deploy_only:
+        description: "Build and deploy the current D1 catalogue without running the AliExpress sync"
+        type: boolean
+        default: false
 
 concurrency:
   group: aliexpress-sync
@@ -40,7 +45,7 @@ jobs:
         run: npm ci
 
       - name: Query AliExpress, upsert D1 and compute price signals
-        if: steps.due.outputs.due == 'true'
+        if: steps.due.outputs.due == 'true' && inputs.deploy_only != true
         id: sync
         run: |
           node scripts/sync-aliexpress.mjs --pages=6 --merge
