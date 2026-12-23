@@ -36,15 +36,36 @@ const d1Rows = async (sql) => {
   return json.result?.[0]?.results ?? [];
 };
 
-const [categories, rows, firstSeenRows] = await Promise.all([
+const [categories, rows, firstSeenRows, historyRows] = await Promise.all([
   d1Rows("SELECT slug, name FROM categories"),
   d1Rows("SELECT * FROM products WHERE status = 'active' ORDER BY recent_orders DESC"),
   d1Rows("SELECT product_id, MIN(recorded_at) AS first_seen_at FROM price_history GROUP BY product_id"),
+  d1Rows(`
+    SELECT ph.product_id AS product_id, ph.price AS price, MIN(ph.recorded_at) AS recorded_at
+    FROM price_history ph
+    JOIN products p ON p.id = ph.product_id
+    WHERE p.status = 'active' AND ph.price IS NOT NULL AND ph.price > 0
+    GROUP BY ph.product_id, ph.recorded_at
+    ORDER BY ph.product_id, MIN(ph.recorded_at)
+  `),
 ]);
 const categoryNames = new Map(categories.map((row) => [String(row.slug), String(row.name)]));
 const firstSeenById = new Map(
   firstSeenRows.map((row) => [String(row.product_id), row.first_seen_at ? String(row.first_seen_at) : null]),
 );
+const historyById = new Map();
+for (const row of historyRows) {
+  const id = String(row.product_id);
+  const price = Number(row.price);
+  const at = String(row.recorded_at || "");
+  if (!Number.isFinite(price) || price <= 0 || !at) continue;
+  let points = historyById.get(id);
+  if (!points) {
+    points = [];
+    historyById.set(id, points);
+  }
+  points.push([at, price]);
+}
 
 const parseImages = (value) => {
   try {
@@ -90,6 +111,7 @@ const catalog = rows.map((row) => {
     lastDropAt: row.last_drop_at || null,
     lastDropPct: row.last_drop_pct == null ? null : Number(row.last_drop_pct),
     previousPrice: row.last_drop_from_price == null ? null : Number(row.last_drop_from_price),
+    history: historyById.get(String(row.id)) ?? [],
   };
 });
 
@@ -111,4 +133,4 @@ const output = "src/data/catalog.json";
 const temporary = `${output}.tmp`;
 await writeFile(temporary, JSON.stringify(catalog, null, 2), "utf8");
 await rename(temporary, output);
-console.log(`Exported ${catalog.length} active products to ${output}`);
+console.log(`Exported ${catalog.length} active products to ${output} with ${historyRows.length} recorded price checks.`);

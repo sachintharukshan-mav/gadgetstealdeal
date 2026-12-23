@@ -52,6 +52,29 @@ const shortDay = (iso: string | null | undefined) =>
         timeZone: "UTC",
       })
     : "";
+const longDay = (ms: number) =>
+  new Date(ms).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+const axisDay = (ms: number) =>
+  new Date(ms).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+const checkDateTime = (ms: number) =>
+  `${new Date(ms).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "UTC",
+  })} UTC`;
 const checkedDate = shortDay(product.checkedAt ?? site.lastCheckedAt);
 const checkedStamp = new Date(product.checkedAt ?? site.lastCheckedAt);
 const checkedDateLong = checkedStamp.toLocaleDateString("en-GB", {
@@ -83,6 +106,110 @@ const verdict = product.badge === "lowest"
   : hasHistory
   ? { label: "No drop detected", tone: "neutral", text: "The current price is not lower than our last recorded check." }
   : { label: "Building price history", tone: "neutral", text: "We need more checks before calling this a lowest or good price." };
+
+const history = (product.history ?? [])
+  .map(([at, price]) => ({ at, price: Number(price), time: new Date(at).getTime() }))
+  .filter((point) => Number.isFinite(point.time) && Number.isFinite(point.price) && point.price > 0)
+  .sort((a, b) => a.time - b.time);
+const historyCount = history.length;
+const historyFirst = history[0] ?? null;
+const historyLast = history[history.length - 1] ?? null;
+const historySpanMs = historyFirst && historyLast ? Math.max(0, historyLast.time - historyFirst.time) : 0;
+const historySpanDays = historyFirst && historyLast ? Math.floor(historySpanMs / 86_400_000) : 0;
+const trackedPrices = history.map((point) => point.price);
+const trackedLow = historyCount > 0 ? Math.min(...trackedPrices) : null;
+const trackedHigh = historyCount > 0 ? Math.max(...trackedPrices) : null;
+const lowPoint = historyCount > 0
+  ? history.reduce((low, point) => (point.price < low.price ? point : low), history[0])
+  : null;
+const highPoint = historyCount > 0
+  ? history.reduce((high, point) => (point.price > high.price ? point : high), history[0])
+  : null;
+const hasPriceChart = historyCount >= 2 && trackedLow != null && trackedHigh != null;
+const chartPoints = hasPriceChart && historyFirst && historyLast && trackedLow != null && trackedHigh != null
+  ? history.map((point) => {
+      const x = historySpanMs > 0 ? ((point.time - historyFirst.time) / historySpanMs) * 100 : 50;
+      const y = trackedHigh === trackedLow ? 50 : ((trackedHigh - point.price) / (trackedHigh - trackedLow)) * 100;
+      return {
+        ...point,
+        x: Math.max(0, Math.min(100, Number(x.toFixed(2)))),
+        y: Math.max(0, Math.min(100, Number(y.toFixed(2)))),
+      };
+    })
+  : [];
+const chartLinePath = chartPoints
+  .map((point, index) => `${index === 0 ? "M" : "L"}${point.x} ${point.y}`)
+  .join(" ");
+const chartAreaPath = chartPoints.length > 0
+  ? `${chartLinePath} L${chartPoints[chartPoints.length - 1].x} 100 L${chartPoints[0].x} 100 Z`
+  : "";
+const lowChartPoint = chartPoints.length > 0
+  ? chartPoints.reduce((low, point) => (point.price < low.price ? point : low), chartPoints[0])
+  : null;
+const lastChartPoint = chartPoints.length > 0 ? chartPoints[chartPoints.length - 1] : null;
+const axisStartLabel = historyFirst ? axisDay(historyFirst.time) : "";
+const axisEndLabel = historyLast ? axisDay(historyLast.time) : "";
+const axisMidLabel = historySpanDays >= 3 && historyFirst ? axisDay(historyFirst.time + historySpanMs / 2) : "";
+const historyPeriod = historyFirst && historyLast
+  ? historySpanDays >= 1
+    ? `over ${historySpanDays} ${historySpanDays === 1 ? "day" : "days"}, from ${longDay(historyFirst.time)} to ${longDay(historyLast.time)}`
+    : shortDay(historyFirst.at) === shortDay(historyLast.at)
+      ? `on ${longDay(historyFirst.time)}`
+      : `between ${longDay(historyFirst.time)} and ${longDay(historyLast.time)}`
+  : "";
+const historyIntro = historyCount >= 2 && historyPeriod
+  ? `We have recorded ${historyCount} price checks for this listing ${historyPeriod}.`
+  : "";
+const historyRangeCopy = historyCount >= 2 && trackedLow != null && trackedHigh != null && lowPoint && highPoint
+  ? trackedLow === trackedHigh
+    ? `Every recorded check showed the same price, ${formatMoney(trackedLow)}.`
+    : `The lowest price in those checks was ${formatMoney(trackedLow)} on ${shortDay(lowPoint.at)}; the highest was ${formatMoney(trackedHigh)} on ${shortDay(highPoint.at)}.`
+  : "";
+const historyCurrentCopy = historyCount >= 2 && trackedLow != null && trackedHigh != null && trackedLow !== trackedHigh
+  ? (() => {
+      const current = product.price ?? historyLast?.price ?? null;
+      if (current == null) return "";
+      const aboveLow = current - trackedLow;
+      return aboveLow < 0.005
+        ? `The current price is ${formatMoney(current)}, matching the lowest recorded price.`
+        : `The current price is ${formatMoney(current)}, ${formatMoney(aboveLow)} above the lowest recorded price.`;
+    })()
+  : "";
+const currentPriceForHistory = product.price ?? historyLast?.price ?? null;
+const currentAboveLow = currentPriceForHistory != null && trackedLow != null ? currentPriceForHistory - trackedLow : null;
+const currentLowStat = currentPriceForHistory != null && trackedLow != null && trackedHigh != null
+  ? trackedLow === trackedHigh
+    ? "matching every recorded check"
+    : currentAboveLow != null && currentAboveLow < 0.005
+      ? "matching the recorded low"
+      : currentAboveLow != null
+        ? `${formatMoney(currentAboveLow)} above the recorded low`
+        : ""
+  : "";
+const historyChecksSub = historySpanDays >= 1
+  ? `over ${historySpanDays} ${historySpanDays === 1 ? "day" : "days"}`
+  : historyFirst && historyLast
+    ? shortDay(historyFirst.at) === shortDay(historyLast.at)
+      ? `on ${shortDay(historyFirst.at)}`
+      : `${shortDay(historyFirst.at)} to ${shortDay(historyLast.at)}`
+    : "";
+const singleCheckCopy = historyCount === 1 && historyFirst
+  ? `We have recorded one price check for this listing, on ${longDay(historyFirst.time)}, at ${formatMoney(historyFirst.price)}. We draw a price-history chart once we have at least two checks.`
+  : "";
+const noHistoryCopy = historyCount === 0
+  ? `We have not recorded a price history for this listing yet. The price above was last checked ${checkedDateLong}.`
+  : "";
+const historyEmptyCopy = historyCount === 1
+  ? singleCheckCopy
+  : historyCount >= 2
+    ? `${historyIntro} ${historyRangeCopy}`
+    : noHistoryCopy;
+const historyCaveat =
+  "Recorded prices are the USD listing price at each check. They do not include shipping, coupons, taxes or the cost of a different variant, and we record them when our sync runs rather than continuously.";
+const currentHistoryLabel = formatMoney(product.price ?? historyLast?.price ?? null);
+const chartAriaLabel = hasPriceChart && historyFirst && historyLast && trackedLow != null && trackedHigh != null
+  ? `Tracked AliExpress price in USD for ${product.shortTitle}: ${historyCount} checks from ${longDay(historyFirst.time)} to ${longDay(historyLast.time)}, ranging from ${formatMoney(trackedLow)} to ${formatMoney(trackedHigh)}${product.price != null ? `, current price ${formatMoney(product.price)}` : ""}.`
+  : "";
 const highlights = [
   product.pitch,
   `${product.category} pick with ${evaluationPct == null ? "an AliExpress marketplace evaluation" : `${evaluationPct}% positive AliExpress evaluation`} and ${orderCount.toLocaleString("en-US")} recent orders.`,
@@ -244,7 +371,7 @@ const breadcrumbSchema = {
               <span data-price-usd={product.price}>{formatMoney(product.price)}</span>.{" "}
             </>
           )}
-          {product.lowestPrice != null && (product.historyDays ?? 0) >= 7 ? (
+          {hasHistory && product.lowestPrice != null ? (
             <>
               Lowest tracked:{" "}
               <span data-price-usd={product.lowestPrice}>{formatMoney(product.lowestPrice)}</span>.{" "}
@@ -292,18 +419,137 @@ const breadcrumbSchema = {
           </div>
           <div>
             <span class="label">Tracked average</span>
-            <strong>{product.averagePrice30 != null ? <span data-price-usd={product.averagePrice30}>{formatMoney(product.averagePrice30)}</span> : "Building history"}</strong>
+            <strong>{hasHistory && product.averagePrice30 != null ? <span data-price-usd={product.averagePrice30}>{formatMoney(product.averagePrice30)}</span> : "Building history"}</strong>
           </div>
           <div>
             <span class="label">Lowest tracked</span>
-            <strong>{product.lowestPrice != null ? <span data-price-usd={product.lowestPrice}>{formatMoney(product.lowestPrice)}</span> : "Building history"}</strong>
+            <strong>{hasHistory && product.lowestPrice != null ? <span data-price-usd={product.lowestPrice}>{formatMoney(product.lowestPrice)}</span> : "Building history"}</strong>
           </div>
           <div>
             <span class="label">History</span>
-            <strong>{(product.historyDays ?? 0)} days / {(product.historyPoints ?? 0)} checks</strong>
+            <strong>{(product.historyDays ?? 0)} days / {(product.historyPoints ?? 0)} {(product.historyPoints ?? 0) === 1 ? "check" : "checks"}</strong>
           </div>
         </div>
         <p class="deal-verdict-note">Verdict uses our tracked AliExpress price history, not the seller&apos;s list price. Final checkout price can change with variant, shipping, coupons, and taxes.</p>
+      </section>
+
+      <section class="price-history" aria-labelledby="price-history-heading">
+        <div class="price-history-head">
+          <div>
+            <h2 id="price-history-heading">Price history</h2>
+            <p class="price-history-sub">AliExpress prices we recorded in USD, not the seller&apos;s list price.</p>
+          </div>
+        </div>
+        <div class="price-history-card">
+          {hasPriceChart ? (
+            <>
+              <div class="price-history-chart" role="img" aria-label={chartAriaLabel}>
+                <div class:list={["ph-yaxis", { "is-flat": trackedLow === trackedHigh }]} aria-hidden="true">
+                  <span>{formatMoney(trackedHigh)}</span>
+                  {trackedLow !== trackedHigh && <span>{formatMoney(trackedLow)}</span>}
+                </div>
+                <div class="ph-main" aria-hidden="true">
+                  <div class="ph-plot-wrap">
+                    <svg class="ph-plot" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                      <path class="ph-area" d={chartAreaPath} />
+                      <path class="ph-line" d={chartLinePath} vector-effect="non-scaling-stroke" />
+                    </svg>
+                    {chartPoints.map((point) => (
+                      <span class="ph-dot" style={`left:${point.x}%;top:${point.y}%`} />
+                    ))}
+                    {lowChartPoint && (
+                      <span class="ph-dot ph-dot-low" style={`left:${lowChartPoint.x}%;top:${lowChartPoint.y}%`} />
+                    )}
+                    {lastChartPoint && (
+                      <span class="ph-dot ph-dot-now" style={`left:${lastChartPoint.x}%;top:${lastChartPoint.y}%`} />
+                    )}
+                  </div>
+                  <div class="ph-xaxis">
+                    <span>{axisStartLabel}</span>
+                    {axisMidLabel && <span>{axisMidLabel}</span>}
+                    <span>{axisEndLabel}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ph-legend">
+                <span><i class="ph-key ph-key-line" aria-hidden="true"></i>Tracked price (USD)</span>
+                <span><i class="ph-key ph-key-low" aria-hidden="true"></i>Lowest {formatMoney(trackedLow)}</span>
+                <span><i class="ph-key ph-key-now" aria-hidden="true"></i>Current {currentHistoryLabel}</span>
+              </div>
+              <div class="price-history-stats">
+                <div>
+                  <span class="label">Lowest recorded</span>
+                  <strong>{formatMoney(trackedLow)}</strong>
+                  {trackedLow === trackedHigh
+                    ? <small>across {historyCount} checks</small>
+                    : lowPoint && <small>on {shortDay(lowPoint.at)}</small>}
+                </div>
+                <div>
+                  <span class="label">Highest recorded</span>
+                  <strong>{formatMoney(trackedHigh)}</strong>
+                  {trackedLow === trackedHigh
+                    ? <small>across {historyCount} checks</small>
+                    : highPoint && <small>on {shortDay(highPoint.at)}</small>}
+                </div>
+                <div>
+                  <span class="label">Current price</span>
+                  <strong>{formatMoney(currentPriceForHistory)}</strong>
+                  {currentLowStat && <small>{currentLowStat}</small>}
+                </div>
+                <div>
+                  <span class="label">Price checks</span>
+                  <strong>{historyCount}</strong>
+                  <small>{historyChecksSub}</small>
+                </div>
+              </div>
+              <p class="price-history-copy">{historyIntro} {historyRangeCopy}</p>
+              {historyCurrentCopy && <p class="price-history-copy">{historyCurrentCopy}</p>}
+              <p class="price-history-caveat">{historyCaveat}</p>
+              <details class="price-history-checks">
+                <summary>View the recorded price checks ({historyCount})</summary>
+                <div class="price-history-table-wrap">
+                  <table>
+                    <caption class="sr-only">Recorded AliExpress price checks for {product.shortTitle} in USD</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Date and time (UTC)</th>
+                        <th scope="col">Price (USD)</th>
+                        <th scope="col">Change</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {history.map((point, index) => {
+                        const previous = index > 0 ? history[index - 1].price : null;
+                        const change = previous != null ? point.price - previous : null;
+                        return (
+                          <tr>
+                            <td>{checkDateTime(point.time)}</td>
+                            <td>{formatMoney(point.price)}</td>
+                            <td class:list={{ "ph-change-down": change != null && change < -0.005 }}>
+                              {change == null
+                                ? "—"
+                                : Math.abs(change) < 0.005
+                                  ? "No change"
+                                  : `${change > 0 ? "+" : "−"}${formatMoney(Math.abs(change))}`}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </>
+          ) : (
+            <>
+              <p class="price-history-copy">{historyEmptyCopy}</p>
+              <p class="price-history-caveat">{historyCaveat}</p>
+            </>
+          )}
+        </div>
+        <p class="price-history-note">
+          We call a price drop verified only when it is at least 3% and $2 below our previous recorded price. Read how our tracked drops compare with seller discounts in our <a href="/articles/aliexpress-discounts-vs-verified-drops/">AliExpress discount study</a>, or browse <a href="/price-drops/">current verified price drops</a>.
+        </p>
       </section>
 
       <section class="offers" aria-labelledby="offers-heading">

@@ -6,6 +6,8 @@ export { isVerifiedDrop, VERIFIED_DROP_MIN_PCT, VERIFIED_DROP_MIN_SAVING };
 
 export type ProductBadge = "lowest" | "good" | "price-cut" | null;
 
+export type PricePoint = [string, number];
+
 export type Product = {
   id: string;
   slug: string;
@@ -32,6 +34,7 @@ export type Product = {
   averagePrice30?: number | null;
   historyPoints?: number;
   historyDays?: number;
+  history?: PricePoint[];
   lastDropAt?: string | null;
   lastDropPct?: number | null;
   previousPrice?: number | null;
@@ -641,12 +644,29 @@ type CatalogRow = {
   averagePrice30?: number | null;
   historyPoints?: number;
   historyDays?: number;
+  history?: (string | number)[][];
   lastDropAt?: string | null;
   lastDropPct?: number | null;
   previousPrice?: number | null;
   category?: string;
   categorySlug?: string;
   featured?: boolean;
+};
+
+const normalizeHistory = (value: unknown): PricePoint[] | undefined => {
+  if (!Array.isArray(value)) return undefined;
+  const byTime = new Map<string, PricePoint>();
+  for (const entry of value) {
+    if (!Array.isArray(entry) || entry.length < 2) continue;
+    const at = String(entry[0] ?? "");
+    const price = Number(entry[1]);
+    if (!at || !Number.isFinite(price) || price <= 0 || Number.isNaN(new Date(at).getTime())) continue;
+    if (!byTime.has(at)) byTime.set(at, [at, price]);
+  }
+  const points = [...byTime.values()].sort(
+    (a, b) => new Date(a[0]).getTime() - new Date(b[0]).getTime(),
+  );
+  return points.length > 0 ? points : undefined;
 };
 
 const liveProducts: Product[] = (Array.isArray(catalogData) ? (catalogData as CatalogRow[]) : [])
@@ -678,6 +698,7 @@ const liveProducts: Product[] = (Array.isArray(catalogData) ? (catalogData as Ca
       averagePrice30: row.averagePrice30 ?? null,
       historyPoints: Number(row.historyPoints ?? 0),
       historyDays: Number(row.historyDays ?? 0),
+      history: normalizeHistory(row.history),
       lastDropAt: row.lastDropAt ?? null,
       lastDropPct: row.lastDropPct ?? null,
       previousPrice: row.previousPrice ?? null,
