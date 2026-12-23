@@ -970,7 +970,7 @@ export const latestGuides: Guide[] = [
     title: "Best Dash Cams Under $100",
     seoTitle: "Best Dash Cams Under $100: 1080p, 2K and 3-Camera Picks",
     slug: "best-dash-cams-under-100",
-    date: "2026-12-21",
+    date: "2026-12-23",
     published: "2026-12-05",
     tag: "Car Tech",
     excerpt:

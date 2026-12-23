@@ -101,6 +101,14 @@ export const guideContent: Record<string, GuideContent> = {
           "Bundled memory cards of unknown brand.",
         ],
       },
+      {
+        title: "If you want CarPlay and Android Auto built in",
+        paragraphs: [
+          "Some drivers are really shopping for a screen upgrade: wireless CarPlay or Android Auto, GPS navigation and dash-cam recording in one windshield unit. Those models sit above this guide's under-$100 budget, so they are not part of the three picks above.",
+          "The [OBDPEAK K9 Max 12.3-inch dash cam with wireless CarPlay and Android Auto](/products/obdpeak-k9-max-123-inch-4k-dash-cam-wireless-carplay-android-auto-gps-navigation-221589/) is the listing we would look at first in that group. Its title describes a 12.3-inch touchscreen with wireless CarPlay, Android Auto, GPS navigation and 4K recording. At our 19 December 2026 check it was $141.59 from a seller rated 98% positive, with 389 orders. That was $19.50 above its own $122.09 tracked low, so it was not a verified drop at that check.",
+          "We have not tested its recording quality or touchscreen, and the specification claims above come from the listing. If a reliable recorder is all you need, the three picks in this guide stay under $100. If you want the CarPlay screen as well, check the K9 Max listing and its tracked price before ordering.",
+        ],
+      },
     ],
     pros: [
       "Clear 1080p footage without paying for resolution you cannot use.",

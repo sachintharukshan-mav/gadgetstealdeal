@@ -6,7 +6,7 @@ import { popularGuides, formatDate, formatMoney, site, type Guide } from "../../
 import { sectionsForGuide, picksForGuide, productById, categorySlugForTag } from "../../data/articles";
 import { guideContent } from "../../data/guide-content";
 import { longformArticles, ARTICLE_CAMPAIGN } from "../../data/longform";
-import { parseLongformMarkdown, groupLongformSections } from "../../lib/longform-markdown";
+import { parseLongformMarkdown, groupLongformSections, renderInlineMarkdown } from "../../lib/longform-markdown";
 
 export const getStaticPaths = () =>
   popularGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
@@ -252,10 +252,14 @@ const faqSchema = faqItems.length
             {content.sections.map((section, index) => (
               <section id={`section-${index + 1}`} class="article-section">
                 <h2>{section.title}</h2>
-                {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                {section.paragraphs.map((paragraph) => (
+                  <p set:html={renderInlineMarkdown(paragraph)}></p>
+                ))}
                 {section.bullets && (
                   <ul>
-                    {section.bullets.map((bullet) => <li>{bullet}</li>)}
+                    {section.bullets.map((bullet) => (
+                      <li set:html={renderInlineMarkdown(bullet)}></li>
+                    ))}
                   </ul>
                 )}
               </section>
