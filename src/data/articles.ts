@@ -49,6 +49,16 @@ const featuredPicks: Record<string, string[]> = {
     "3256812949162105",
     "3256812467078560",
   ],
+  "best-coffee-grinders-under-50": [
+    "3256806462407735",
+    "3256811506325470",
+    "3256811827123547",
+  ],
+  "usb-c-chargers-power-banks": [
+    "3256812800337808",
+    "3256809167868265",
+    "3256810338444975",
+  ],
 };
 
 const categoryByTag: Record<string, string> = {
@@ -68,7 +78,7 @@ const categoryByTag: Record<string, string> = {
   "Car Tech": "car-tech",
   Reading: "e-readers",
   "Air & Climate": "air-climate",
-  Tech: "home-office",
+  Tech: "phone-accessories",
   "How-To": "home-office",
 };
 
@@ -107,7 +117,7 @@ export const sectionsForGuide = (guide: Guide): ArticleSection[] => {
       title: "What actually matters",
       paragraphs: [
         guide.excerpt,
-        `The useful starting point is not the biggest number on the listing. It is whether the product fits the way you will use it: the size of the room, how often you will clean it, and whether replacement parts are easy to find. A ${guide.tag.toLowerCase()} product that is slightly slower but simpler to live with often wins over a cheaper one that adds friction every day.`,
+        `The useful starting point is not the biggest number on the listing. It is whether the product fits the way you will use it: the space it takes up, the parts or accessories you need in the box, and how easy it is to live with day to day. A ${guide.tag.toLowerCase()} product that is slightly slower but simpler to live with often wins over a cheaper one that adds friction every day.`,
       ],
     },
     {

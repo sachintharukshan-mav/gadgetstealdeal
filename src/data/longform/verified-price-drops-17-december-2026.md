@@ -184,6 +184,15 @@ Our first data study looks at the same gap across the whole catalogue: 97.8% of 
 
 Shopping for a gift? Our [holiday gift guide](/gifts/) groups current picks under $50, under $100 and under $250.
 
+Looking for a specific product category? These guides use the same price-history checks:
+
+- [Best dash cams under $100](/articles/best-dash-cams-under-100/)
+- [Best portable power stations under $300](/articles/best-portable-power-stations-under-300/)
+- [Best coffee grinders under $50](/articles/best-coffee-grinders-under-50/)
+- [Best e-readers under $150](/articles/best-e-readers-under-150/)
+- [Best portable projectors under $150](/articles/best-mini-projectors-under-150/)
+- [How to spot a real AliExpress deal](/articles/how-to-spot-a-real-aliexpress-deal/)
+
 ## FAQ
 
 **What counts as a verified price drop?**

@@ -960,18 +960,19 @@ export const latestGuides: Guide[] = [
     date: "2026-12-17",
     tag: "Data Study",
     excerpt:
-      "We compared the list-price discount on 4,112 AliExpress listings with our own tracked price history. The median banner says 52% off. The median verified drop was 8.3%, or $3.87.",
+      "We compared the list-price discount on 4,112 AliExpress listings with our tracked history: 97.8% advertised a discount, but only 13.9% had a verified drop.",
     image: "/fixtures/articles/aliexpress-discounts-vs-verified-drops.jpg",
     author: "Editorial Team",
   },
   {
     title: "Verified AliExpress Price Drops This Week (17 December 2026)",
+    seoTitle: "Verified AliExpress Price Drops: 17 December 2026",
     navTitle: "Verified drops: 17 Dec 2026",
     slug: "verified-price-drops-17-december-2026",
     date: "2026-12-17",
     tag: "Price Drops",
     excerpt:
-      "Nine verified price drops cleared our headline bar this week, including a 70mai 4K dash cam at $54.99 (down 44.1%) and an OUKITEL P800 power station at $239.09 (down 15.5%). Two smaller drops are worth a look too — and every drop is measured against our own recorded price history, not the seller's list price.",
+      "Nine verified AliExpress price drops from our own price history, including a 70mai 4K dash cam at $54.99 and an OUKITEL P800 power station at $239.09.",
     image: "/fixtures/articles/verified-price-drops-17-december-2026.jpg",
     author: "Editorial Team",
   },
@@ -1001,11 +1002,12 @@ export const latestGuides: Guide[] = [
   },
   {
     title: "Best Air Fryers for Small Kitchens",
+    seoTitle: "Best Air Fryer for Small Kitchens: 3 Compact Picks",
     slug: "best-air-fryers-small-kitchens",
     date: "2026-11-28",
     tag: "Air Fryers",
     excerpt:
-      "Measure the counter before you look at capacity. A 5L basket is enough for two people; 8L and above suits families.",
+      "Measure the counter before capacity. We compare the ROUNY 5L, an 8.5QT family option and an 18L oven-style air fryer for small kitchens, with what to skip.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/S70f16a01667d47339d81ebbc011e8adbg.jpg",
     author: "Editorial Team",
@@ -1022,7 +1024,7 @@ export const popularGuides: Guide[] = [
     published: "2026-11-26",
     tag: "Coffee",
     excerpt:
-      "Espresso or capsules? We compare three coffee makers under $100 on price, seller rating and order history, and explain what to skip before you buy.",
+      "Three coffee makers under $100 compared: DENOKIN portable espresso, a wireless travel option and a capsule-compatible HiBREW, on price and seller history.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Sb8248c8d0d3d4b4985a6ba0df594d72bj.jpg",
     author: "Editorial Team",
@@ -1051,11 +1053,12 @@ export const popularGuides: Guide[] = [
   },
   {
     title: "Best Smart Bulbs for Alexa",
+    seoTitle: "Smart Bulbs That Work With Alexa: Wi-Fi, Matter or Zigbee?",
     slug: "smart-bulbs-that-work-everywhere",
     date: "2026-11-30",
     tag: "Smart Home",
     excerpt:
-      "Wi-Fi, Matter or Zigbee? The right bulb depends on the hub you already own, not the number of colours.",
+      "Wi-Fi, Matter or Zigbee? We compare three Alexa-compatible smart bulbs — Yeelight W3, a Tuya colour pick and an Ewelink Matter bulb — on hubs, colour and price.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Sa1c8e29563df4168a2856dbd493f145dL.jpg",
     author: "Editorial Team",
@@ -1075,11 +1078,12 @@ export const popularGuides: Guide[] = [
   },
   {
     title: "Best Mechanical Keyboards Under $80",
+    seoTitle: "Best Mechanical Keyboards Under $80: 3 Picks Compared",
     slug: "mechanical-keyboards-under-80",
     date: "2026-11-27",
     tag: "Home Office",
     excerpt:
-      "Hot-swap sockets and a decent case matter more than an exotic switch name.",
+      "Hot-swap sockets, gasket mounts and a solid case matter more than switch names. We compare three mechanical keyboards under $80 on layout, build and price.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/S22b84400e497480ca7502ed3be67aa9aw.jpg",
     author: "Editorial Team",
@@ -1097,11 +1101,12 @@ export const popularGuides: Guide[] = [
   },
   {
     title: "Best Massage Guns Under $50",
+    seoTitle: "Best Massage Gun Under $50: 3 Picks Compared (2026)",
     slug: "best-massage-guns-under-50",
     date: "2026-11-25",
     tag: "Personal Care",
     excerpt:
-      "Amplitude and stall force matter more than 99 speed settings. The cheap guns that stop under pressure are not a bargain.",
+      "Amplitude and stall force matter more than 99 speed settings. We compare three massage guns under $50 on stroke, noise and battery, plus what to skip.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/S5a405c21c45e48299e80fa82fff25987G.jpeg",
     author: "Editorial Team",
@@ -1114,20 +1119,20 @@ export const popularGuides: Guide[] = [
     published: "2026-11-24",
     tag: "Projectors",
     excerpt:
-      "Native resolution and ANSI brightness matter more than an '8K supported' label. We compare three portable projectors under $150 for dark rooms and travel.",
+      "Compare three portable projectors under $150 on native resolution, ANSI brightness and throw distance, including the Magcubic L018 and HY350Max.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Se3c91ab1866c4f00975d2126e3b1cb46v.jpeg",
     author: "Editorial Team",
   },
   {
     title: "Smart Speakers vs Smart Displays: Which Belongs in Your Kitchen?",
-    seoTitle: "Smart Speaker vs Smart Display: Which Is Better for a Kitchen?",
+    seoTitle: "Smart Speaker vs Smart Display: Which Is Better?",
     slug: "smart-speakers-vs-displays",
     date: "2026-12-21",
     published: "2026-11-16",
     tag: "Smart Home",
     excerpt:
-      "A screen helps with recipes and video calls; a speaker is smaller and usually cheaper. How to choose for your kitchen, and when a display is not worth it.",
+      "For most kitchens a smart speaker wins: smaller, cheaper and no screen to clean. A smart display is worth it only if you will use recipes, calls or cameras.",
     image: "/fixtures/articles/bose.jpg",
     author: "Editorial Team",
   },
@@ -1139,7 +1144,7 @@ export const popularGuides: Guide[] = [
     published: "2026-11-08",
     tag: "Reading",
     excerpt:
-      "A front light and a good screen matter more than a larger storage number. We compare the pocket e-readers actually selling under $150 on screen, size and price.",
+      "We compare three pocket e-readers under $150 — the XTEINK X4 Classic, XTEINK X3 and XTEINK X4 — on screen size, thickness, storage and tracked price.",
     image: "/fixtures/articles/survival.jpg",
     author: "Editorial Team",
   },
@@ -1151,7 +1156,7 @@ export const popularGuides: Guide[] = [
     published: "2026-11-04",
     tag: "How-To",
     excerpt:
-      "Check the tracked price, positive evaluation rate and shipping cost before the discount. We use our own price data to show which signals actually matter.",
+      "A 50% off banner is not proof. Check the tracked price, seller evaluation, recent orders, shipping and coupon terms before you buy on AliExpress.",
     image: "/fixtures/articles/bose.jpg",
     author: "Editorial Team",
   },
@@ -1184,10 +1189,12 @@ export const popularGuides: Guide[] = [
   },
   {
     title: "USB-C Chargers and Power Banks Worth Buying",
+    seoTitle: "USB-C Chargers and Power Banks Worth Buying",
     slug: "usb-c-chargers-power-banks",
     date: "2026-10-12",
     tag: "Tech",
-    excerpt: "Look for USB-PD, a real wattage rating and a brand that will honor a warranty.",
+    excerpt:
+      "Look for USB-PD, a real wattage rating and a brand that will honor a warranty. We compare a 240W GaN charger, a 67W travel charger and a 25,000mAh power bank.",
     image: "/fixtures/articles/webcam.jpg",
     author: "Editorial Team",
   },
@@ -1211,10 +1218,12 @@ export const popularGuides: Guide[] = [
   },
   {
     title: "Best Coffee Grinders Under $50",
+    seoTitle: "Best Coffee Grinder Under $50: Burr Picks Compared",
     slug: "best-coffee-grinders-under-50",
     date: "2026-08-30",
     tag: "Coffee",
-    excerpt: "A burr grinder is worth the counter space; a blade grinder is not a grinder.",
+    excerpt:
+      "A burr grinder beats a blade chopper for even grounds. We compare the Wancle electric burr mill, Havmore portable grinder and a compact 2-in-1 under $50.",
     image: "/fixtures/articles/bose.jpg",
     author: "Editorial Team",
   },

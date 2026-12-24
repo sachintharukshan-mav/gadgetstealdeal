@@ -154,6 +154,17 @@ Our verified drops are on [/price-drops/](/price-drops/), updated with each sync
 - The bucket pattern is a correlation in one snapshot, not a causal claim about seller behavior. We will re-run the study monthly and publish the next edition with a longer history.
 - If a number looks wrong, tell us through the [contact page](/contact/). We will recheck the snapshot and update the page.
 
+## Put these checks to work
+
+The same tracked-price checks apply when you are comparing a specific category:
+
+- [Best coffee makers under $100](/articles/coffee-makers-under-100/) and [best coffee grinders under $50](/articles/best-coffee-grinders-under-50/)
+- [Best portable projectors under $150](/articles/best-mini-projectors-under-150/)
+- [Best e-readers under $150](/articles/best-e-readers-under-150/)
+- [Best dash cams under $100](/articles/best-dash-cams-under-100/)
+- [How to spot a real AliExpress deal](/articles/how-to-spot-a-real-aliexpress-deal/)
+- Browse current [verified price drops](/price-drops/) or the [coffee makers](/categories/coffee-makers/) and [car tech](/categories/car-tech/) hubs.
+
 ## Citation and disclosure
 
 **Cite this study:** DealProven, "97.8% of the AliExpress Listings We Track Advertise a Discount. Only 13.9% Had a Verified Price Drop." (17 December 2026). [https://dealproven.com/articles/aliexpress-discounts-vs-verified-drops/](https://dealproven.com/articles/aliexpress-discounts-vs-verified-drops/)
