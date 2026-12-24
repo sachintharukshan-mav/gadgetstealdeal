@@ -41,6 +41,9 @@ export type Product = {
   category: string;
   categorySlug: string;
   featured?: boolean;
+  /** Included in the curated index, sitemap and public listings. */
+  indexable?: boolean;
+  lastPriceChangeAt?: string | null;
 };
 
 export type Category = {
@@ -651,6 +654,8 @@ type CatalogRow = {
   category?: string;
   categorySlug?: string;
   featured?: boolean;
+  indexable?: boolean;
+  lastPriceChangeAt?: string | null;
 };
 
 const normalizeHistory = (value: unknown): PricePoint[] | undefined => {
@@ -705,6 +710,8 @@ const liveProducts: Product[] = (Array.isArray(catalogData) ? (catalogData as Ca
       category: String(row.category || "Home Gadgets"),
       categorySlug: String(row.categorySlug || "home"),
       featured: Boolean(row.featured),
+      indexable: row.indexable !== false,
+      lastPriceChangeAt: row.lastPriceChangeAt ?? null,
     };
     // Also sanitize older D1 rows until the next sync clears their micro-drops.
     if (!isVerifiedDrop(product)) {
@@ -727,6 +734,7 @@ if (
 }
 
 export const products: Product[] = liveProducts.length ? liveProducts : fixtureProducts;
+export const curatedProducts: Product[] = products.filter((product) => product.indexable !== false);
 const preferredHeroCategories = new Set([
   "coffee-makers",
   "air-fryers",
@@ -734,7 +742,8 @@ const preferredHeroCategories = new Set([
   "kitchen-appliances",
   "air-climate",
 ]);
-const heroPool = liveProducts.filter(
+const heroPoolSource = curatedProducts.length ? curatedProducts : liveProducts;
+const heroPool = heroPoolSource.filter(
   (product) =>
     preferredHeroCategories.has(product.categorySlug) &&
     product.image &&
@@ -746,7 +755,7 @@ const heroScore = (product: Product) => {
   return dealScore(product) * tierWeight;
 };
 export const heroProduct: Product = liveProducts.length
-  ? [...(heroPool.length ? heroPool : liveProducts)].sort((a, b) => heroScore(b) - heroScore(a))[0]
+  ? [...(heroPool.length ? heroPool : heroPoolSource)].sort((a, b) => heroScore(b) - heroScore(a))[0]
   : fixtureHeroProduct;
 export const allProducts: Product[] = liveProducts.length
   ? liveProducts
@@ -777,7 +786,7 @@ if (liveProducts.length) {
     return age >= 0 && age <= 7 * 86_400_000;
   }).length;
   for (const category of homeCategories) {
-    const matches = liveProducts.filter((product) => product.categorySlug === category.slug);
+    const matches = curatedProducts.filter((product) => product.categorySlug === category.slug);
     category.count = matches.length;
     if (matches.length > 0) category.image = matches[0].image;
   }
@@ -842,7 +851,7 @@ function dealScore(product: Product) {
   );
 };
 
-const sortedByOrders = [...products].sort(byOrders);
+const sortedByOrders = [...curatedProducts].sort(byOrders);
 
 export const hotProducts = diversify(sortedByOrders, 8, 1);
 
@@ -869,7 +878,7 @@ export const homepageTopPicks = diversify(
 
 export const bestSellers = sortedByOrders.slice(0, 100);
 
-export const priceDrops = [...products]
+export const priceDrops = [...curatedProducts]
   .filter((product) => {
     if (!product.lastDropAt || !isVerifiedDrop(product)) return false;
     const age = Date.now() - new Date(product.lastDropAt).getTime();
@@ -924,7 +933,7 @@ const fixtureTrendingDeals = [
 ];
 
 export const trendingDeals = liveProducts.length
-  ? [...products]
+  ? [...curatedProducts]
       .filter((item) => item.price != null && (isVerifiedDrop(item) || item.discount > 0))
       .sort((a, b) => {
         const aDrop = isVerifiedDrop(a) ? Number(a.lastDropPct ?? 0) : 0;
@@ -1357,7 +1366,7 @@ const brandPatterns: Record<string, RegExp[]> = Object.fromEntries(
 export const productsForBrand = (slug: string): Product[] => {
   const patterns = brandPatterns[slug];
   if (!patterns) return [];
-  return allProducts.filter((product) => patterns.some((pattern) => pattern.test(product.title)));
+  return curatedProducts.filter((product) => patterns.some((pattern) => pattern.test(product.title)));
 };
 
 for (const brand of brands) brand.count = productsForBrand(brand.slug).length;

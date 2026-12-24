@@ -116,6 +116,17 @@ npm run deploy
 
 Static pages and images bypass Functions, so they do not consume the 100k Workers requests/day free allowance.
 
+### Catalogue curation
+
+`src/data/curated-products.json` is the single indexable allowlist (currently under 300 product IDs). The pipeline uses it everywhere:
+
+- `scripts/export-catalog.mjs` and `scripts/fetch-catalog.mjs` add an `indexable` flag to each product row by ID.
+- `src/pages/products/[slug].astro` renders non-curated products with `noindex, follow`; `astro.config.mjs` keeps only curated product URLs in the sitemap and uses price-change dates for `lastmod`.
+- Home, category, product-list, price-drop, special-offer, best-seller, brand and gift listings all read `curatedProducts` so non-indexable pages have no internal links.
+- `scripts/sync-aliexpress.mjs` refreshes the allowlisted IDs through `aliexpress.affiliate.productdetail.get` (20 IDs per request, 1.2s spacing) on every sync run, even when keyword discovery misses them.
+
+The list combines active GSC-showing products, editorial picks and links, and the top seven products per category ranked by drop signal, price history, orders and evaluation. Update it by ID; slugs are refreshed from the exported catalogue.
+
 ## AliExpress sync
 
 Create an app on the AliExpress Open Platform (Affiliate API) and copy:

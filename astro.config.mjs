@@ -18,13 +18,35 @@ for (const match of siteSource.matchAll(
 
 // Product and category last check dates (src/data/catalog.json).
 const catalog = JSON.parse(readFileSync(resolve(root, 'src/data/catalog.json'), 'utf8'));
+const curatedSource = JSON.parse(
+  readFileSync(resolve(root, 'src/data/curated-products.json'), 'utf8'),
+);
+const curatedProducts = Array.isArray(curatedSource) ? curatedSource : curatedSource.products;
+if (!Array.isArray(curatedProducts) || curatedProducts.length === 0) {
+  throw new Error('src/data/curated-products.json must contain a non-empty products array.');
+}
+const curatedIds = new Set(curatedProducts.map((item) => String(item.id)));
+const curatedSlugs = new Set(
+  catalog
+    .filter((product) => curatedIds.has(String(product.id)))
+    .map((product) => String(product.slug)),
+);
+const materialDate = (product) =>
+  typeof product.lastPriceChangeAt === 'string' && /^\d{4}-\d{2}-\d{2}/.test(product.lastPriceChangeAt)
+    ? product.lastPriceChangeAt.slice(0, 10)
+    : typeof product.firstSeenAt === 'string' && /^\d{4}-\d{2}-\d{2}/.test(product.firstSeenAt)
+      ? product.firstSeenAt.slice(0, 10)
+      : typeof product.checkedAt === 'string'
+        ? product.checkedAt.slice(0, 10)
+        : '';
 const productLastmod = new Map();
 const categoryLastmod = new Map();
 let latestCatalogDate = '';
 for (const product of catalog) {
-  const date = typeof product.checkedAt === 'string' ? product.checkedAt.slice(0, 10) : '';
+  if (!curatedSlugs.has(String(product.slug))) continue;
+  const date = materialDate(product);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
-  if (product.slug) productLastmod.set(product.slug, date);
+  if (product.slug) productLastmod.set(String(product.slug), date);
   if (product.categorySlug) {
     const previous = categoryLastmod.get(product.categorySlug);
     if (!previous || date > previous) categoryLastmod.set(product.categorySlug, date);
@@ -70,7 +92,10 @@ export default defineConfig({
           return false;
         }
         if (path.split("/").includes("page")) return false;
-        return !path.endsWith("/404");
+        if (path.endsWith("/404")) return false;
+        const product = path.match(/^\/products\/([^/]+)$/);
+        if (product) return curatedSlugs.has(decodeURIComponent(product[1]));
+        return true;
       },
       serialize: (item) => {
         const url =

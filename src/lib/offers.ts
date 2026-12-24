@@ -1,6 +1,6 @@
-import { allProducts } from "../data/site";
+import { curatedProducts } from "../data/site";
 
-export const offers = allProducts.filter((product) => product.discount >= 30);
+export const offers = curatedProducts.filter((product) => product.discount >= 30);
 export const OFFERS_PER_PAGE = 12;
 export const totalOfferPages = Math.max(1, Math.ceil(offers.length / OFFERS_PER_PAGE));
 

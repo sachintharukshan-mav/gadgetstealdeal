@@ -1,4 +1,4 @@
-import { products, type Guide, type Product } from "./site";
+import { products, curatedProducts, type Guide, type Product } from "./site";
 
 export type ArticleSection = {
   id: string;
@@ -89,7 +89,7 @@ export const picksForGuide = (guide: Guide): Product[] => {
   }
 
   const categorySlug = categoryByTag[guide.tag] ?? "home-office";
-  return products
+  return curatedProducts
     .filter((product) => product.categorySlug === categorySlug && product.price != null)
     .sort((a, b) => orderCount(b) - orderCount(a) || b.rating - a.rating)
     .slice(0, 3);

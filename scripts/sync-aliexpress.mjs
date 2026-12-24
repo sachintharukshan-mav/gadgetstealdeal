@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { computePriceSignals } from "./lib/price-metrics.mjs";
 import { selectDiscoveredButExcludedIds, selectProductsToWrite, selectStaleProductIds, shouldFullSync } from "./lib/sync-plan.mjs";
+import { loadCuratedProducts } from "./lib/curation.mjs";
 
 if (typeof process.loadEnvFile === "function") {
   try {
@@ -27,7 +28,10 @@ const DRY = args.includes("--dry") || args.includes("--api-only");
 const AUDIT = args.includes("--audit");
 const PROBE = argValue("probe", "");
 const FROM_CATALOG = args.includes("--from-catalog");
+const CURATED_ONLY = args.includes("--curated-only");
 const MERGE = args.includes("--merge");
+const CURATED_BATCH_SIZE = 20;
+const CURATED_REQUEST_INTERVAL_MS = 1200;
 const CATEGORY_CAPS = { "car-tech": 400, default: 250 };
 const PAGES = Math.max(1, Math.min(10, Number(argValue("pages", "3")) || 3));
 const ONLY_COLLECTION = argValue("collection", "");
@@ -747,6 +751,50 @@ const queryProducts = async () => {
   return [...byId.values()];
 };
 
+const fetchCuratedProducts = async (entries) => {
+  const byId = new Map(entries.map((entry) => [String(entry.id), entry]));
+  const ids = [...byId.keys()];
+  const items = [];
+  if (ids.length > 0) await sleep(CURATED_REQUEST_INTERVAL_MS);
+  for (let i = 0; i < ids.length; i += CURATED_BATCH_SIZE) {
+    const batch = ids.slice(i, i + CURATED_BATCH_SIZE);
+    let batchItems = [];
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      try {
+        const result = await call("aliexpress.affiliate.productdetail.get", {
+          product_ids: batch.join(","),
+          tracking_id: TRACKING_ID,
+          target_currency: "USD",
+          target_language: "EN",
+          ship_to_country: "US",
+        });
+        const rawProducts = result?.products?.product;
+        batchItems = Array.isArray(rawProducts) ? rawProducts : rawProducts ? [rawProducts] : [];
+        break;
+      } catch (error) {
+        console.warn(
+          `Curated batch ${i + 1}-${i + batch.length} attempt ${attempt} failed: ${String(error.message || error)}`,
+        );
+        if (attempt === 4) break;
+        await sleep(2000 * attempt);
+      }
+    }
+    for (const item of batchItems) {
+      if (!item || !item.product_id) continue;
+      const entry = byId.get(String(item.product_id));
+      if (!entry) continue;
+      const collection = collections.find((entryItem) => entryItem.slug === entry.category);
+      if (!collection) continue;
+      items.push({ ...item, _collection: collection });
+    }
+    console.log(
+      `Curated refresh ${Math.min(i + batch.length, ids.length)}/${ids.length}: ${batchItems.length} returned`,
+    );
+    if (i + CURATED_BATCH_SIZE < ids.length) await sleep(CURATED_REQUEST_INTERVAL_MS);
+  }
+  return items;
+};
+
 const toProduct = (item) => {
   const title = String(item.product_title || "").replace(/\s+/g, " ").trim();
   const id = String(item.product_id);
@@ -1044,13 +1092,48 @@ const main = async () => {
     return;
   }
 
+  if (CURATED_ONLY) {
+    const curatedEntries = await loadCuratedProducts();
+    const curatedItems = await fetchCuratedProducts(curatedEntries);
+    const mappedCurated = curatedItems.map(toProduct).filter((item) => item && item.title && item.image);
+    const mappedIds = new Set(mappedCurated.map((item) => String(item.id)));
+    const missing = curatedEntries.filter((entry) => !mappedIds.has(String(entry.id)));
+    console.log(
+      `Curated-only probe: ${mappedCurated.length}/${curatedEntries.length} curated products mapped; ${missing.length} missing or filtered.`,
+    );
+    if (missing.length > 0) {
+      console.log("Missing curated ids:", missing.slice(0, 20).map((entry) => `${entry.id}:${entry.category}`).join(", "));
+    }
+    return;
+  }
   console.log("Querying AliExpress Affiliate API…");
   const raw = await queryProducts();
+  const curatedEntries = await loadCuratedProducts().catch((error) => {
+    console.warn("Curated allowlist could not be loaded:", String(error.message || error));
+    return [];
+  });
+  const curatedIds = new Set(curatedEntries.map((entry) => String(entry.id)));
+  const curatedItems = curatedEntries.length ? await fetchCuratedProducts(curatedEntries) : [];
+  for (const item of curatedItems) {
+    const id = String(item.product_id);
+    if (!id) continue;
+    const existingIndex = raw.findIndex((entry) => String(entry.product_id) === id);
+    if (existingIndex >= 0) raw[existingIndex] = item;
+    else raw.push(item);
+  }
   const mapped = raw.map(toProduct).filter((item) => item && item.title && item.image);
+  const curatedMappedById = new Map();
+  for (const item of mapped) {
+    const id = String(item.id);
+    if (curatedIds.has(id) && !curatedMappedById.has(id)) curatedMappedById.set(id, item);
+  }
+  const curatedMapped = [...curatedMappedById.values()];
   const discoveredCatalog = dedupeCatalog(mapped);
-  // Retirement uses fresh API evidence only, never products retained by --merge
-  // or removed by display caps. Recently seen products are always protected.
+  // A curated product that is currently live proves discovery even if caps or
+  // dedupe remove it from the public catalog; it is restored below.
   const discoveredIds = new Set(discoveredCatalog.map((item) => String(item.id)));
+  for (const item of curatedMapped) discoveredIds.add(String(item.id));
+  console.log(`Curated allowlist: ${curatedIds.size} ids, ${curatedMapped.length} live and mapped.`);
   let catalog = discoveredCatalog;
   if (MERGE) {
     try {
@@ -1067,6 +1150,12 @@ const main = async () => {
   }
   catalog = applyCategoryCaps(catalog);
   catalog = catalog.filter(isCatalogItemValid);
+  const publishedBeforeCurated = new Set(catalog.map((item) => String(item.id)));
+  const missingCurated = curatedMapped.filter((item) => !publishedBeforeCurated.has(String(item.id)));
+  if (missingCurated.length > 0) {
+    catalog = [...catalog, ...missingCurated];
+    console.log(`Restored ${missingCurated.length} curated products dropped by caps, dedupe or filters.`);
+  }
   const publishedIds = new Set(catalog.map((item) => String(item.id)));
 
   const now = new Date().toISOString();

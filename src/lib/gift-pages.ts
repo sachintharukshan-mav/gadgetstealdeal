@@ -1,4 +1,4 @@
-import { products, type Product } from "../data/site";
+import { curatedProducts, type Product } from "../data/site";
 import { selectGiftProducts } from "./gift-selection";
 
 export const GIFT_CAMPAIGN = "holiday-2026";
@@ -162,7 +162,7 @@ export const getGiftBandPage = (slug: string) => {
   if (!band) return null;
   return {
     ...band,
-    items: selectGiftProducts(products, {
+    items: selectGiftProducts(curatedProducts, {
       minPrice: band.minPrice,
       maxPrice: band.maxPrice,
       limit: 12,
@@ -174,7 +174,7 @@ export const getGiftBandPage = (slug: string) => {
 export const getGiftHubCollections = (): GiftCollection[] => {
   const usedIds = new Set<string>();
   return Object.values(GIFT_BANDS).map((band) => {
-    const items = selectGiftProducts(products, {
+    const items = selectGiftProducts(curatedProducts, {
       minPrice: band.minPrice,
       maxPrice: band.maxPrice,
       limit: 8,

@@ -1,5 +1,6 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { catalogSafetyError } from "./lib/catalog-guard.mjs";
+import { applyCuration, curatedIdSet, loadCuratedProducts } from "./lib/curation.mjs";
 
 const output = "src/data/catalog.json";
 const readExisting = async () => {
@@ -38,11 +39,12 @@ if (!response.ok) {
   console.error(`Could not fetch catalog snapshot: HTTP ${response.status}`);
   process.exit(1);
 }
-const data = await response.json();
+const curatedIds = curatedIdSet(await loadCuratedProducts());
+const data = applyCuration(await response.json(), curatedIds);
 const error = catalogSafetyError(data, existing?.length ?? 0);
 if (error) {
   console.error(error);
   process.exit(1);
 }
 await writeAtomically(data);
-console.log(`Wrote ${data.length} products to ${output}`);
+console.log(`Wrote ${data.length} products to ${output} (${data.filter((item) => item.indexable).length} curated indexable)`);

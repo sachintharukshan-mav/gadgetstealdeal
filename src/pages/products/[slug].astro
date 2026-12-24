@@ -2,17 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import Icon from "../../components/Icon.astro";
-import {
-  allProducts,
-  brandsForProduct,
-  products,
-  formatMoney,
-  formatDate,
-  popularGuides,
-  productSeoTitle,
-  site,
-  type Product,
-} from "../../data/site";
+import { allProducts, brandsForProduct, curatedProducts, products, formatMoney, formatDate, popularGuides, productSeoTitle, site, type Product } from "../../data/site";
 import { categoryContent } from "../../data/category-content";
 import { imageSrcSet, imageVariant } from "../../lib/images";
 
@@ -31,9 +21,9 @@ const mainImage = imageVariant(product.image, 960);
 const mainImageSrcSet = imageSrcSet(product.image, [640, 960]);
 const categoryHref = `/categories/${product.categorySlug}`;
 const related = [
-  ...products.filter((item) => item.categorySlug === product.categorySlug && item.id !== product.id),
-  ...products.filter((item) => item.categorySlug !== product.categorySlug && item.id !== product.id),
-].slice(0, 4);
+  ...curatedProducts.filter((item) => item.categorySlug === product.categorySlug && item.id !== product.id),
+  ...curatedProducts.filter((item) => item.categorySlug !== product.categorySlug && item.id !== product.id),
+].filter((item) => item.indexable !== false && item.id !== product.id).slice(0, 4);
 const matchedBrands = brandsForProduct(product);
 const categoryGuides = (categoryContent[product.categorySlug]?.guideSlugs ?? []).flatMap(
   (slug) => {
@@ -263,7 +253,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<BaseLayout title={seoTitle} description={metaDescription} image={product.image}>
+<BaseLayout title={seoTitle} description={metaDescription} image={product.image} noindex={product.indexable === false}>
   <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 

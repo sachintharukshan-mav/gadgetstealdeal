@@ -1,6 +1,7 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { shortDate } from "./lib/price-metrics.mjs";
 import { catalogSafetyError } from "./lib/catalog-guard.mjs";
+import { applyCuration, curatedIdSet, loadCuratedProducts } from "./lib/curation.mjs";
 
 if (typeof process.loadEnvFile === "function") {
   try {
@@ -76,44 +77,49 @@ const parseImages = (value) => {
   }
 };
 
-const catalog = rows.map((row) => {
-  const images = parseImages(row.images_json);
-  const checkedAt = row.last_checked_at || row.synced_at;
-  return {
-    id: String(row.id),
-    slug: String(row.slug),
-    title: String(row.title),
-    shortTitle: String(row.short_title || row.title),
-    summary: String(row.summary || ""),
-    category: categoryNames.get(String(row.category_slug)) || String(row.category_slug || "Home Gadgets"),
-    categorySlug: String(row.category_slug || ""),
-    image: String(row.main_image_url || images[0] || ""),
-    images,
-    price: row.price == null ? null : Number(row.price),
-    listPrice: row.original_price == null ? null : Number(row.original_price),
-    discount: Number(row.discount || 0),
-    rating: Number(row.rating || 0),
-    reviewCount: Number(row.recent_orders || row.rating_count || 0),
-    recentOrders: Number(row.recent_orders || 0),
-    sellerRating: row.seller_rating == null ? null : Number(row.seller_rating),
-    affiliateUrl: String(row.affiliate_url || ""),
-    aliExpressUrl: String(row.ali_express_url || ""),
-    checkedLabel: shortDate(checkedAt),
-    checkedAt,
-    firstSeenAt: firstSeenById.get(String(row.id)) || checkedAt,
-    badge: row.badge || null,
-    droppedLabel: row.dropped_label || null,
-    lowestPrice: row.lowest_price == null ? null : Number(row.lowest_price),
-    lowestPrice30: row.lowest_price_30 == null ? null : Number(row.lowest_price_30),
-    averagePrice30: row.average_price_30 == null ? null : Number(row.average_price_30),
-    historyPoints: Number(row.history_points || 0),
-    historyDays: Number(row.history_days || 0),
-    lastDropAt: row.last_drop_at || null,
-    lastDropPct: row.last_drop_pct == null ? null : Number(row.last_drop_pct),
-    previousPrice: row.last_drop_from_price == null ? null : Number(row.last_drop_from_price),
-    history: historyById.get(String(row.id)) ?? [],
-  };
-});
+const curatedIds = curatedIdSet(await loadCuratedProducts());
+const catalog = applyCuration(
+  rows.map((row) => {
+    const images = parseImages(row.images_json);
+    const checkedAt = row.last_checked_at || row.synced_at;
+    return {
+      id: String(row.id),
+      slug: String(row.slug),
+      title: String(row.title),
+      shortTitle: String(row.short_title || row.title),
+      summary: String(row.summary || ""),
+      category: categoryNames.get(String(row.category_slug)) || String(row.category_slug || "Home Gadgets"),
+      categorySlug: String(row.category_slug || ""),
+      image: String(row.main_image_url || images[0] || ""),
+      images,
+      price: row.price == null ? null : Number(row.price),
+      listPrice: row.original_price == null ? null : Number(row.original_price),
+      discount: Number(row.discount || 0),
+      rating: Number(row.rating || 0),
+      reviewCount: Number(row.recent_orders || row.rating_count || 0),
+      recentOrders: Number(row.recent_orders || 0),
+      sellerRating: row.seller_rating == null ? null : Number(row.seller_rating),
+      affiliateUrl: String(row.affiliate_url || ""),
+      aliExpressUrl: String(row.ali_express_url || ""),
+      checkedLabel: shortDate(checkedAt),
+      checkedAt,
+      firstSeenAt: firstSeenById.get(String(row.id)) || checkedAt,
+      badge: row.badge || null,
+      droppedLabel: row.dropped_label || null,
+      lowestPrice: row.lowest_price == null ? null : Number(row.lowest_price),
+      lowestPrice30: row.lowest_price_30 == null ? null : Number(row.lowest_price_30),
+      averagePrice30: row.average_price_30 == null ? null : Number(row.average_price_30),
+      historyPoints: Number(row.history_points || 0),
+      historyDays: Number(row.history_days || 0),
+      lastDropAt: row.last_drop_at || null,
+      lastDropPct: row.last_drop_pct == null ? null : Number(row.last_drop_pct),
+      previousPrice: row.last_drop_from_price == null ? null : Number(row.last_drop_from_price),
+      lastPriceChangeAt: row.last_price_change_at || null,
+      history: historyById.get(String(row.id)) ?? [],
+    };
+  }),
+  curatedIds,
+);
 
 let previousCount = 0;
 try {
@@ -133,4 +139,4 @@ const output = "src/data/catalog.json";
 const temporary = `${output}.tmp`;
 await writeFile(temporary, JSON.stringify(catalog, null, 2), "utf8");
 await rename(temporary, output);
-console.log(`Exported ${catalog.length} active products to ${output} with ${historyRows.length} recorded price checks.`);
+console.log(`Exported ${catalog.length} active products to ${output} (${catalog.filter((item) => item.indexable).length} curated indexable) with ${historyRows.length} recorded price checks.`);

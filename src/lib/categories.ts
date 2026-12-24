@@ -1,4 +1,4 @@
-import { homeCategories, products, type Category, type Product } from "../data/site";
+import { curatedProducts, homeCategories, type Category, type Product } from "../data/site";
 
 export const PER_PAGE = 24;
 
@@ -6,16 +6,16 @@ export const categoryBySlug = (slug: string): Category | undefined =>
   homeCategories.find((category) => category.slug === slug);
 
 export const totalPagesFor = (category: Category) =>
-  Math.max(1, Math.ceil(category.count / PER_PAGE));
+  Math.max(1, Math.ceil(curatedProducts.filter((product) => product.categorySlug === category.slug).length / PER_PAGE));
 
 export const productsForCategory = (category: Category, page: number): Product[] => {
-  const matches = products.filter((product) => product.categorySlug === category.slug);
+  const matches = curatedProducts.filter((product) => product.categorySlug === category.slug);
   const start = Math.max(0, page - 1) * PER_PAGE;
   return matches.slice(start, start + PER_PAGE);
 };
 
 export const allProductsForCategory = (category: Category): Product[] =>
-  products.filter((product) => product.categorySlug === category.slug);
+  curatedProducts.filter((product) => product.categorySlug === category.slug);
 
 export const categoryStaticPaths = homeCategories.map((category) => ({
   params: { slug: category.slug },
