@@ -33,7 +33,7 @@ Page indexing (24 December export, before pruning):
 - Manual Actions: **No issues detected** (checked 24 December)
 - Security Issues: **No issues detected** (checked 24 December)
 - Product snippets: **16 valid, 0 invalid**; requested improvements: missing `availability`, `aggregateRating`, `review` on 16 items. `availability`/`itemCondition` were added to the Offer schema on 24 December; aggregateRating and review remain intentionally absent because we do not collect/fabricate ratings or reviews.
-- Bing: `site:dealproven.com` returned **0 results** on 24 December; IndexNow key file is live (200) and deploy submitted the 361-URL sitemap successfully (HTTP 200). Bing Webmaster Tools must still be verified with the Microsoft account; import from GSC if available and submit `https://dealproven.com/sitemap-index.xml`.
+- Bing: `site:dealproven.com` returned **0 results** on 24 December; IndexNow key file is live (200) and deploy submitted the 361-URL sitemap successfully (HTTP 200). Bing Webmaster Tools is verified and dealproven.com is in the account; see the 25 December Bing audit below.
 
 ## 25 December indexing audit
 
@@ -45,6 +45,15 @@ GSC Page indexing still shows the pre-curation export ("Last update 12/21/26"; s
 - Discovered (2,983) / Crawled-not-indexed (806): old product URLs; the 3,850 uncurated products are now noindex and the sitemap is 368 URLs. Google must recrawl before the report clears; no action beyond waiting and day-7 re-check.
 - Fixed 25 December: the 17 December roundup linked to a removed ONN TVR3 product page (404) in the copy and pick card; link removed. Category page size raised 24 → 30 so CarTech's 26 curated products all appear on the indexable category page (two CarPlay adapters were linked only from a noindex `/page/2/`). Internal links from indexable pages now resolve (only the Cloudflare email-protection artifact remains).
 - Requested indexing in GSC for `/data/`, `/gifts/under-50/`, `/gifts/under-100/`, `/gifts/under-250/` (new or discovered-not-indexed). `/gifts/`, `/`, `/authors/editorial-team/`, `/articles/best-massage-guns-under-50/` and `/categories/air-climate/` inspected as indexed; a sampled curated product was still unknown to Google, so the new sitemap needs Google to re-read it.
+
+## 25 December Bing audit and fixes
+
+- Bing Webmaster Tools has dealproven.com verified. Bing reports 0 clicks/impressions (17–22 Dec) and Site Explorer showed no indexed URLs. Bingbot fetch tests return 200; robots.txt has 0 errors; Block URLs is empty.
+- URL Inspection reported `/` and `/articles/best-massage-guns-under-50/` as "Discovered but not crawled" since 17 Dec, and a sampled product as "Not discovered". Live URL tests returned "URL can be indexed by Bing". Cloudflare analytics shows Bingbot is actually fetching: 62 requests 17–24 Dec, including `/`, the massage-gun guide, the sampled product and both sitemaps on 24 Dec UTC, all 200 (CSS/fonts also fetched). BWT's index status lags; no access block.
+- The Live URL test flagged 11 images without alt text on the homepage. Added descriptive alt text across home, guides, categories, article and product galleries. All 4,267 built pages now have non-empty alt on every `<img>`; Bing's re-test reports "No SEO/GEO issues found" on home, guide and product pages.
+- Sitemap: Bing had `sitemap-index.xml` from 17 Dec, last crawled 23 Dec, "Success", 4.2K URLs (old sitemap). On 25 Dec (BWT shows 24 Dec PT) both `sitemap-index.xml` and `sitemap-0.xml` were submitted; sitemap-0 is "Processing" and the BWT counts still show the old 4.2K until it re-reads. IndexNow history shows 65.3K submissions since 17 Dec from the old 4,296-URL sitemap; since curation each deploy submits 368 URLs (latest deploy: 368 → HTTP 200).
+- URL Submission: submitted 100 updated URLs (all 75 non-product pages + 25 curated products) on 25 Dec; BWT daily quota is 100 and is now 0 until reset. Request indexing is blocked by the same quota; submit the remaining 268 product URLs when quota resets. Site Scan quota is 0 pages so it was not run.
+- Recheck Bing URL Inspection, Sitemaps and Site Explorer in 3–7 days.
 
 ## Weekly checks
 
