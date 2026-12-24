@@ -1,4 +1,4 @@
-import { isLikelyBot } from "../_bots.mjs";
+import { isLikelyAutomatedClick } from "../_bots.mjs";
 
 interface Env {
   DB?: D1Database;
@@ -31,8 +31,8 @@ const safeRedirect = (value: string) => {
 };
 
 export const onRequestGet = async (context: { params: { id?: string }; env: Env; request: Request; waitUntil: (p: Promise<unknown>) => void }) => {
-  // Never send crawlers to AliExpress or count their requests as clicks.
-  if (isLikelyBot(context.request)) {
+  // Never send click bots to AliExpress or count their requests as clicks.
+  if (isLikelyAutomatedClick(context.request)) {
     return new Response("Not found", {
       status: 404,
       headers: {

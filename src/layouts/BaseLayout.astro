@@ -64,8 +64,26 @@ const website = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0f1f3d" />
+    <script is:inline>
+      // Affiliate redirects require evidence that a real page was rendered.
+      // Set a first-party visit cookie once per browser; plain HTTP bots that
+      // hit /go/ directly do not execute this script.
+      try {
+        if (!/(?:^|;\s*)dp_visit=[A-Za-z0-9_-]{16,80}(?:;|$)/.test(document.cookie)) {
+          let token = "";
+          try {
+            const bytes = new Uint8Array(16);
+            crypto.getRandomValues(bytes);
+            token = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+          } catch {
+            token = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+          }
+          document.cookie = `dp_visit=${token}; Path=/; Max-Age=86400; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+        }
+      } catch {}
+    </script>
     <script is:inline>
       try {
         const savedCurrency = localStorage.getItem("gsd-currency");

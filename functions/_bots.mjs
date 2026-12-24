@@ -83,6 +83,9 @@ const BOT_USER_AGENT = new RegExp(
   "i",
 );
 
+export const VISIT_COOKIE_NAME = "dp_visit";
+const SITE_HOSTS = new Set(["dealproven.com", "www.dealproven.com"]);
+
 /** @param {Pick<Request, "headers">} request */
 export const isLikelyBot = (request) => {
   const headers = request.headers;
@@ -102,5 +105,40 @@ export const isLikelyBot = (request) => {
   const accept = headers.get("accept");
   if (accept && !accept.includes("text/html")) return true;
 
+  return false;
+};
+
+/** Cookie is set by BaseLayout's inline script, so it requires page JS. */
+export const hasVisitCookie = (request) => {
+  const cookie = request.headers.get("cookie") ?? "";
+  return new RegExp(`(?:^|;\\s*)${VISIT_COOKIE_NAME}=[A-Za-z0-9_-]{16,80}(?:;|$)`).test(cookie);
+};
+
+/** Clicks must come from a rendered deal page, not from /go/ or another site. */
+export const hasSameOriginReferrer = (request) => {
+  const referrer = request.headers.get("referer")?.trim();
+  if (!referrer) return false;
+  try {
+    const url = new URL(referrer);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return false;
+    if (!SITE_HOSTS.has(url.hostname.toLowerCase())) return false;
+    return !url.pathname.startsWith("/go/") && url.pathname !== "/go";
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * Layered check for /go/: crawler heuristics, a first-party visit cookie set
+ * by page JS, and a same-origin referring page. The cookie blocks HTTP click
+ * bots that spoof Chrome/Firefox headers and referrers but never render a page.
+ * @param {Pick<Request, "headers">} request
+ */
+export const isLikelyAutomatedClick = (request) => {
+  if (isLikelyBot(request)) return true;
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite && fetchSite !== "same-origin") return true;
+  if (!hasSameOriginReferrer(request)) return true;
+  if (!hasVisitCookie(request)) return true;
   return false;
 };
