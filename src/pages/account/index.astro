@@ -138,7 +138,7 @@ import { accountsEnabled } from "../../lib/features";
             ? `<button class="btn btn-secondary" type="button" data-set-alert="${escapeHtml(item.id)}">Set alert</button>`
             : `<a class="btn btn-secondary" href="/account/login">Set alert</a>`;
           return `<article class="account-saved-item">
-            <img src="${escapeHtml(item.image)}" alt="" width="96" height="96" />
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" width="96" height="96" />
             <div>
               <a href="/products/${encodeURIComponent(item.slug)}/"><strong>${escapeHtml(item.title)}</strong></a>
               <span>${escapeHtml(item.category)}</span>
@@ -165,7 +165,7 @@ import { accountsEnabled } from "../../lib/features";
       alertsList.innerHTML = alerts
         .map(
           (alert) => `<article class="account-alert">
-            <img src="${escapeHtml(alert.main_image_url || "")}" alt="" width="64" height="64" />
+            <img src="${escapeHtml(alert.main_image_url || "")}" alt="${escapeHtml(alert.title || "Saved product")}" width="64" height="64" />
             <div>
               <strong>${escapeHtml(alert.title || "Saved product")}</strong>
               <span>Target ${alert.target_price == null ? "any drop" : money(Number(alert.target_price))} · now ${money(Number(alert.price))}</span>

@@ -17,7 +17,7 @@ import { latestGuides, formatShortDate } from "../data/site";
             <span class="year">{date.year}</span>
           </div>
           <div class="guide-thumb">
-            <img src={guide.image} alt="" width="56" height="56" loading="lazy" />
+            <img src={guide.image} alt={guide.title} width="56" height="56" loading="lazy" />
           </div>
           <div class="guide-copy">
             <h3><a href={`/articles/${guide.slug}`}>{guide.title}</a></h3>

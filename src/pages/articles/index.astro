@@ -56,7 +56,7 @@ if (ungrouped.length > 0) groups.push({ title: "More guides", guides: ungrouped 
           {group.guides.map((guide) => (
             <a class="article-index-card" href={`/articles/${guide.slug}`}>
               <div class="article-index-media">
-                <img src={guide.image} alt="" width="800" height="500" loading="lazy" />
+                <img src={guide.image} alt={guide.title} width="800" height="500" loading="lazy" />
               </div>
               <div class="article-index-copy">
                 <span class="guides-tag">{guide.tag}</span>

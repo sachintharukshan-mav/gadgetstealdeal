@@ -10,7 +10,7 @@ import { imageVariant } from "../lib/images";
       <a class="trending-item" href="/special-offers">
         <span class="trending-pct">{item.discount}%</span>
         <span class="trending-img">
-          <img src={imageVariant(item.image, 220)} alt="" width="44" height="44" loading="lazy" decoding="async" />
+          <img src={imageVariant(item.image, 220)} alt={item.shortTitle ?? item.title} width="44" height="44" loading="lazy" decoding="async" />
         </span>
         <span class="trending-text">
           <span class="name">{item.title}</span>

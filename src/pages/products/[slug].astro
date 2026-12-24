@@ -298,7 +298,7 @@ const breadcrumbSchema = {
       <div class="product-thumbs">
         {gallery.map((image, index) => (
           <button type="button" class:list={{ "is-active": index === 0 }} aria-label={`View image ${index + 1}`}>
-            <img src={imageVariant(image, 300)} alt="" width="144" height="144" loading="lazy" decoding="async" />
+            <img src={imageVariant(image, 300)} alt={product.shortTitle} width="144" height="144" loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -680,7 +680,7 @@ const breadcrumbSchema = {
         </div>
         <div class="inline-product">
           <div class="inline-product-main">
-            <img src={imageVariant(product.image, 300)} alt="" width="160" height="160" loading="lazy" decoding="async" />
+            <img src={imageVariant(product.image, 300)} alt={product.shortTitle} width="160" height="160" loading="lazy" decoding="async" />
             <strong>{product.shortTitle}</strong>
           </div>
           <p class="inline-price" data-price-usd={product.price}>{formatMoney(product.price)}</p>
