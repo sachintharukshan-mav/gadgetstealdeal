@@ -19,6 +19,7 @@ export type GuideCallout = {
 };
 
 export type GuideContent = {
+  quickQuestion: string;
   quickAnswer: string;
   keyTakeaways: string[];
   intro: string[];
@@ -36,6 +37,7 @@ export type GuideContent = {
 
 export const guideContent: Record<string, GuideContent> = {
   "best-dash-cams-under-100": {
+    quickQuestion: "What is the best dash cam under $100?",
     quickAnswer:
       "The 70mai A210 is the best dash cam under $100 for most cars. It records 1080p HDR video, has a compact screen and comes from a brand with a long enough order history to judge. If you want interior coverage, the three-camera model is the budget alternative; the 70mai M310 Plus is the step-up for 2K detail.",
     keyTakeaways: [
@@ -164,6 +166,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "best-pet-cameras": {
+    quickQuestion: "What is the best pet camera?",
     quickAnswer:
       "The BoyKeep 2K pet camera is the best standalone pick under $150 if you mainly want to check on a pet from your phone. If you also want to feed them, a camera-equipped automatic feeder is more useful than a second camera. The 4L and 8.5L camera feeders are the two to compare first.",
     keyTakeaways: [
@@ -270,6 +273,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "best-vacuums-under-300": {
+    quickQuestion: "What is the best cordless vacuum under $300?",
     quickAnswer:
       "The VAKERR X15 Pro is the best cordless vacuum under $300 for most homes: strong suction, a long runtime and a price that leaves room for a spare filter. The X15 Pro/T18 is the step-up for a larger battery, and the Honki is the cheaper wet-and-dry option for quick cleanups.",
     keyTakeaways: [
@@ -376,6 +380,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "best-air-fryers-small-kitchens": {
+    quickQuestion: "What is the best air fryer for a small kitchen?",
     quickAnswer:
       "The ROUNY 5L is the best air fryer for a small kitchen in this catalogue. It has a compact footprint, a 5-litre basket and a strong recent order count. If you cook for a family, the 8.5QT model is the next size up; the 18L oven-style model is only worth it if you have the counter space.",
     keyTakeaways: [
@@ -476,6 +481,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "coffee-makers-under-100": {
+    quickQuestion: "What is the best coffee maker under $100?",
     quickAnswer:
       "The DENOKIN portable espresso machine is the best coffee maker under $100 for most people who want espresso without a counter-hogging machine. It is a 3-in-1 capsule machine with a digital display and sits well below the $100 limit. If you want a capsule-compatible machine that can also heat water for home and travel, the HiBREW H4A is the pick; the wireless portable model is the travel option.",
     keyTakeaways: [
@@ -618,6 +624,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "smart-bulbs-that-work-everywhere": {
+    quickQuestion: "What is the best smart bulb for Alexa?",
     quickAnswer:
       "The Yeelight W3 is the best smart bulb for Alexa in this catalogue: it is a well-known brand, it connects over Wi-Fi without a hub and it handles warm-to-cool white light as well as colour. The Tuya bulb is the budget colour pick; the Ewelink Matter bulb is the one to choose if you want to move between Alexa, Google Home and Apple Home.",
     keyTakeaways: [
@@ -718,6 +725,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "budget-security-cameras-renters": {
+    quickQuestion: "What is the best budget security camera for renters?",
     quickAnswer:
       "The Mini Portable WIFI Camera is the best budget security camera for renters: it is small, cheap, easy to move and does not need drilling. For outdoor coverage, the 4K PTZ camera is the better pick; the BoyKeep 2K is the best indoor pan-and-tilt option if you want a wider view of a room.",
     keyTakeaways: [
@@ -818,6 +826,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "best-soundbars-small-living-rooms": {
+    quickQuestion: "What is the best soundbar for a small living room?",
     quickAnswer:
       "The ULTIMEA Poseidon R3T is the best soundbar for a small living room in this catalogue. It has a 2.1-channel setup with a wireless subwoofer, 240W of power and a price that is still reasonable. If you only need clearer dialogue at a desk or in a bedroom, the compact USB soundbars are the cheaper option.",
     keyTakeaways: [
@@ -925,6 +934,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "best-portable-power-stations-under-300": {
+    quickQuestion: "What is the best portable power station under $300?",
     quickAnswer:
       "The OUKITEL P800 is the best portable power station under $300 in this catalogue: 512Wh of LiFePO4 capacity, 800W AC output and enough ports for a small camping or emergency setup. The ALLPOWERS VOLIX P300 is the budget pick for shorter outages and lighter loads. True power stations under $300 are thin in the current feed, so we kept the shortlist to two rather than padding it with power banks.",
     keyTakeaways: [
@@ -1023,6 +1033,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "best-massage-guns-under-50": {
+    quickQuestion: "What is the best massage gun under $50?",
     quickAnswer:
       "The Portable Fascia Gun is the best massage gun under $50 for most people: it is light, cheap and has enough speed settings for post-workout recovery. The 99-speed model is the better pick if you want finer control; the 2026 fascia gun is the step-up for a stronger stroke without crossing $50.",
     keyTakeaways: [
@@ -1124,6 +1135,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "mechanical-keyboards-under-80": {
+    quickQuestion: "What is the best mechanical keyboard under $80?",
     quickAnswer:
       "The AJAZZ AK820 is the best mechanical keyboard under $80 for most people: a compact 75% layout, hot-swappable switches and a price that leaves room for a nicer keycap set. The AJAZZ NK61 is the smaller 60% option; the hot-swappable mini is the cheapest way to try a custom-style board.",
     keyTakeaways: [
@@ -1224,6 +1236,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "best-mini-projectors-under-150": {
+    quickQuestion: "What is the best portable projector under $150?",
     quickAnswer:
       "The Magcubic L018 is the best portable projector under $150 for most people: it lists native 1080p resolution, 650 ANSI lumens, Android 14 and auto keystone, and has the longest recent order history of the three. The XGODY Gimbal 3 Pro is the low-price compact alternative at $41.24; the Magcubic HY350Max is the brighter 900 ANSI step-up with autofocus and was at its lowest tracked price at our last check.",
     keyTakeaways: [
@@ -1335,6 +1348,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "best-e-readers-under-150": {
+    quickQuestion: "What is the best e-reader under $150?",
     quickAnswer:
       "The XTEINK X4 Classic (X4 V2) is the best e-reader under $150 for most people who want a 4.3-inch pocket screen: it has the strongest order history and seller rating of our three picks, plus a listed 4.9mm body and 920mAh battery. The XTEINK X3 is the compact 3.7-inch pick with a 16GB microSD card included; the XTEINK X4 is the cheaper 4.3-inch alternative.",
     keyTakeaways: [
@@ -1448,6 +1462,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "smart-speakers-vs-displays": {
+    quickQuestion: "Is a smart speaker or a smart display better for a kitchen?",
     quickAnswer:
       "For most kitchens, a smart speaker is the better buy: it handles voice timers, shopping lists, music and smart-home commands without taking up counter space or adding a screen to clean. A smart display is worth it only if you will actually use the screen for step-by-step recipes, video calls or camera feeds. Our AliExpress catalogue currently has no Amazon Echo or Google Nest smart speakers or displays, so this guide is a buying explainer rather than a product shortlist.",
     keyTakeaways: [
@@ -1583,6 +1598,7 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "how-to-spot-a-real-aliexpress-deal": {
+    quickQuestion: "How do you spot a real AliExpress deal?",
     quickAnswer:
       "A real AliExpress deal is a price that is actually below the price we previously recorded for that listing, not a big banner. In our 17 December 2026 snapshot of 4,112 active listings, 97.8% advertised a list-price discount with a median of 52% off, but only 13.9% had a verified tracked drop of at least 3% and $2 below the previous price we recorded. Check five things before buying: the tracked price history, the seller's positive evaluation rate, recent order history, the delivered cost with shipping and coupons, and the exact model and accessories.",
     keyTakeaways: [

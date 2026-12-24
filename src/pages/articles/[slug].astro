@@ -28,6 +28,8 @@ const showPriceCheck = !parsedLongform;
 const showPicks = !content?.noProducts && picks.length > 0;
 const showComparison = Boolean(content && !content.noProducts && content.comparison.length > 0);
 const showWhoFor = Boolean(content && showPicks && content.whoFor.length > 0);
+const topRow = content?.comparison[0];
+const topPick = topRow ? picks[topRow.pick] : undefined;
 const relatedPool = popularGuides.filter((item) => item.slug !== guide.slug);
 const related = [
   ...relatedPool.filter((item) => item.tag === guide.tag),
@@ -56,8 +58,8 @@ const compactNumber = (value: number) =>
   value >= 1000 ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(value);
 const orderCount = (product: (typeof picks)[number]) =>
   product.recentOrders ?? product.reviewCount ?? 0;
-const guideGoHref = (id: string) => {
-  const params = new URLSearchParams({ p: "guide", src: ARTICLE_CAMPAIGN });
+const guideGoHref = (id: string, placement = "guide") => {
+  const params = new URLSearchParams({ p: placement, src: ARTICLE_CAMPAIGN });
   return `/go/${id}?${params.toString()}`;
 };
 
@@ -162,12 +164,16 @@ const faqSchema = faqItems.length
 
     <div class="article-layout">
       <div class="article-body">
+        <p class="article-disclosure-top">
+          DealProven may earn a commission from links on this page.{" "}
+          <a href="/editorial-policy/">How we research and pick</a>.
+        </p>
         {longform && parsedLongform ? (
           <LongformArticle sections={longformSections} picks={longform.picks} />
         ) : content ? (
           <>
             <section id="quick-answer" class="guide-answer">
-              <p class="guide-eyebrow">Quick answer</p>
+              <h2>{content.quickQuestion}</h2>
               <p>{content.quickAnswer}</p>
             </section>
 
@@ -218,6 +224,27 @@ const faqSchema = faqItems.length
                   Prices and order counts are from each product's last catalogue check. Confirm the current
                   price and shipping on AliExpress before buying.
                 </p>
+                {topPick && topRow && (
+                  <div class="guide-top-pick">
+                    <div class="guide-top-pick-copy">
+                      <span class="guide-top-pick-label">{topRow.bestFor}</span>
+                      <strong>{topPick.shortTitle}</strong>
+                      <span>
+                        <span data-price-usd={topPick.price}>{formatMoney(topPick.price)}</span> at AliExpress
+                      </span>
+                    </div>
+                    <a
+                      class="btn btn-primary"
+                      href={guideGoHref(topPick.id, "guide-table")}
+                      target="_blank"
+                      rel="nofollow sponsored"
+                      data-gsd-go="guide-table"
+                    >
+                      View deal
+                      <Icon name="arrow-right" size={16} stroke class="btn-arrow" />
+                    </a>
+                  </div>
+                )}
               </section>
             )}
 
@@ -311,7 +338,16 @@ const faqSchema = faqItems.length
                     if (!pick) return null;
                     return (
                       <li>
-                        <strong>{pick.shortTitle}</strong> — {row.text}
+                        <strong>{pick.shortTitle}</strong> — {row.text}{" "}
+                        <a
+                          class="guide-who-deal"
+                          href={guideGoHref(pick.id, "guide-who")}
+                          target="_blank"
+                          rel="nofollow sponsored"
+                          data-gsd-go="guide-who"
+                        >
+                          View deal
+                        </a>
                       </li>
                     );
                   })}
@@ -333,6 +369,33 @@ const faqSchema = faqItems.length
                     <p>{item.a}</p>
                   </div>
                 ))}
+              </section>
+            )}
+
+            {showPicks && topPick && topRow && (
+              <section id="our-pick" class="article-section guide-our-pick">
+                <h2>Our pick: {topPick.shortTitle}</h2>
+                <p>
+                  {topRow.bestFor}: {topRow.note}.
+                </p>
+                <div class="guide-our-pick-actions">
+                  <span class="guide-our-pick-price">
+                    <span data-price-usd={topPick.price}>{formatMoney(topPick.price)}</span> at AliExpress
+                  </span>
+                  <a
+                    class="btn btn-primary"
+                    href={guideGoHref(topPick.id, "guide-conclusion")}
+                    target="_blank"
+                    rel="nofollow sponsored"
+                    data-gsd-go="guide-conclusion"
+                  >
+                    View deal
+                    <Icon name="arrow-right" size={16} stroke class="btn-arrow" />
+                  </a>
+                  <a class="guide-our-pick-history" href={`/products/${topPick.slug}/`}>
+                    Full price history
+                  </a>
+                </div>
               </section>
             )}
 
