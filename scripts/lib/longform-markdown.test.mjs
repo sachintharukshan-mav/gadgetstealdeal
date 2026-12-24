@@ -103,15 +103,16 @@ test("malformed tables fail loudly", () => {
   );
 });
 
-test("the study body parses into its 13 sections, 5 tables and 6 FAQs", () => {
+test("the study body parses into its 14 sections, 5 tables and 6 FAQs", () => {
   const parsed = parseLongformMarkdown(
     readLongform("aliexpress-discounts-vs-verified-drops"),
   );
-  assert.equal(parsed.toc.length, 13);
+  assert.equal(parsed.toc.length, 14);
   assert.equal(parsed.blocks.filter((block) => block.type === "table").length, 5);
   assert.equal(parsed.faq.length, 6);
   assert.ok(parsed.faq.some((item) => item.q.includes("median drop 8.3%")));
   assert.ok(parsed.blocks.some((block) => block.type === "heading" && block.text === "Citation and disclosure"));
+  assert.ok(parsed.blocks.some((block) => block.type === "heading" && block.text === "Put these checks to work"));
   assert.ok(
     parsed.blocks.some(
       (block) => block.type === "paragraph" && block.html.includes("127 of 393"),
@@ -145,7 +146,7 @@ test("the roundup body parses into 15 sections, its at-a-glance table and 7 FAQs
 test("sections group H2 blocks and H3 subsections, including the roundup picks", () => {
   const study = parseLongformMarkdown(readLongform("aliexpress-discounts-vs-verified-drops"));
   const studySections = groupLongformSections(study.blocks);
-  assert.equal(studySections.length, 13);
+  assert.equal(studySections.length, 14);
   assert.equal(studySections[0].id, "quick-answer");
   const studySubheadings = studySections.flatMap((section) =>
     section.subsections.map((subsection) => subsection.heading?.text),
