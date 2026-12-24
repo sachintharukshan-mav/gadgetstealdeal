@@ -962,7 +962,7 @@ export const latestGuides: Guide[] = [
     excerpt:
       "We compared the list-price discount on 4,112 AliExpress listings with our tracked history: 97.8% advertised a discount, but only 13.9% had a verified drop.",
     image: "/fixtures/articles/aliexpress-discounts-vs-verified-drops.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Verified AliExpress Price Drops This Week (17 December 2026)",
@@ -974,7 +974,7 @@ export const latestGuides: Guide[] = [
     excerpt:
       "Nine verified AliExpress price drops from our own price history, including a 70mai 4K dash cam at $54.99 and an OUKITEL P800 power station at $239.09.",
     image: "/fixtures/articles/verified-price-drops-17-december-2026.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Dash Cams Under $100",
@@ -987,7 +987,7 @@ export const latestGuides: Guide[] = [
       "We compared sub-$100 dash cams on video, heat resistance and seller history. See why the 70mai A210 is our pick, plus a 2K step-up and a 3-camera option.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/S63c7bdb9af6c4d3f8060a67a61012806x.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Vacuums Under $300",
@@ -998,7 +998,7 @@ export const latestGuides: Guide[] = [
       "Cordless vacuums are convenient, but runtime, weight and filter cost decide whether you actually use one.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Sd3f708d62b7d4252a0d806b09ad5af14g.png",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Air Fryers for Small Kitchens",
@@ -1010,7 +1010,7 @@ export const latestGuides: Guide[] = [
       "Measure the counter before capacity. We compare the ROUNY 5L, an 8.5QT family option and an 18L oven-style air fryer for small kitchens, with what to skip.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/S70f16a01667d47339d81ebbc011e8adbg.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
 ];
 
@@ -1027,7 +1027,7 @@ export const popularGuides: Guide[] = [
       "Three coffee makers under $100 compared: DENOKIN portable espresso, a wireless travel option and a capsule-compatible HiBREW, on price and seller history.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Sb8248c8d0d3d4b4985a6ba0df594d72bj.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Pet Cameras and Camera Feeders",
@@ -1038,7 +1038,7 @@ export const popularGuides: Guide[] = [
       "A standalone camera is for watching; a camera feeder is for watching and feeding. Pick the job before the feature list.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Se6d754fd4c9c4efb9e5b94a30da26421T.png",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Security Cameras Without a Subscription",
@@ -1049,7 +1049,7 @@ export const popularGuides: Guide[] = [
       "No drilling, no contract, and no camera that stops recording when the free trial ends.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Sbc0a0f503bef4da38aa8afb66892d1a6j.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Smart Bulbs for Alexa",
@@ -1061,7 +1061,7 @@ export const popularGuides: Guide[] = [
       "Wi-Fi, Matter or Zigbee? We compare three Alexa-compatible smart bulbs — Yeelight W3, a Tuya colour pick and an Ewelink Matter bulb — on hubs, colour and price.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Sa1c8e29563df4168a2856dbd493f145dL.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Soundbars for Small Living Rooms",
@@ -1074,7 +1074,7 @@ export const popularGuides: Guide[] = [
       "You do not need a subwoofer the size of a side table to hear dialogue clearly. We compare three soundbars for small rooms on inputs, size and price.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/S30e5fa5dcd2d443e9d3528e5377fec44I.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Mechanical Keyboards Under $80",
@@ -1086,7 +1086,7 @@ export const popularGuides: Guide[] = [
       "Hot-swap sockets, gasket mounts and a solid case matter more than switch names. We compare three mechanical keyboards under $80 on layout, build and price.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/S22b84400e497480ca7502ed3be67aa9aw.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Portable Power Stations Under $300",
@@ -1097,7 +1097,7 @@ export const popularGuides: Guide[] = [
       "Watt-hours decide how long it runs; watts decide what it can start. A 500Wh station is a weekend tool, not a whole-home backup.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Sb6da2d2b3ae6407c945dccde7c6e613cl.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Massage Guns Under $50",
@@ -1109,7 +1109,7 @@ export const popularGuides: Guide[] = [
       "Amplitude and stall force matter more than 99 speed settings. We compare three massage guns under $50 on stroke, noise and battery, plus what to skip.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/S5a405c21c45e48299e80fa82fff25987G.jpeg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Portable Projectors Under $150",
@@ -1122,7 +1122,7 @@ export const popularGuides: Guide[] = [
       "Compare three portable projectors under $150 on native resolution, ANSI brightness and throw distance, including the Magcubic L018 and HY350Max.",
     image:
       "https://ae-pic-a1.aliexpress-media.com/kf/Se3c91ab1866c4f00975d2126e3b1cb46v.jpeg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Smart Speakers vs Smart Displays: Which Belongs in Your Kitchen?",
@@ -1134,7 +1134,7 @@ export const popularGuides: Guide[] = [
     excerpt:
       "For most kitchens a smart speaker wins: smaller, cheaper and no screen to clean. A smart display is worth it only if you will use recipes, calls or cameras.",
     image: "/fixtures/articles/bose.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best E-Readers Under $150",
@@ -1146,7 +1146,7 @@ export const popularGuides: Guide[] = [
     excerpt:
       "We compare three pocket e-readers under $150 — the XTEINK X4 Classic, XTEINK X3 and XTEINK X4 — on screen size, thickness, storage and tracked price.",
     image: "/fixtures/articles/survival.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "How to Spot a Real AliExpress Deal",
@@ -1158,7 +1158,7 @@ export const popularGuides: Guide[] = [
     excerpt:
       "A 50% off banner is not proof. Check the tracked price, seller evaluation, recent orders, shipping and coupon terms before you buy on AliExpress.",
     image: "/fixtures/articles/bose.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Desk Gadgets Under $50",
@@ -1167,7 +1167,7 @@ export const popularGuides: Guide[] = [
     tag: "Home Office",
     excerpt: "A small lamp, a clean USB-C hub and a keyboard that does not flex.",
     image: "/fixtures/articles/webcam.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Air Purifiers for Small Bedrooms",
@@ -1176,7 +1176,7 @@ export const popularGuides: Guide[] = [
     tag: "Air & Climate",
     excerpt: "The quietest models are not always the most effective. Look at CADR and filter cost.",
     image: "/fixtures/articles/survival.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Blenders for Smoothies Under $60",
@@ -1185,7 +1185,7 @@ export const popularGuides: Guide[] = [
     tag: "Kitchen",
     excerpt: "Personal blenders are easier to clean, but only if the cup actually fits your routine.",
     image: "/fixtures/articles/bose.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "USB-C Chargers and Power Banks Worth Buying",
@@ -1196,7 +1196,7 @@ export const popularGuides: Guide[] = [
     excerpt:
       "Look for USB-PD, a real wattage rating and a brand that will honor a warranty. We compare a 240W GaN charger, a 67W travel charger and a 25,000mAh power bank.",
     image: "/fixtures/articles/webcam.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Electric Shavers for Sensitive Skin",
@@ -1205,7 +1205,7 @@ export const popularGuides: Guide[] = [
     tag: "Personal Care",
     excerpt: "A rotary head is not automatically gentler. Here is what to look for instead.",
     image: "/fixtures/articles/bose.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "How to Read AliExpress Seller Ratings",
@@ -1214,7 +1214,7 @@ export const popularGuides: Guide[] = [
     tag: "How-To",
     excerpt: "A 95% positive score means something different on a store with 40 orders than one with 40,000.",
     image: "/fixtures/articles/webcam.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Best Coffee Grinders Under $50",
@@ -1225,7 +1225,7 @@ export const popularGuides: Guide[] = [
     excerpt:
       "A burr grinder beats a blade chopper for even grounds. We compare the Wancle electric burr mill, Havmore portable grinder and a compact 2-in-1 under $50.",
     image: "/fixtures/articles/bose.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
   {
     title: "Robot Vacuum Maintenance Checklist",
@@ -1234,7 +1234,7 @@ export const popularGuides: Guide[] = [
     tag: "Vacuums",
     excerpt: "The five-minute routine that keeps a robot vacuum from smearing dust around.",
     image: "/fixtures/articles/survival.jpg",
-    author: "Editorial Team",
+    author: "Sachintha Rukshan",
   },
 ];
 
@@ -1395,7 +1395,8 @@ export const footerGroups = [
       { label: "All Products", href: "/products" },
       { label: "About", href: "/about" },
       { label: "Editorial Policy", href: "/editorial-policy" },
-      { label: "Editorial Team", href: "/authors/editorial-team" },
+      { label: "Sachintha Rukshan", href: "/authors/sachintha-rukshan" },
+      { label: "Data & Research", href: "/data" },
       { label: "Contact Page", href: "/contact" },
       { label: "Our Newsletter", href: "/newsletter" },
     ],

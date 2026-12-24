@@ -12,7 +12,8 @@
 - https://dealproven.com/products — curated product index (295 allowlisted IDs, 286 live; 3,850 other active pages are noindex)
 - https://dealproven.com/articles — 25 buying guides and data studies
 - https://dealproven.com/editorial-policy — how products are chosen and prices checked
-- https://dealproven.com/authors/editorial-team — who writes the guides
+- https://dealproven.com/data — citable tracked-price findings and methodology
+- https://dealproven.com/authors/sachintha-rukshan — founder and editor; how guides are reviewed
 
 ## About the data
 

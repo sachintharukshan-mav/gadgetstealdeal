@@ -10,7 +10,7 @@ The Cloudflare project, D1 database and GitHub repository retain the original `g
 - Domain first registered 17 December 2026; the site is a new domain with no earned backlinks yet
 - **4,136 active products** tracked in D1 (81k+ recorded price checks; 1,674 listings retired)
 - **Curated indexable catalogue: 295 allowlisted IDs, 286 live** — 3,850 other active product pages render with `noindex, follow` and are excluded from sitemap and public listings
-- **360 sitemap URLs**: 286 product pages, 24 category hubs, 25 guides, index and support pages
+- **361 sitemap URLs**: 286 product pages, 24 category hubs, 25 guides, index and support pages
 - **146 verified price drops** in the 30-day window (at the 24 December build)
 - **25 buying guides**, including two longform data articles and 15 structured guides with quick answers, comparisons, pros/cons and FAQ schema
 - Image delivery uses AliExpress CDN size variants (`220/300/640/960`) with `srcset`, lazy loading below the fold, and eager/fetch-priority for the LCP image on home, category and product pages; R2 mirroring is not enabled
@@ -22,11 +22,13 @@ The Cloudflare project, D1 database and GitHub repository retain the original `g
 
 ### Open follow-ups
 
-- Add real named author/reviewer profiles once a real person owns that role; do not invent credentials
-- Enable R2 (or another image mirror) if AliExpress hotlink risk becomes material
+- Add a second named reviewer with real credentials only if a real person is appointed to that role (founder/editor profile is at `/authors/sachintha-rukshan/`)
+- Verify Bing Webmaster Tools with the Microsoft account and submit the sitemap (IndexNow is already submitting)
+- Re-export GSC Performance and Page indexing at day 7 and day 14 (scheduled reminders noted in `docs/measurement.md`)
+- Enable R2 (or another image mirror) if AliExpress hotlink risk becomes material; Clerk keys are not configured so accounts stay dormant
 - Clerk account launch (including deletion flow) only if accounts/alerts become a priority
 - Content growth: only expand guide/category coverage where GSC impressions justify it
-- External distribution and link earning remain manual (data-led outreach using the price-history studies)
+- Distribution and link earning remain manual; see [`docs/distribution.md`](docs/distribution.md) for the outreach kit and pitch templates
 
 ## Docs and measurement
 
@@ -79,7 +81,7 @@ Useful `.env` variable names (see `.env.example`): `CF_ACCOUNT_ID`, `CF_D1_DATAB
 
 ### Deploying
 
-GitHub Actions workflow `.github/workflows/sync.yml` is the normal deploy path. It runs hourly, checks whether the six-hour sync is due (`.env`/secrets provide D1 credentials), syncs AliExpress, exports D1 to `src/data/catalog.json`, builds and deploys, then submits the 360 sitemap URLs to IndexNow.
+GitHub Actions workflow `.github/workflows/sync.yml` is the normal deploy path. It runs hourly, checks whether the six-hour sync is due (`.env`/secrets provide D1 credentials), syncs AliExpress, exports D1 to `src/data/catalog.json`, builds and deploys, then submits the 361 sitemap URLs to IndexNow.
 
 Manual deploy-only dispatch:
 
@@ -157,8 +159,8 @@ Baseline details are in [`docs/measurement.md`](docs/measurement.md). Headline p
 ## Trust and content pages
 
 - `src/pages/editorial-policy.astro` — selection, data limits, pricing, AI assistance, affiliate disclosure, corrections
-- `src/pages/authors/editorial-team.astro` — how the editorial desk works and what it does not claim
+- `src/pages/authors/sachintha-rukshan.astro` — founder/editor profile and what the site does not claim
 - `src/pages/about.astro` — who we are, what we offer, affiliate model
 - `public/llms.txt` — machine-readable summary
 
-Guides are drafted with AI assistance and reviewed by the site's editorial desk; the site does not claim hands-on lab tests or invent review scores. If a real named author/reviewer is appointed, add their biography only with their real details.
+Guides are drafted with AI assistance and reviewed by the editor, Sachintha Rukshan; the site does not claim hands-on lab tests or invent review scores. The old `/authors/editorial-team/` URL redirects to the named profile. Add reviewer credentials or a second named person only with their real details.

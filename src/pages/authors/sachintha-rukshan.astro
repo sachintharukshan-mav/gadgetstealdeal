@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { homepageGuides } from "../../data/site";
+
+const guides = homepageGuides.slice(0, 12);
+---
+
+<BaseLayout
+  title="Sachintha Rukshan"
+  description="Sachintha Rukshan is the founder and editor of DealProven, maintaining its AliExpress price tracker and reviewing its buying guides."
+>
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>Sachintha Rukshan</h1>
+      <p>
+        Founder and editor of DealProven. Sachintha maintains the price-tracking catalogue, sets
+        the deal rules and reviews the buying guides before publication.
+      </p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section">
+      <div class="prose-two-col">
+        <p>
+          Sachintha Rukshan is the founder and editor of DealProven. The role covers maintaining
+          the AliExpress price-tracking catalogue, setting the deal rules (the 3% and $2 verified
+          drop threshold, the seven-day and four-check history floor, and the 90% positive
+          evaluation floor) and reviewing buying guides before they are published.
+        </p>
+        <p>
+          DealProven is an independent affiliate publisher. Guides are drafted with AI assistance
+          from tracked catalogue data and editorial notes, then reviewed by the editor for
+          structure, product selection, claims and links. We do not claim hands-on lab tests, and
+          we do not invent review scores, star ratings or customer quotes.
+        </p>
+        <p>
+          If a price, specification or link looks wrong, use the
+          <a href="/contact">contact page</a> or email
+          <a href="mailto:hello@dealproven.com">hello@dealproven.com</a>. Every correction is
+          rechecked against the live listing, and our process is set out in the
+          <a href="/editorial-policy">editorial policy</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="editorial-guides-heading">
+      <div class="section-head">
+        <h2 id="editorial-guides-heading">Our buying guides</h2>
+      </div>
+      <div class="guides-panel">
+        <ul class="guides-grid">
+          {guides.map((guide) => (
+            <li>
+              <a class="guides-card" href={`/articles/${guide.slug}`}>
+                <span>
+                  <span class="guides-tag">{guide.tag}</span>
+                  <span class="guides-title">{guide.title}</span>
+                </span>
+                <span class="guides-read">Read the guide →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

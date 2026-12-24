@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<BaseLayout
+  title="AliExpress Price Data & Research"
+  description="DealProven's tracked-price studies: 97.8% of 4,112 AliExpress listings advertised a discount, but only 13.9% had a verified price drop against our recorded history."
+>
+  <div class="wrap">
+    <div class="page-intro">
+      <p class="deal-verdict-eyebrow">Data &amp; research</p>
+      <h1>What AliExpress discounts look like in our tracked price history</h1>
+      <p>
+        We record every price check in our own database and compare the seller's list-price banner
+        with the price a listing was actually showing earlier. These are the published studies and
+        the data behind them.
+      </p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section" aria-labelledby="headline-findings">
+      <h2 id="headline-findings" class="cat-block-title">Headline findings</h2>
+      <div class="prose-two-col">
+        <p>
+          In our 17 December 2026 snapshot of <strong>4,112 active AliExpress listings</strong>,
+          <strong>4,022 (97.8%)</strong> advertised a list-price discount. Only
+          <strong>571 (13.9%)</strong> had a verified drop of at least 3% and $2 against the
+          previous price we had recorded.
+        </p>
+        <p>
+          The median banner said <strong>52% off</strong>; the median verified drop was
+          <strong>8.3% ($3.87)</strong>. The snapshot covered our first 13 days of tracking
+          (4&ndash;17 December 2026). At the 24 December 2026 build, our curated index of 286
+          product pages included <strong>146 verified drops</strong> from the last 30 days.
+        </p>
+      </div>
+      <p>
+        Read the full studies:
+        <a href="/articles/aliexpress-discounts-vs-verified-drops/">AliExpress discounts vs verified drops</a>
+        and the
+        <a href="/articles/verified-price-drops-17-december-2026/">17 December verified price drops roundup</a>.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="method">
+      <h2 id="method" class="cat-block-title">How the numbers are made</h2>
+      <div class="prose-two-col">
+        <p>
+          Our sync queries the AliExpress Affiliate API, records the current price in D1, and
+          compares it with the previous price recorded for the same listing. A verified drop
+          requires the current price to be at least 3% and $2 below that previous recorded price
+          and still below it at the snapshot.
+        </p>
+        <p>
+          The seller's list price is stored separately because it is a claim attached to the
+          listing, not a price we observed. We cannot see seller cost, intent, every variant, or
+          whether an item ever sold at its list price. Figures are USD before coupons, shipping and
+          checkout conversion; the listing at checkout is final.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cite">
+      <h2 id="cite" class="cat-block-title">Cite or contact</h2>
+      <div class="prose-two-col">
+        <p>
+          <strong>Cite the study:</strong> DealProven, "97.8% of the AliExpress Listings We Track
+          Advertise a Discount. Only 13.9% Had a Verified Price Drop." (17 December 2026),
+          <a href="https://dealproven.com/articles/aliexpress-discounts-vs-verified-drops/">https://dealproven.com/articles/aliexpress-discounts-vs-verified-drops/</a>.
+        </p>
+        <p>
+          For questions, corrections or data requests, contact the editor
+          <a href="/authors/sachintha-rukshan/">Sachintha Rukshan</a> via the
+          <a href="/contact">contact page</a> or
+          <a href="mailto:hello@dealproven.com">hello@dealproven.com</a>. Our methods and affiliate
+          disclosure are in the <a href="/editorial-policy">editorial policy</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <a class="btn btn-primary" href="/price-drops/">Browse verified price drops <Icon name="arrow-right" size={16} stroke class="btn-arrow" /></a>
+    </section>
+  </div>
+</BaseLayout>

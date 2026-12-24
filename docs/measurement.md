@@ -11,7 +11,7 @@ Updated 24 December 2026. Use this as the comparison point for the next 7, 14 an
 - Analytics Engine currently shows 2 accepted clicks, both synthetic verification clicks from 24 December (15:36 and 15:56 UTC, product `3256812600610362`, referrer `/products/demo/`). Treat them as test data, not demand.
 - HTML no longer runs through edge middleware. Functions only receive `/go/*` and `/api/*`; the `www` redirect is a Cloudflare Bulk Redirect rule.
 - Turnstile is static markup and lazy-loads the script near a form; no third-party script at page load.
-- Sitemap: 360 URLs (286 curated product pages + 24 category hubs + 25 guides + index/support pages). 3,850 active products are `noindex, follow` and absent from listings. Curated allowlist: 295 IDs, 286 live active products at this baseline.
+- Sitemap: 361 URLs (286 curated product pages + 24 category hubs + 25 guides + index/support pages). 3,850 active products are `noindex, follow` and absent from listings. Curated allowlist: 295 IDs, 286 live active products at this baseline.
 
 ## Google Search Console baseline before the changes (16–22 December)
 
@@ -30,7 +30,10 @@ Page indexing (24 December export, before pruning):
 - Indexed 1.44K total; "All submitted pages": 836 indexed of 4,296 sitemap URLs (19.5%)
 - Not indexed 5.1K: Blocked by robots.txt 887 (`/go/` URLs, benign), Alternate page with canonical 322 (legacy www URLs), 404 53, Excluded by noindex 48 (pagination), Page with redirect 4, Discovered – currently not indexed 2,983, Crawled – currently not indexed 806
 - Sitemap `sitemap-index.xml`: status Success, last read 24 Dec, 4,296 discovered pages
-- Manual Actions, Security Issues and Product Snippets error counts were not inspected because the lent GSC browser tab closed; check them in GSC before judging the next period.
+- Manual Actions: **No issues detected** (checked 24 December)
+- Security Issues: **No issues detected** (checked 24 December)
+- Product snippets: **16 valid, 0 invalid**; requested improvements: missing `availability`, `aggregateRating`, `review` on 16 items. `availability`/`itemCondition` were added to the Offer schema on 24 December; aggregateRating and review remain intentionally absent because we do not collect/fabricate ratings or reviews.
+- Bing: `site:dealproven.com` returned **0 results** on 24 December; IndexNow key file is live (200) and deploy submitted the 361-URL sitemap successfully (HTTP 200). Bing Webmaster Tools must still be verified with the Microsoft account; import from GSC if available and submit `https://dealproven.com/sitemap-index.xml`.
 
 ## Weekly checks
 
@@ -39,13 +42,16 @@ Page indexing (24 December export, before pruning):
 3. GSC → Indexing → Pages → Export: indexed count, "Why pages aren't indexed" reasons, and submitted sitemap state. Track the 286 curated product URLs, not total indexed count; the total should drop as the 3,850 noindex pages leave.
 4. Check `/go/` responses in Cloudflare analytics or the zone logs: 404 should dominate bot traffic; 302 should be small and accompanied by accepted AE clicks. D1 `clicks` should remain 0.
 5. AliExpress affiliate dashboard: valid clicks and orders for tracking ID configured in sync. Compare with Analytics Engine accepted clicks; discrepancies point to in-app browser or affiliate-side filtering, not to inflate the site metric.
+6. Bing Webmaster Tools (once verified): crawl errors, indexed pages, and IndexNow submissions. IndexNow deploy ping is already returning HTTP 200.
+
+Day-7 and day-14 GSC re-export reminders are scheduled for 31 December 2026 and 7 January 2027 (09:00 UTC). Re-run the GSC Performance and Page indexing exports then, update this file, and compare against the 24 December baseline.
 
 ## Targets and guardrails
 
 | Metric | Baseline | Check | Direction |
 |---|---|---|---|
 | Curated product URLs indexed | 836/4,296 submitted (19.5%) | Day 14 and 28 | ≥60–70% of the 286 curated URLs indexed |
-| "Discovered – currently not indexed" for curated URLs | 2,983 in old sitemap | Day 14 | Near zero for the 360-URL sitemap |
+| "Discovered – currently not indexed" for curated URLs | 2,983 in old sitemap | Day 14 | Near zero for the 361-URL sitemap |
 | "Crawled – currently not indexed" | 806 known (299 submitted) | Day 14 | <10% of submitted |
 | Organic clicks / week | 4 clicks in 7 days | Day 14 and 28 | Trend up from guide snippet changes; no hard target on a 7-day-old domain |
 | Guide CTR on top 8 guides | 1 click / 411 impressions (0.24%) | Day 28 | ≥1–2% at positions 1–10; impressions may move first |

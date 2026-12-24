@@ -76,9 +76,9 @@ const articleSchema = {
   mainEntityOfPage: `https://dealproven.com/articles/${guide.slug}/`,
   image: [new URL(guide.image, Astro.site ?? "https://dealproven.com").toString()],
   author: {
-    "@type": "Organization",
+    "@type": "Person",
     name: guide.author,
-    url: "https://dealproven.com/authors/editorial-team/",
+    url: "https://dealproven.com/authors/sachintha-rukshan/",
   },
 };
 
@@ -142,7 +142,7 @@ const faqSchema = faqItems.length
       <h1>{guide.title}</h1>
       <div class="article-meta">
         <span class="author-avatar" aria-hidden="true">DP</span>
-        <a href="/authors/editorial-team/">By {guide.author}</a>
+        <a href="/authors/sachintha-rukshan/" rel="author">By {guide.author}</a>
         <span class="article-dot" aria-hidden="true">·</span>
         <span>Updated {formatDate(guide.date)}</span>
         {showPriceCheck && (

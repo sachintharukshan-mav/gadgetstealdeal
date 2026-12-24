@@ -232,6 +232,8 @@ const productSchema = {
           "@type": "Offer",
           priceCurrency: "USD",
           price: product.price,
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
           url: `https://dealproven.com/products/${product.slug}/`,
         },
       }
