@@ -22,7 +22,7 @@ The Cloudflare project, D1 database and GitHub repository retain the original `g
 
 ### Open follow-ups
 
-- Add a second named reviewer with real credentials only if a real person is appointed to that role (founder/editor profile is at `/authors/sachintha-rukshan/`)
+- Reviewer credentials should only be added if a real person is appointed and consents; the current byline is the generic Editorial Team (no personal details published)
 - Verify Bing Webmaster Tools with the Microsoft account and submit the sitemap (IndexNow is already submitting)
 - Re-export GSC Performance and Page indexing at day 7 and day 14 (scheduled reminders noted in `docs/measurement.md`)
 - Enable R2 (or another image mirror) if AliExpress hotlink risk becomes material; Clerk keys are not configured so accounts stay dormant
@@ -159,8 +159,8 @@ Baseline details are in [`docs/measurement.md`](docs/measurement.md). Headline p
 ## Trust and content pages
 
 - `src/pages/editorial-policy.astro` — selection, data limits, pricing, AI assistance, affiliate disclosure, corrections
-- `src/pages/authors/sachintha-rukshan.astro` — founder/editor profile and what the site does not claim
+- `src/pages/authors/editorial-team.astro` — generic editorial desk profile and what the site does not claim
 - `src/pages/about.astro` — who we are, what we offer, affiliate model
 - `public/llms.txt` — machine-readable summary
 
-Guides are drafted with AI assistance and reviewed by the editor, Sachintha Rukshan; the site does not claim hands-on lab tests or invent review scores. The old `/authors/editorial-team/` URL redirects to the named profile. Add reviewer credentials or a second named person only with their real details.
+Guides are drafted with AI assistance and reviewed by the Editorial Team; the site does not claim hands-on lab tests or invent review scores. The byline and author profile use the generic “Editorial Team” identity — no personal details are published. Add named reviewer credentials only if a real person is appointed and consents.

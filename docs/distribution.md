@@ -10,7 +10,7 @@ DealProven is a new domain (registered 17 December 2026). On-site fixes cannot r
 | Weekly verified drops | `/articles/verified-price-drops-17-december-2026/` | 11 verified drops; 70mai 4K dash cam at $54.99 (down 44.1%); OUKITEL P800 at $239.09; methodology and exclusions |
 | Data & citation hub | `/data/` | Citable summary, methodology, press/editor contact, link to both studies |
 | Live tracker | `/price-drops/` | 146 verified drops in last 30 days (24 Dec build), paginated; updates with sync |
-| Founder/editor profile | `/authors/sachintha-rukshan/` | Sachintha Rukshan, founder & editor; what the site does and does not claim |
+| Editorial desk | `/authors/editorial-team/` | Generic byline; how guides are researched, reviewed and corrected (no personal details) |
 
 ## Angles that do not sound like an affiliate pitch
 
@@ -40,8 +40,7 @@ The median banner said 52% off; the median verified drop was 8.3% ($3.87). I sep
 If useful for a piece on fake-looking discounts or marketplace pricing, I can provide the dataset summary or a short quote. The citation-ready summary is at https://dealproven.com/data/.
 
 [Your name]
-Sachintha Rukshan
-Founder & Editor, DealProven
+DealProven Editorial Team
 hello@dealproven.com
 
 ## Social / community posts
