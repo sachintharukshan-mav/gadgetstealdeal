@@ -8,8 +8,9 @@
 - https://dealproven.com/best-sellers — top 100 products by recent AliExpress order volume
 - https://dealproven.com/price-drops — verified drops based on our tracked price history
 - https://dealproven.com/gifts — curated seasonal gift deals by price band
-- https://dealproven.com/categories — all 16 active categories
-- https://dealproven.com/articles — 23 buying guides, including 12 feature guides
+- https://dealproven.com/categories — all 24 active categories
+- https://dealproven.com/products — curated product index (295 allowlisted IDs, 286 live; 3,850 other active pages are noindex)
+- https://dealproven.com/articles — 25 buying guides and data studies
 - https://dealproven.com/editorial-policy — how products are chosen and prices checked
 - https://dealproven.com/authors/editorial-team — who writes the guides
 

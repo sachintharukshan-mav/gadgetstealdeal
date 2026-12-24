@@ -1,0 +1,61 @@
+# DealProven measurement baseline
+
+Updated 24 December 2026. Use this as the comparison point for the next 7, 14 and 28 days.
+
+## What changed on 24 December
+
+- `/go/:id` now requires the `dp_visit` cookie set by page JavaScript, a same-origin referrer and browser navigation headers. Rejected requests return 404 and never redirect to AliExpress or write a row.
+- Cloudflare WAF rate limit on `/go/` (zone rule, 5 requests per 10 seconds per IP/colo, 10 second block; free-plan limits).
+- Accepted clicks are sent to Analytics Engine dataset `gsd_clicks` (binding `CLICK_EVENTS`). D1 `clicks` is now only a fallback and held 0 rows after the purge.
+- 45,757 legacy click rows (4–24 December) were archived to D1 table `clicks_archive_2026_12_24` and removed from `clicks`.
+- Analytics Engine currently shows 2 accepted clicks, both synthetic verification clicks from 24 December (15:36 and 15:56 UTC, product `3256812600610362`, referrer `/products/demo/`). Treat them as test data, not demand.
+- HTML no longer runs through edge middleware. Functions only receive `/go/*` and `/api/*`; the `www` redirect is a Cloudflare Bulk Redirect rule.
+- Turnstile is static markup and lazy-loads the script near a form; no third-party script at page load.
+- Sitemap: 360 URLs (286 curated product pages + 24 category hubs + 25 guides + index/support pages). 3,850 active products are `noindex, follow` and absent from listings. Curated allowlist: 295 IDs, 286 live active products at this baseline.
+
+## Google Search Console baseline before the changes (16–22 December)
+
+Performance export ("Last 3 months" filter, site age 7 days):
+
+- **758 impressions, 4 clicks, 0.5% CTR, average position 14.3**
+- Pages with impressions: 157
+- Impressions by template: articles 573 (72%), products 163 (21%), categories 29, brands 10, price-drops 7, home/other 12
+- Product pages: 108 with any impression; 85 had exactly one impression; 2 clicks from 1 product page
+- Clicks came from: `obdpeak-k9-max-123-inch-4k-dash-cam-wireless-carplay-android-auto-gps-navigation-221589` (2), `best-e-readers-under-150` (1), `categories/home-office` (1, old www URL)
+- Top queries: coffee maker under 100 (65 impressions, pos 10.85), best e-reader under $150 (37, pos 6.86), best massage gun under $50 (20, pos 9.4), best portable projector under $150 (16, pos 9.31)
+- Product snippets: 144 impressions, 2 clicks, position 10.62
+
+Page indexing (24 December export, before pruning):
+
+- Indexed 1.44K total; "All submitted pages": 836 indexed of 4,296 sitemap URLs (19.5%)
+- Not indexed 5.1K: Blocked by robots.txt 887 (`/go/` URLs, benign), Alternate page with canonical 322 (legacy www URLs), 404 53, Excluded by noindex 48 (pagination), Page with redirect 4, Discovered – currently not indexed 2,983, Crawled – currently not indexed 806
+- Sitemap `sitemap-index.xml`: status Success, last read 24 Dec, 4,296 discovered pages
+- Manual Actions, Security Issues and Product Snippets error counts were not inspected because the lent GSC browser tab closed; check them in GSC before judging the next period.
+
+## Weekly checks
+
+1. `npm run clicks:report` (or `node scripts/click-report.mjs --days=7`) — accepted clicks, placements, countries, recent referrers, D1 fallback count.
+2. GSC → Performance → Export (last 7 or 28 days): impressions, clicks, CTR, average position, top pages and queries. Use page-level clicks, not query-level CTR (low-volume query rows are withheld).
+3. GSC → Indexing → Pages → Export: indexed count, "Why pages aren't indexed" reasons, and submitted sitemap state. Track the 286 curated product URLs, not total indexed count; the total should drop as the 3,850 noindex pages leave.
+4. Check `/go/` responses in Cloudflare analytics or the zone logs: 404 should dominate bot traffic; 302 should be small and accompanied by accepted AE clicks. D1 `clicks` should remain 0.
+5. AliExpress affiliate dashboard: valid clicks and orders for tracking ID configured in sync. Compare with Analytics Engine accepted clicks; discrepancies point to in-app browser or affiliate-side filtering, not to inflate the site metric.
+
+## Targets and guardrails
+
+| Metric | Baseline | Check | Direction |
+|---|---|---|---|
+| Curated product URLs indexed | 836/4,296 submitted (19.5%) | Day 14 and 28 | ≥60–70% of the 286 curated URLs indexed |
+| "Discovered – currently not indexed" for curated URLs | 2,983 in old sitemap | Day 14 | Near zero for the 360-URL sitemap |
+| "Crawled – currently not indexed" | 806 known (299 submitted) | Day 14 | <10% of submitted |
+| Organic clicks / week | 4 clicks in 7 days | Day 14 and 28 | Trend up from guide snippet changes; no hard target on a 7-day-old domain |
+| Guide CTR on top 8 guides | 1 click / 411 impressions (0.24%) | Day 28 | ≥1–2% at positions 1–10; impressions may move first |
+| Accepted `/go/` clicks | 2 synthetic, 0 real at baseline | Weekly | Real clicks grow with organic traffic; no bot-shaped bursts |
+| D1 `clicks` fallback rows | 0 after purge | Weekly | Keep at 0 |
+| Product snippet errors | Unknown | Weekly | Zero errors; price/availability match page |
+
+## Interpretation rules
+
+- Raw Cloudflare request counts and legacy D1 click totals are not demand metrics. They were dominated by crawlers and click bots.
+- Search Console data lags 2–3 days. Do not judge the 24 December re-crawl, metadata or indexing changes before 7–14 days of fresh impressions.
+- The 25 guides produced ~72% of impressions; product pages produced ~21% with almost no clicks. Prioritise guide CTR and indexation of curated products over adding pages.
+- Identity signals cannot be faked: a real named author/reviewer biography should only be added if a real person supplies their name, background and review responsibility.

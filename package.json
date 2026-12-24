@@ -8,8 +8,10 @@
     "build": "node scripts/fetch-rates.mjs && node scripts/fetch-catalog.mjs && astro build && node scripts/normalize-internal-links.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "node --test",
     "deploy": "node scripts/patch-wrangler-upload.mjs && wrangler pages deploy dist --project-name gadgetstealdeal --branch main --commit-dirty=true",
     "indexnow": "node scripts/indexnow.mjs --all",
+    "clicks:report": "node scripts/click-report.mjs",
     "screenshot": "node scripts/screenshot.mjs",
     "screenshot:pages": "node scripts/screenshot-pages.mjs"
   },

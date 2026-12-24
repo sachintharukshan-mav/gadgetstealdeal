@@ -1,261 +1,164 @@
 ﻿# DealProven
 
-An Astro storefront for AliExpress affiliate deals, built to match the layout and visual system of `gadgetsteal.com` while using original branding and content.
+An Astro affiliate deals site for AliExpress home, car, pet and tech gadgets, deployed on Cloudflare Pages. Prices come from our own D1 price history, not the seller's list-price banner.
 
-> Rebranded to **DealProven**. The Cloudflare project, D1 database and GitHub repository intentionally retain their existing `gadgetstealdeal` identifiers so deployments and automation keep working.
+The Cloudflare project, D1 database and GitHub repository retain the original `gadgetstealdeal` identifiers so deployments and automation keep working.
 
-## Current status
+## Current status (24 December 2026)
 
-- Live preview: **https://gadgetstealdeal.pages.dev**
-- **3,100+ real AliExpress products** in the live catalogue (3,132 active rows in D1 and 473 verified drops at the time of writing)
-- **3,900+ static pages** built from the live catalogue (3,933 sitemap URLs)
-- **24 categories**, led by Car & Auto Gadgets (499), Gaming & Controllers (247), TV & Audio (229), Kitchen Gadgets (228), Home Office & Desk (188), Baby & Kids (171), Smart Home & Lighting (165), Smart Speakers & Displays (157), Toys & Hobby (128), Cleaning & Organization (125), Air Purifiers & Climate (98) and Personal Care & Grooming (98)
-- **Real price tracking**: D1 stores every price check; the catalogue carries lowest-ever, 30-day low, tracked average, previous price and last-drop fields
-- **Honest drop labels**: `Lowest we've seen` only after 7 days / 4 checks; `Good price` at 10% below the tracked average or within 3% of the 30-day low; `Dropped [date]` only at 3%+ and $2+ below the previous tracked price, with the original baseline preserved
-- **`/price-drops`** page: the 100 largest verified drops from the last 30 days, with previous price, current price and drop percentage
-- **Product page “Why it's a deal”**: previous tracked price and date, lowest tracked price, tracked average, and the caveat that the seller's list price is not necessarily a price it sold at
-- **12 full feature buying guides** with unique content, quick answers, key takeaways, comparison tables, pros/cons, live product picks and FAQ schema
-- **"Hottest selling right now"** homepage section, ranked by AliExpress recent order volume with one product per category
-- **`/best-sellers`** page: top 100 by orders, category filters, rank badges and an ItemList schema
-- "Today's top deals" ranks by verified drop + popularity; "Top Picks" ranks by popularity
-- Popular buying guides grid is now 3 columns and 18 cards, with the 12 feature guides first
-- **Multi-currency display**: USD base, with EUR/GBP/CAD/AUD/INR/BRL/JPY estimates and a header selector; schema and saved alerts stay in USD
-- **Canonical and sitemap URLs use trailing slashes**, matching the URLs Cloudflare Pages serves
-- **Editorial Team author page**, **editorial policy**, and **`llms.txt`** for AEO/E-E-A-T
-- Home, category, product, search, all-products, special-offers, brands, articles, cart and account UI
-- Cloudflare Pages Functions for affiliate redirects, newsletter and contact
-- `/go/:id` verified against the production D1 database
-- Newsletter submission verified end-to-end
-- D1 schema and taxonomy seed applied
-- AliExpress Affiliate API sync validated across 24 collections
-- Catalogue enforces a **90% positive product-evaluation floor**, image-based dedupe, per-category caps and accessory exclusions
-- Category pages use live order counts and seller scores (not invented review counts)
-- Shared `/data/catalog.json` powers search, cart and account instead of inlining the catalogue into each page
+- Live site: **https://dealproven.com** (production alias of `gadgetstealdeal` Cloudflare Pages project)
+- Domain first registered 17 December 2026; the site is a new domain with no earned backlinks yet
+- **4,136 active products** tracked in D1 (81k+ recorded price checks; 1,674 listings retired)
+- **Curated indexable catalogue: 295 allowlisted IDs, 286 live** — 3,850 other active product pages render with `noindex, follow` and are excluded from sitemap and public listings
+- **360 sitemap URLs**: 286 product pages, 24 category hubs, 25 guides, index and support pages
+- **146 verified price drops** in the 30-day window (at the 24 December build)
+- **25 buying guides**, including two longform data articles and 15 structured guides with quick answers, comparisons, pros/cons and FAQ schema
+- Image delivery uses AliExpress CDN size variants (`220/300/640/960`) with `srcset`, lazy loading below the fold, and eager/fetch-priority for the LCP image on home, category and product pages; R2 mirroring is not enabled
+- `/go/:id` accepts only browser navigations with the JavaScript-set `dp_visit` cookie and same-origin referrer; rejected traffic gets 404. Accepted clicks log to Analytics Engine dataset `gsd_clicks` (D1 fallback is off/empty).
+- Cloudflare WAF rate limit on `/go/`: 5 requests per 10 seconds per IP/colo, 10 second block (zone rule, not stored in git)
+- `www.dealproven.com` → apex is a Cloudflare account Bulk Redirect (`dealproven_www_redirects`); no edge middleware runs for HTML
+- Turnstile widgets are static markup and lazy-load the Turnstile script when a form nears the viewport or is focused
+- Account features (Clerk) are dormant: no Clerk keys are configured in production. Newsletter/contact have Resend and Turnstile secrets configured in Pages.
 
-### Still pending
+### Open follow-ups
 
-- Custom domain `dealproven.com` is not registered yet
-- R2 is not enabled on the account; product images currently use AliExpress hotlinks
-- **GitHub Actions is connected**: [sachintharukshan-mav/gadgetstealdeal](https://github.com/sachintharukshan-mav/gadgetstealdeal) runs the sync, D1 export, build and deploy every 6 hours
-- Clerk keys are missing, so account login/saved deals/alerts are dormant
-- Resend keys are missing, so newsletter/contact only write to D1
-- Air Fryers is still thin (9 products) because the affiliate feed for that keyword is dominated by liners and accessories; the current set is quality-filtered rather than padded
-- “Lowest we've seen” / “Good price” labels will start appearing after 7 days of scheduled price history; until then the UI shows “Checked”
+- Add real named author/reviewer profiles once a real person owns that role; do not invent credentials
+- Enable R2 (or another image mirror) if AliExpress hotlink risk becomes material
+- Clerk account launch (including deletion flow) only if accounts/alerts become a priority
+- Content growth: only expand guide/category coverage where GSC impressions justify it
+- External distribution and link earning remain manual (data-led outreach using the price-history studies)
+
+## Docs and measurement
+
+- [`docs/measurement.md`](docs/measurement.md) — GSC baseline, pre/post metrics, weekly checks and targets
+- `npm run clicks:report` — accepted click totals by day, placement, country, product and recent referrer from Analytics Engine
+- `npm test` — Node test suite for bot detection, curation, longform parsing and sync logic
+
+Search Console / Bing Webmaster data is not fetched by code; export GSC Performance and Page indexing reports after 7–14 days and update the baseline.
 
 ## Stack
 
 - Astro 7 + Tailwind CSS 4
-- Cloudflare Pages + Pages Functions
-- Cloudflare D1 (R2 mirroring is planned; not enabled yet)
-- GitHub Actions for the 6-hour AliExpress sync
-- Resend (newsletter/contact), Clerk (accounts - keys still required)
-- Decap CMS + GitHub for guides (next step)
+- Cloudflare Pages Direct Upload + Pages Functions (`/go/*`, `/api/*`)
+- Cloudflare D1 (`gadgetstealdeal` database, binding `DB`)
+- Cloudflare Analytics Engine (`CLICK_EVENTS` → `gsd_clicks`)
+- GitHub Actions for the AliExpress sync/build/deploy and weekly alerts
+- Resend for newsletter/contact email; Clerk is wired conditionally but not active
 
 ## Local development
 
+Requires Node 22+ (Node 24 used locally).
+
 ```bash
 npm install
-node scripts/export-catalog.mjs   # requires CF_* values in .env
+node scripts/export-catalog.mjs   # reads D1 using CF_* values in .env, writes src/data/catalog.json
 npm run dev
 ```
 
-`src/data/catalog.json` is generated from the active D1 rows and is not committed.
-The 6-hour workflow regenerates it before every build.
-
-The site runs at `http://127.0.0.1:4321`.
-
-Build and validation:
+Site runs at `http://127.0.0.1:4321`.
 
 ```bash
-npm run check
-node --test scripts/lib/price-metrics.test.mjs scripts/lib/sync-plan.test.mjs scripts/lib/form-handlers.test.mjs
-npm run build
+npm test
+npm run build          # fetch rates/catalog, astro build, normalize internal links
+npm run clicks:report  # accepted clicks from Analytics Engine
 ```
 
-Screenshots (requires Google Chrome):
+`src/data/catalog.json` and root `catalog.json` are generated and gitignored. A fresh checkout needs either `.env` credentials for `export-catalog` or a catalog snapshot.
 
-```bash
-npm run screenshot
-node scripts/screenshot-pages.mjs
-```
+Useful `.env` variable names (see `.env.example`): `CF_ACCOUNT_ID`, `CF_D1_DATABASE_ID`, `CF_API_TOKEN`, `ALIEXPRESS_APP_KEY` / `ALIEXPRESS_APP_SECRET` / `ALIEXPRESS_TRACKING_ID` (or `AE_*` aliases), `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`, `GITHUB_TOKEN`.
 
-## Cloudflare setup
+## Cloudflare setup and deployment
 
-1. Create a Cloudflare account and add `dealproven.com`.
-2. Create a Pages project connected to this repository.
-   - Build command: `npm run build`
-   - Output directory: `dist`
-3. Create a D1 database named `gadgetstealdeal`. R2 image mirroring is optional and not enabled yet.
-4. Put the D1 database ID into `wrangler.toml`.
-5. Apply the schema and seed remotely:
+1. Pages project `gadgetstealdeal` builds `dist` and serves `dealproven.com` + `www.dealproven.com`.
+2. D1 database `gadgetstealdeal` (id in `wrangler.toml`) binds as `DB`.
+3. `wrangler.toml` declares `CLICK_EVENTS` (`gsd_clicks`) Analytics Engine binding.
+4. Production Pages env vars: `SITE_URL`, `MARKET_COUNTRY`, `MARKET_CURRENCY`, `PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY` (plus any `NEWSLETTER_FROM`, `CONTACT_TO`, `CONTACT_FROM` already configured there).
+5. `public/_routes.json` sends only `/go/*` and `/api/*` to Pages Functions. HTML, sitemaps, assets and data are static and do not consume Function requests.
+6. `www` → apex is handled by the account Bulk Redirect list `dealproven_www_redirects` (source `www.dealproven.com/`, target `https://dealproven.com/`, 301, subpath + query preservation).
+7. Cloudflare zone rate-limit rule covers `/go/`; the code gate in `functions/go/[id].ts` + `functions/_bots.mjs` enforces the cookie/referrer/header checks.
 
-```bash
-npx wrangler d1 execute gadgetstealdeal --remote --file=db/schema.sql
-npx wrangler d1 execute gadgetstealdeal --remote --file=db/seed.sql
-```
+### Deploying
 
-6. Bind D1 as `DB` in the Pages project settings (or use `wrangler.toml`).
-7. Add the custom domain `dealproven.com` and `www`.
+GitHub Actions workflow `.github/workflows/sync.yml` is the normal deploy path. It runs hourly, checks whether the six-hour sync is due (`.env`/secrets provide D1 credentials), syncs AliExpress, exports D1 to `src/data/catalog.json`, builds and deploys, then submits the 360 sitemap URLs to IndexNow.
 
-### Deploying a large build
+Manual deploy-only dispatch:
 
-The site builds 3,400+ pages. Wrangler 4.170 groups Pages asset uploads into 40 MB requests, which Cloudflare intermittently rejects on large sites. Deploy with:
+- GitHub → Actions → "Sync AliExpress catalog" → Run workflow → `deploy_only: true` (does not call AliExpress; exports current D1 catalog and deploys).
+- Locally: `npm run deploy`. It applies `scripts/patch-wrangler-upload.mjs` (Pages asset uploader buckets at 4 MB / 60 files, concurrency 3, capped backoff, extra retries) because the default 40 MB buckets intermittently fail on this repository size. A local upload of the full build is slow on residential upload (~30 min observed); prefer the GitHub workflow.
 
-```bash
-npm run deploy
-```
+## Catalogue curation
 
-`scripts/patch-wrangler-upload.mjs` switches the uploader to 1 MB / 40-file requests, serial uploads and persistent retries. A fresh `npm install` resets the patch; the script applies it again automatically.
+`src/data/curated-products.json` is the single indexable allowlist. Current rules:
 
-### Routes
+- all active GSC-showing product pages (Dec 16–22 export: 99 live products)
+- active editorially referenced products (guide picks and inline product links; 48)
+- top 7 per category (24 categories covered) ranked by verified drop, history depth, orders and seller evaluation
+- total 295 IDs; 286 live active at this baseline
 
-`public/_routes.json` sends only these paths to Pages Functions:
+How the flag flows:
 
-- `/go/*` â€” affiliate redirect
-- `/api/*` â€” newsletter, contact and account endpoints
+- `scripts/lib/curation.mjs` parses the allowlist; `export-catalog.mjs` and `fetch-catalog.mjs` set `indexable` on every active product by ID.
+- `src/data/site.ts` exposes `curatedProducts`; home, category, `/products`, `/price-drops`, `/special-offers`, `/best-sellers`, `/gifts`, `/brands`, related products and guide fallback picks list only curated products.
+- `src/pages/products/[slug].astro` still builds every active product page; non-curated pages carry `noindex, follow`.
+- `astro.config.mjs` sitemap filter includes only curated product slugs and uses `lastPriceChangeAt` (fallback first seen) for product/category `lastmod`.
+- `scripts/export-catalog.mjs` writes product rows plus `lastPriceChangeAt`; `scripts/fetch-catalog.mjs` applies curation when a snapshot URL is configured.
 
-Static pages and images bypass Functions, so they do not consume the 100k Workers requests/day free allowance.
-
-### Catalogue curation
-
-`src/data/curated-products.json` is the single indexable allowlist (currently under 300 product IDs). The pipeline uses it everywhere:
-
-- `scripts/export-catalog.mjs` and `scripts/fetch-catalog.mjs` add an `indexable` flag to each product row by ID.
-- `src/pages/products/[slug].astro` renders non-curated products with `noindex, follow`; `astro.config.mjs` keeps only curated product URLs in the sitemap and uses price-change dates for `lastmod`.
-- Home, category, product-list, price-drop, special-offer, best-seller, brand and gift listings all read `curatedProducts` so non-indexable pages have no internal links.
-- `scripts/sync-aliexpress.mjs` refreshes the allowlisted IDs through `aliexpress.affiliate.productdetail.get` (20 IDs per request, 1.2s spacing) on every sync run, even when keyword discovery misses them.
-
-The list combines active GSC-showing products, editorial picks and links, and the top seven products per category ranked by drop signal, price history, orders and evaluation. Update it by ID; slugs are refreshed from the exported catalogue.
+To update the allowlist, edit IDs in `curated-products.json`; slugs are informational and refreshed from the exported catalogue. Validate with `node --test scripts/lib/curation.test.mjs`.
 
 ## AliExpress sync
 
-Create an app on the AliExpress Open Platform (Affiliate API) and copy:
+Create an AliExpress Affiliate app and set these GitHub Actions secrets (already configured):
 
-- App Key
-- App Secret
-- Tracking ID
+- `ALIEXPRESS_APP_KEY`, `ALIEXPRESS_APP_SECRET`, `ALIEXPRESS_TRACKING_ID`
+- `CF_ACCOUNT_ID`, `CF_D1_DATABASE_ID`, `CF_API_TOKEN` (D1 + Pages deploy)
 
-The 6-hour job (`.github/workflows/sync.yml`) needs these GitHub Actions secrets, which are already set on the repo:
+Each due run (`scripts/sync-aliexpress.mjs --pages=6 --merge`):
 
-- `ALIEXPRESS_APP_KEY`
-- `ALIEXPRESS_APP_SECRET`
-- `ALIEXPRESS_TRACKING_ID`
-- `CF_ACCOUNT_ID`
-- `CF_D1_DATABASE_ID`
-- `CF_API_TOKEN` (D1 edit + Pages deploy)
+1. Queries keyword collections through `aliexpress.affiliate.product.query`.
+2. Refreshes the curated allowlist through `aliexpress.affiliate.productdetail.get` (20 IDs per request, 1.2s spacing, retries on API rate limit), so curated products do not depend on keyword discovery.
+3. Applies filters, dedupe and category caps, then restores curated products that caps or dedupe would drop.
+4. Updates D1 products and price history and retires stale/unseen listings.
 
-The workflow checks once an hour whether the six-hour sync is due; skipped checks do not
-install dependencies, call AliExpress or deploy. This mitigates delayed/dropped GitHub
-scheduled runs without multiplying API usage. Each due run queries AliExpress, upserts
-prices and history into D1, exports the active catalogue to `src/data/catalog.json`,
-builds the static site and deploys it to Pages. Trigger it manually from the Actions tab
-with `workflow_dispatch`; manual runs always bypass the due check.
+D1 free-tier write budget:
 
-### D1 write budget
+- One full write per UTC day (`settings.last_full_sync`) refreshes every discovered product, updates `last_checked_at` and records one history point.
+- Other due runs write only products whose price changed.
+- Products unseen for more than seven days are retired (set `STALE_PRODUCT_DAYS` to adjust). Unused indexes were removed in `db/trim-indexes.sql`.
 
-D1's free tier caps daily row writes. Each row write also maintains every index, so the
-sync keeps its footprint small:
-
-- **One full refresh per UTC day** (tracked in `settings.last_full_sync`) rewrites every
-  product, refreshes `last_checked_at` and records one history point per product.
-- Other due runs only write products whose price changed.
-- Products absent from fresh discovery results for more than seven days are retired;
-  anything seen in the current API run is protected. Retirements trigger a deploy even
-  when no prices changed. Set `STALE_PRODUCT_DAYS` to adjust the conservative grace period.
-- Unused indexes were dropped in `db/trim-indexes.sql`; only category, status and the
-  price-history index remain.
-
-If a run still hits the quota, it fails before the export/build/deploy steps, so a
-half-updated sync is never published.
-
-Run locally without writing to D1:
+Useful variants:
 
 ```bash
-node scripts/sync-aliexpress.mjs --dry
+node scripts/sync-aliexpress.mjs --dry --pages=1 --collection=coffee-makers  # no D1 writes
+node scripts/sync-aliexpress.mjs --curated-only                               # probe allowlist refresh, no D1 writes
+node scripts/sync-aliexpress.mjs --from-catalog                               # import root catalog.json
+node scripts/sync-aliexpress.mjs --audit                                      # pass-rate audit, no writes
+node scripts/sync-aliexpress.mjs --collection=air-fryers --probe="air fryer 5l|digital air fryer"
 ```
 
-This queries the API, filters/deduplicates the results and writes `catalog.json` without touching D1. Useful variants:
+Note: `--curated-only` probe on 24 Dec mapped 278 of 295 allowlisted IDs; the remainder were unavailable/unreturned by the product-detail endpoint at that time. They stay in the allowlist and are retired by the normal stale rule if they do not reappear.
 
-```bash
-# Test one category, one result page
-node scripts/sync-aliexpress.mjs --dry --pages=1 --collection=coffee-makers
+## Click protection and measurement
 
-# Import an existing catalog.json into D1 without querying AliExpress again
-node scripts/sync-aliexpress.mjs --from-catalog
+- `functions/_bots.mjs`: UA/crawler regex + Fetch Metadata checks + `dp_visit` cookie (set by `BaseLayout` inline JS) + same-origin referrer. Fails return `404` with `no-store`.
+- Accepted clicks write one Analytics Engine data point (`blob1` product id, `blob2` placement, `blob3` campaign, `blob4` country, `blob5` referrer, `blob6` category; `double1` 1; `index1` product id). If the binding is unavailable the handler falls back to D1 `clicks`.
+- Legacy bot rows (45,757 rows, 4–24 Dec) archived to `clicks_archive_2026_12_24`; `clicks` held 0 rows at baseline.
+- `scripts/click-report.mjs` queries Analytics Engine SQL and reports accepted clicks (plus D1 fallback count). The AE SQL endpoint does not support `uniq()`; use `count(DISTINCT …)`.
+- `/go/` stays `Disallow` in `robots.txt`; 887 GSC "Blocked by robots.txt" rows were those affiliate URLs and are benign.
+- Referrer policy is `strict-origin-when-cross-origin` in both `public/_headers` and the BaseLayout meta tag; affiliate links use `rel="nofollow sponsored"`.
 
-# Add a new collection without dropping the existing catalogue
-node scripts/sync-aliexpress.mjs --dry --pages=4 --merge --collection=gaming
+## Search Console findings that drove the structure
 
-# Audit pass rates and rejection reasons for every category
-node scripts/sync-aliexpress.mjs --audit
+Baseline details are in [`docs/measurement.md`](docs/measurement.md). Headline points:
 
-# Test candidate keywords against one category's filter before committing
-node scripts/sync-aliexpress.mjs --collection=air-fryers --probe="air fryer 5l|air fryer 6l|digital air fryer"
-```
+- Before pruning: indexed 1.44K; submitted 836/4,296 (19.5%); 2,983 discovered-not-crawled and 806 crawled-not-indexed.
+- 72% of impressions came from 24 article pages; product pages produced 21% of impressions and 2 clicks from 108 pages (85 of them single-impression).
+- Google was crawling and rendering normally; the problems were thin/duplicative catalogue scale, new-domain authority, click bots and delivery bloat.
 
-Local `.env` files may use either the `ALIEXPRESS_*` names or the shorter `AE_APP_KEY` / `AE_APP_SECRET` / `AE_TRACKING_ID` aliases. The GitHub workflow performs an hourly due-check and runs the six-hour D1/export/build/deploy cycle only when needed. R2 is not used.
+## Trust and content pages
 
-## Newsletter and contact
+- `src/pages/editorial-policy.astro` — selection, data limits, pricing, AI assistance, affiliate disclosure, corrections
+- `src/pages/authors/editorial-team.astro` — how the editorial desk works and what it does not claim
+- `src/pages/about.astro` — who we are, what we offer, affiliate model
+- `public/llms.txt` — machine-readable summary
 
-Create a Resend account and verify the sending domain. Add these Pages environment variables:
-
-- `RESEND_API_KEY`
-- `NEWSLETTER_FROM` (e.g. `DealProven <newsletter@dealproven.com>`)
-- `CONTACT_TO`
-- `CONTACT_FROM`
-- `TURNSTILE_SECRET_KEY` and `PUBLIC_TURNSTILE_SITE_KEY` (the public key is embedded at build time; the Turnstile script lazy-loads when a form nears the viewport or is focused)
-
-Newsletter signup reports success only after the pending subscriber is stored and Resend accepts the confirmation email. Confirmation links are idempotent, and `/api/newsletter/unsubscribe?token=...` supports GET and one-click POST unsubscription. Contact reports success only when the message is stored in D1 or delivered by Resend; total storage/delivery failure shows an error instead.
-
-## Accounts
-
-Clerk is wired in conditionally:
-
-- Set `PUBLIC_CLERK_PUBLISHABLE_KEY` and `PUBLIC_ENABLE_ACCOUNTS=true` in the Pages/GitHub build environment. Account links and forms stay hidden unless both are present; without them, login/register/reset URLs show an upfront unavailable message and `/account` is only a local saved-deals list. When enabled, the login and registration pages mount Clerk's sign-in/sign-up UI with the site's orange/navy theme.
-- Set `CLERK_SECRET_KEY` in Pages Functions. The `/api/me`, `/api/saved` and `/api/alerts` endpoints verify the Clerk session and write to D1.
-- The account page loads Clerk client-side, merges local saved deals into the account, and reads saved deals/alerts from D1.
-- Without a publishable key, the custom fallback forms remain visible and show a setup message on submit. This is intentional so the preview never pretends to authenticate.
-
-Still required for a complete account launch:
-
-- Configure the Clerk application domain/proxy and allowed origins.
-- Add account deletion (Clerk user delete + D1 cascade).
-- Test the Clerk flows with real keys on the Pages preview.
-
-The weekly alert digest lives in `.github/workflows/alerts.yml`. It uses `scripts/send-alerts.mjs`, reads `price_alerts` joined to `profiles`/`products`, and sends through Resend. Add `RESEND_API_KEY` and `ALERTS_FROM` as GitHub secrets.
-
-## Content
-
-- `src/data/site.ts` â€” fixture products, categories, guides, FAQ, footer.
-- `src/data/articles.ts` â€” guide sections and product picks.
-- `src/pages` â€” routes.
-- `db/schema.sql` â€” production data model.
-- `db/seed.sql` â€” categories and brands.
-
-The 18 guides are original sample copy; they are intentionally not copied from the reference site.
-
-## Pixel QA
-
-Reference measurements used during the build:
-
-- Container: 1120 px outer / 1072 px content at â‰¥1024
-- Header: 60 px desktop / 52 px mobile
-- Ticker: 60 px desktop (two rows) / 30 px mobile
-- Home hero: 354 px desktop / 264â€“278 px mobile
-- Product card: ~254.5 Ã— 454 px at 1440; 174 px wide mobile
-- Grid: 4 / 3 / 2 columns; gap 18 / 16 / 10â€“12
-- Section padding: 40 px desktop / 32 px mobile
-- Footer: navy, 4 columns, newsletter + wrong-price cards
-
-Run the screenshot scripts and compare at 1440 and 390. The Astro dev toolbar is disabled in `astro.config.mjs`.
-
-## To do before launch
-
-- Register `dealproven.com` and attach it to the Pages project
-- Complete Clerk account integration and saved/alerts APIs
-- Add R2 image mirroring and WebP resizing to the sync job
-- Add Decap CMS for guides/homepage curation
-- Add price-alert digest job (weekly, Resend)
-- Final legal review of affiliate disclosure and privacy pages
-
-
+Guides are drafted with AI assistance and reviewed by the site's editorial desk; the site does not claim hands-on lab tests or invent review scores. If a real named author/reviewer is appointed, add their biography only with their real details.
