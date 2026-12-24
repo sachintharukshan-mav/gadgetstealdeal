@@ -1,6 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
+import TurnstileWidget from "./TurnstileWidget.astro";
 import { footerGroups } from "../data/site";
 ---
 
@@ -37,6 +38,7 @@ import { footerGroups } from "../data/site";
             required
           />
           <button type="submit">Notify me</button>
+          <TurnstileWidget />
           <p class="sr-only" data-form-message aria-live="polite"></p>
         </form>
       </div>

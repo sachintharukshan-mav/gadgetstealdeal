@@ -241,5 +241,53 @@ const website = {
         });
       });
     </script>
+
+    <script is:inline>
+      // Turnstile is only needed when a public form is near the viewport or focused.
+      (() => {
+        const widgets = Array.from(document.querySelectorAll(".cf-turnstile"));
+        if (!widgets.length) return;
+        let requested = false;
+        const loadTurnstile = () => {
+          if (requested) return;
+          requested = true;
+          const script = document.createElement("script");
+          script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+          script.async = true;
+          script.defer = true;
+          script.onload = () => {
+            if (!window.turnstile) return;
+            for (const widget of widgets) {
+              if (widget.dataset.turnstileRendered === "true") continue;
+              try {
+                window.turnstile.render(widget, {
+                  sitekey: widget.dataset.sitekey || "",
+                  theme: widget.dataset.theme || "light",
+                });
+                widget.dataset.turnstileRendered = "true";
+              } catch {}
+            }
+          };
+          document.head.appendChild(script);
+        };
+        if (!("IntersectionObserver" in window)) {
+          loadTurnstile();
+          return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            loadTurnstile();
+          }
+        }, { rootMargin: "600px 0px" });
+        widgets.forEach((widget) => observer.observe(widget));
+        document.addEventListener("focusin", (event) => {
+          const target = event.target;
+          if (target && typeof target.closest === "function" && target.closest("form")) {
+            loadTurnstile();
+          }
+        }, { once: true });
+      })();
+    </script>
   </body>
 </html>

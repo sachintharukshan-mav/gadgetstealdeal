@@ -62,6 +62,8 @@ jobs:
 
       - name: Build
         if: steps.due.outputs.due == 'true' && steps.sync.outputs.skip_deploy != 'true'
+        env:
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAG1OEtdz4gI9tggO' }}
         run: npm run build
 
       - name: Deploy to Cloudflare Pages

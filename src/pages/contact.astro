@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import TurnstileWidget from "../components/TurnstileWidget.astro";
 ---
 
 <BaseLayout
@@ -38,6 +39,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <textarea id="contact-message" name="message" rows="7" required></textarea>
         </div>
         <button class="btn btn-primary" type="submit">Send message</button>
+        <TurnstileWidget />
         <p class="form-note" data-form-message aria-live="polite"></p>
       </form>
 

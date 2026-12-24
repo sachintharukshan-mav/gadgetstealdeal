@@ -1,0 +1,11 @@
+---
+interface Props {
+  theme?: "light" | "dark" | "auto";
+}
+
+const siteKey =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() || "0x4AAAAAAG1OEtdz4gI9tggO";
+const { theme = "light" } = Astro.props;
+---
+
+<div class="cf-turnstile" data-sitekey={siteKey} data-theme={theme}></div>

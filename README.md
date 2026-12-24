@@ -192,7 +192,7 @@ Create a Resend account and verify the sending domain. Add these Pages environme
 - `NEWSLETTER_FROM` (e.g. `DealProven <newsletter@dealproven.com>`)
 - `CONTACT_TO`
 - `CONTACT_FROM`
-- `TURNSTILE_SECRET_KEY` and `PUBLIC_TURNSTILE_SITE_KEY` (set both or neither; the site injects the widget when the public key is present)
+- `TURNSTILE_SECRET_KEY` and `PUBLIC_TURNSTILE_SITE_KEY` (the public key is embedded at build time; the Turnstile script lazy-loads when a form nears the viewport or is focused)
 
 Newsletter signup reports success only after the pending subscriber is stored and Resend accepts the confirmation email. Confirmation links are idempotent, and `/api/newsletter/unsubscribe?token=...` supports GET and one-click POST unsubscription. Contact reports success only when the message is stored in D1 or delivered by Resend; total storage/delivery failure shows an error instead.
 
@@ -244,7 +244,6 @@ Run the screenshot scripts and compare at 1440 and 390. The Astro dev toolbar is
 - Complete Clerk account integration and saved/alerts APIs
 - Add R2 image mirroring and WebP resizing to the sync job
 - Add Decap CMS for guides/homepage curation
-- Add Turnstile to public forms
 - Add price-alert digest job (weekly, Resend)
 - Final legal review of affiliate disclosure and privacy pages
 
