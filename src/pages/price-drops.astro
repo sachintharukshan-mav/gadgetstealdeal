@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { latestGuides, priceDrops, priceDropsByPercent, site, formatMoney } from "../data/site";
+import NumberedPagination from "../components/NumberedPagination.astro";
+import { PRICE_DROPS_PER_PAGE, priceDropsForPage, totalPriceDropPages } from "../lib/price-drops";
+import { latestGuides, priceDrops, site, formatMoney } from "../data/site";
 const studyGuide = latestGuides.find((guide) => guide.tag === "Data Study");
 const roundupGuide = latestGuides.find((guide) => guide.tag === "Price Drops");
 
@@ -11,30 +13,24 @@ const checkedDate = new Date(site.lastCheckedAt).toLocaleDateString("en-GB", {
   year: "numeric",
   timeZone: "UTC",
 });
-const bySaving = priceDrops.slice(0, 100);
-const byPercent = priceDropsByPercent.slice(0, 100);
-const byUnder25 = priceDrops.filter((p) => (p.price ?? Infinity) < 25).slice(0, 100);
-const byOver100 = priceDrops.filter((p) => (p.price ?? 0) >= 100).slice(0, 100);
+const items = priceDropsForPage(1);
+const totalPages = totalPriceDropPages;
+const start = 1;
+const end = items.length;
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "DealProven verified price drops",
   description:
     "AliExpress products whose current price is below the last price recorded by DealProven.",
-  numberOfItems: priceDrops.length,
-  itemListElement: priceDrops.slice(0, 10).map((product, index) => ({
+  numberOfItems: items.length,
+  itemListElement: items.slice(0, 10).map((product, index) => ({
     "@type": "ListItem",
     position: index + 1,
     url: `https://dealproven.com/products/${product.slug}/`,
     name: product.title,
   })),
 };
-const views = [
-  { key: "saving", label: "Biggest $ savings", items: bySaving },
-  { key: "percent", label: "Biggest % drops", items: byPercent },
-  { key: "under25", label: "Under $25", items: byUnder25 },
-  { key: "over100", label: "$100+ deals", items: byOver100 },
-];
 ---
 
 <BaseLayout
@@ -85,50 +81,32 @@ const views = [
       {priceDrops.length > 0 ? (
         <>
           <p class="price-drops-meta">
-            Last checked {checkedDate}. Showing the largest verified drops of{" "}
-            {priceDrops.length} from the last 30 days. Default view ranks by real dollar savings.
+            Last checked {checkedDate}. Showing {start}–{end} of {priceDrops.length} verified drops
+            from the last 30 days, ranked by real dollar savings.
           </p>
-          <div class="drop-tabs" role="tablist" aria-label="Price drop views">
-            {views.map((view, index) => (
-              <button
-                type="button"
-                role="tab"
-                class:list={["drop-tab", { "is-active": index === 0 }]}
-                aria-selected={index === 0 ? "true" : "false"}
-                data-drop-tab={view.key}
-              >
-                {view.label}
-                <span class="figure">{view.items.length}</span>
-              </button>
-            ))}
+          <div class="product-grid">
+            {items.map((product) => {
+              const saving = product.previousPrice != null && product.price != null
+                ? Math.max(0, product.previousPrice - product.price)
+                : 0;
+              return (
+                <div class="price-drop-item">
+                  <div class="price-drop-summary">
+                    <span class="price-drop-pct">−{(product.lastDropPct ?? 0).toFixed(0)}%</span>
+                    <span class="price-drop-prices">
+                      {product.previousPrice != null && (
+                        <s data-price-usd={product.previousPrice}>{formatMoney(product.previousPrice)}</s>
+                      )}
+                      <strong data-price-usd={product.price}>{formatMoney(product.price)}</strong>
+                    </span>
+                    {saving > 0 && <span class="price-drop-saving">Save <span data-price-usd={saving}>{formatMoney(saving)}</span></span>}
+                  </div>
+                  <ProductCard product={product} placement="price-drops" />
+                </div>
+              );
+            })}
           </div>
-
-          {views.map((view, index) => (
-            <div class:list={["drop-view", { "is-active": index === 0 }]} data-drop-view={view.key} hidden={index !== 0}>
-              <div class="product-grid">
-                {view.items.map((product) => {
-                  const saving = product.previousPrice != null && product.price != null
-                    ? Math.max(0, product.previousPrice - product.price)
-                    : 0;
-                  return (
-                    <div class="price-drop-item">
-                      <div class="price-drop-summary">
-                        <span class="price-drop-pct">−{(product.lastDropPct ?? 0).toFixed(0)}%</span>
-                        <span class="price-drop-prices">
-                          {product.previousPrice != null && (
-                            <s data-price-usd={product.previousPrice}>{formatMoney(product.previousPrice)}</s>
-                          )}
-                          <strong data-price-usd={product.price}>{formatMoney(product.price)}</strong>
-                        </span>
-                        {saving > 0 && <span class="price-drop-saving">Save <span data-price-usd={saving}>{formatMoney(saving)}</span></span>}
-                      </div>
-                      <ProductCard product={product} placement="price-drops" />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+          <NumberedPagination current={1} total={totalPages} base="/price-drops" />
         </>
       ) : (
         <div class="price-drops-empty">
@@ -157,24 +135,4 @@ const views = [
       </div>
     </section>
   </div>
-
-  <script>
-    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-drop-tab]"));
-    const views = Array.from(document.querySelectorAll<HTMLElement>("[data-drop-view]"));
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const key = tab.dataset.dropTab;
-        tabs.forEach((item) => {
-          const active = item === tab;
-          item.classList.toggle("is-active", active);
-          item.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        views.forEach((view) => {
-          const active = view.dataset.dropView === key;
-          view.hidden = !active;
-          view.classList.toggle("is-active", active);
-        });
-      });
-    });
-  </script>
 </BaseLayout>

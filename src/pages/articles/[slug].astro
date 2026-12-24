@@ -7,6 +7,7 @@ import { sectionsForGuide, picksForGuide, productById, categorySlugForTag } from
 import { guideContent } from "../../data/guide-content";
 import { longformArticles, ARTICLE_CAMPAIGN } from "../../data/longform";
 import { parseLongformMarkdown, groupLongformSections, renderInlineMarkdown } from "../../lib/longform-markdown";
+import { imageVariant } from "../../lib/images";
 
 export const getStaticPaths = () =>
   popularGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
@@ -341,7 +342,7 @@ const faqSchema = faqItems.length
                 <div class="article-picks">
                   {picks.map((product) => (
                     <div class="article-pick">
-                      <img src={product.image} alt="" width="120" height="120" loading="lazy" />
+                      <img src={imageVariant(product.image, 300)} alt="" width="120" height="120" loading="lazy" decoding="async" />
                       <div class="article-pick-copy">
                         <strong>{product.shortTitle}</strong>
                         <span><span data-price-usd={product.price}>{formatMoney(product.price)}</span> at AliExpress</span>
@@ -375,7 +376,7 @@ const faqSchema = faqItems.length
                       const product = productById(id);
                       return (
                         <div class="article-pick">
-                          <img src={product.image} alt="" width="120" height="120" loading="lazy" />
+                          <img src={imageVariant(product.image, 300)} alt="" width="120" height="120" loading="lazy" decoding="async" />
                           <div class="article-pick-copy">
                             <strong>{product.shortTitle}</strong>
                             <span><span data-price-usd={product.price}>{formatMoney(product.price)}</span> at AliExpress</span>
@@ -456,7 +457,7 @@ const faqSchema = faqItems.length
           {related.map((item) => (
             <a class="related-article" href={`/articles/${item.slug}`}>
               <span class="related-date">{formatDate(item.date)}</span>
-              <span class="related-thumb"><img src={item.image} alt="" width="112" height="72" loading="lazy" /></span>
+              <span class="related-thumb"><img src={imageVariant(item.image, 300)} alt="" width="112" height="72" loading="lazy" decoding="async" /></span>
               <span class="related-copy">
                 <strong>{item.title}</strong>
                 <span>{item.excerpt}</span>
@@ -484,7 +485,7 @@ const faqSchema = faqItems.length
           <h2>More guides</h2>
           {related.map((item) => (
             <a href={`/articles/${item.slug}`}>
-              <img src={item.image} alt="" width="56" height="56" loading="lazy" />
+              <img src={imageVariant(item.image, 220)} alt="" width="56" height="56" loading="lazy" decoding="async" />
               <span>{item.title}</span>
             </a>
           ))}

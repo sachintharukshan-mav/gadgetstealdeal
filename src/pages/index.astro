@@ -8,6 +8,7 @@ import CategoryGrid from "../components/CategoryGrid.astro";
 import GuideList from "../components/GuideList.astro";
 import Icon from "../components/Icon.astro";
 import TurnstileWidget from "../components/TurnstileWidget.astro";
+import { imageVariant } from "../lib/images";
 import {
   homepageDeals,
   homepageTopPicks,
@@ -130,7 +131,7 @@ const categoryRows = focusOrder
         {promoItems.map((item) => (
           <a href={`/products/${item.slug}`}>
             <span class="pct">{item.discount}%</span>
-            <img src={item.image} alt="" width="44" height="44" loading="lazy" />
+            <img src={imageVariant(item.image, 220)} alt="" width="44" height="44" loading="lazy" decoding="async" />
             <span class="name">{item.title}</span>
           </a>
         ))}
@@ -157,7 +158,7 @@ const categoryRows = focusOrder
       {categoryRows.map((category) => (
         <a class="category-row" href={`/categories/${category.slug}`}>
           <span class="category-row-img">
-            <img src={category.image} alt="" width="56" height="56" loading="lazy" />
+            <img src={imageVariant(category.image, 220)} alt="" width="56" height="56" loading="lazy" decoding="async" />
           </span>
           <span class="category-row-copy">
             <h3>{category.name}</h3>

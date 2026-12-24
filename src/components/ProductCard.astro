@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import { imageSrcSet, imageVariant } from "../lib/images";
 import { formatMoney, hotProductIds, isVerifiedDrop, type Product } from "../data/site";
 
 interface Props {
@@ -30,16 +31,20 @@ const trackedSaving = trackedDrop && product.previousPrice != null && product.pr
   : null;
 const evaluationPct = product.sellerRating;
 const orders = product.recentOrders ?? product.reviewCount ?? 0;
+const cardImage = imageVariant(product.image, 640);
+const cardImageSrcSet = imageSrcSet(product.image, [220, 300, 640]);
 ---
 
 <article class="product-card">
   <div class="product-media">
     <a href={detailsHref} tabindex="-1" aria-hidden="true">
       <img
-        src={product.image}
+        src={cardImage}
+        srcset={cardImageSrcSet}
+        sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 48vw"
         alt={product.alt}
-        width="800"
-        height="800"
+        width="640"
+        height="640"
         loading="lazy"
         decoding="async"
       />

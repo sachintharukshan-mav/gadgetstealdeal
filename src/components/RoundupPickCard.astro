@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import { imageSrcSet, imageVariant } from "../lib/images";
 import { formatDate, formatMoney } from "../data/site";
 import type { LongformPick } from "../data/longform";
 
@@ -8,6 +9,8 @@ interface Props {
 }
 
 const { pick } = Astro.props;
+const pickImage = imageVariant(pick.image, 640);
+const pickImageSrcSet = imageSrcSet(pick.image, [220, 300, 640]);
 const goParams = new URLSearchParams({ p: pick.placement });
 if (pick.campaign) goParams.set("src", pick.campaign);
 const goHref = `/go/${pick.id}?${goParams.toString()}`;
@@ -18,7 +21,9 @@ const orders = pick.orders.toLocaleString("en-US");
 <div class="roundup-pick-card">
   <a class="roundup-pick-media" href={detailsHref} tabindex="-1" aria-hidden="true">
     <img
-      src={pick.image}
+      src={pickImage}
+      srcset={pickImageSrcSet}
+      sizes="(min-width: 768px) 240px, 42vw"
       alt={pick.alt}
       width="240"
       height="240"

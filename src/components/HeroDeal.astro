@@ -1,15 +1,18 @@
 ---
 import Icon from "./Icon.astro";
+import { imageSrcSet, imageVariant } from "../lib/images";
 import { heroProduct, formatMoney, isVerifiedDrop, site } from "../data/site";
 const product = heroProduct;
 const verifiedDrop = isVerifiedDrop(product);
 const headlinePct = verifiedDrop ? Math.round(product.lastDropPct ?? 0) : product.discount;
 const comparisonPrice = verifiedDrop ? product.previousPrice : product.listPrice;
+const heroImage = imageVariant(product.image, 960);
+const heroImageSrcSet = imageSrcSet(product.image, [640, 960]);
 ---
 
 <section class="wrap lead-section" aria-labelledby="home-heading">
   <div class="masthead">
-    <h1 id="home-heading">{site.name}</h1>
+    <h1 id="home-heading">Verified AliExpress price drops on home gadgets</h1>
     <p class="updated">
       Updated <time datetime={site.lastCheckedAt} data-bo-ago>{site.updatedLabel}</time>
     </p>
@@ -42,10 +45,12 @@ const comparisonPrice = verifiedDrop ? product.previousPrice : product.listPrice
     <div class="hero-body">
       <div class="hero-image">
         <img
-          src={product.image}
+          src={heroImage}
+          srcset={heroImageSrcSet}
+          sizes="(min-width: 1024px) 420px, (min-width: 640px) 42vw, 92vw"
           alt={product.alt}
-          width="800"
-          height="800"
+          width="960"
+          height="960"
           loading="eager"
           fetchpriority="high"
           decoding="async"

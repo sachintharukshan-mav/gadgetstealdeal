@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProductCard from "../../../components/ProductCard.astro";
+import NumberedPagination from "../../../components/NumberedPagination.astro";
+import {
+  PRICE_DROPS_PER_PAGE,
+  priceDropsForPage,
+  totalPriceDropPages,
+} from "../../../lib/price-drops";
+import { formatMoney, priceDrops, site } from "../../../data/site";
+
+export const getStaticPaths = () =>
+  Array.from({ length: Math.max(0, totalPriceDropPages - 1) }, (_, index) => {
+    const page = index + 2;
+    return { params: { page: String(page) }, props: { page } };
+  });
+
+const { page } = Astro.props;
+const items = priceDropsForPage(page);
+const start = (page - 1) * PRICE_DROPS_PER_PAGE + 1;
+const end = start + items.length - 1;
+const checkedDate = new Date(site.lastCheckedAt).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<BaseLayout
+  title={`Verified Price Drops - Page ${page}`}
+  description="Products whose current AliExpress price is below the last price recorded by DealProven. We compare against our own price history, not the seller's list price."
+  noindex
+>
+  <div class="wrap">
+    <div class="page-intro">
+      <h1>Price Drops</h1>
+      <p>
+        Products whose current AliExpress price is below the last price we recorded, compared
+        against our own tracking history rather than the seller's list price.
+      </p>
+      <div class="page-rule"></div>
+    </div>
+
+    <section class="section" aria-labelledby="price-drops-list">
+      <div class="section-head">
+        <h2 id="price-drops-list">Verified drops</h2>
+        <span class="count figure">{priceDrops.length}</span>
+      </div>
+      <p class="price-drops-meta">
+        Last checked {checkedDate}. Showing {start}–{end} of {priceDrops.length} verified drops from
+        the last 30 days, ranked by real dollar savings.
+      </p>
+      <div class="product-grid">
+        {items.map((product) => {
+          const saving = product.previousPrice != null && product.price != null
+            ? Math.max(0, product.previousPrice - product.price)
+            : 0;
+          return (
+            <div class="price-drop-item">
+              <div class="price-drop-summary">
+                <span class="price-drop-pct">−{(product.lastDropPct ?? 0).toFixed(0)}%</span>
+                <span class="price-drop-prices">
+                  {product.previousPrice != null && (
+                    <s data-price-usd={product.previousPrice}>{formatMoney(product.previousPrice)}</s>
+                  )}
+                  <strong data-price-usd={product.price}>{formatMoney(product.price)}</strong>
+                </span>
+                {saving > 0 && <span class="price-drop-saving">Save <span data-price-usd={saving}>{formatMoney(saving)}</span></span>}
+              </div>
+              <ProductCard product={product} placement="price-drops" />
+            </div>
+          );
+        })}
+      </div>
+      <NumberedPagination current={page} total={totalPriceDropPages} base="/price-drops" />
+      <p class="cat-back-link">
+        <a href="/price-drops/">Back to the first page of verified drops</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

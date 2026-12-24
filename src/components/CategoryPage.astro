@@ -3,7 +3,6 @@ import ProductCard from "./ProductCard.astro";
 import NumberedPagination from "./NumberedPagination.astro";
 import {
   activeBrands,
-  formatMoney,
   homeCategories,
   popularGuides,
   productsForBrand,
@@ -12,7 +11,7 @@ import {
   type Product,
 } from "../data/site";
 import { categoryContent } from "../data/category-content";
-import { allProductsForCategory } from "../lib/categories";
+import { imageSrcSet, imageVariant } from "../lib/images";
 
 interface Props {
   category: Category;
@@ -46,11 +45,8 @@ const categoryBrands = activeBrands
   .filter((entry) => entry.count > 0)
   .sort((a, b) => b.count - a.count);
 
-const indexProducts = isFirstPage
-  ? [...allProductsForCategory(category)].sort((a, b) =>
-      a.shortTitle.localeCompare(b.shortTitle, "en", { sensitivity: "base" }),
-    )
-  : [];
+const categoryImage = imageVariant(category.image, 640);
+const categoryImageSrcSet = imageSrcSet(category.image, [300, 640]);
 
 const faqSchema =
   isFirstPage && content && content.faqs.length > 0
@@ -94,7 +90,17 @@ const sortOptions = [
     <div class="cat-rule"></div>
   </div>
   <div class="cat-image">
-    <img src={category.image} alt="" width="560" height="373" loading="eager" />
+    <img
+      src={categoryImage}
+      srcset={categoryImageSrcSet}
+      sizes="(min-width: 640px) 560px, 92vw"
+      alt=""
+      width="560"
+      height="373"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
   </div>
 </section>
 
@@ -214,24 +220,6 @@ const sortOptions = [
           {content.checks.map((check) => <li>{check}</li>)}
         </ul>
       </section>
-
-      {indexProducts.length > 0 && (
-        <details class="cat-index">
-          <summary>
-            <span class="cat-block-title">All {indexProducts.length} products in {category.name}</span>
-          </summary>
-          <ul class="cat-index-list">
-            {indexProducts.map((product) => (
-              <li>
-                <a href={`/products/${product.slug}`}>{product.shortTitle}</a>
-                <span class="figure" data-price-usd={product.price ?? undefined}>
-                  {formatMoney(product.price)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
 
       <section class="cat-faqs" aria-labelledby="cat-faq-heading">
         <h2 id="cat-faq-heading" class="cat-block-title">Questions about {category.name}</h2>

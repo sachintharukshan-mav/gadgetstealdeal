@@ -14,6 +14,7 @@ import {
   type Product,
 } from "../../data/site";
 import { categoryContent } from "../../data/category-content";
+import { imageSrcSet, imageVariant } from "../../lib/images";
 
 export const getStaticPaths = () =>
   allProducts.map((product) => ({
@@ -26,6 +27,8 @@ interface Props {
 }
 
 const { product } = Astro.props;
+const mainImage = imageVariant(product.image, 960);
+const mainImageSrcSet = imageSrcSet(product.image, [640, 960]);
 const categoryHref = `/categories/${product.categorySlug}`;
 const related = [
   ...products.filter((item) => item.categorySlug === product.categorySlug && item.id !== product.id),
@@ -284,12 +287,15 @@ const breadcrumbSchema = {
     <aside class="product-gallery" aria-label="Product images">
       <div class="product-plate">
         <img
-          src={product.image}
+          src={mainImage}
+          srcset={mainImageSrcSet}
+          sizes="(min-width: 900px) 480px, 92vw"
           alt={product.alt}
-          width="800"
-          height="800"
+          width="960"
+          height="960"
           loading="eager"
           fetchpriority="high"
+          decoding="async"
         />
         {product.droppedLabel ? (
           <span class="product-flag">Verified price drop</span>
@@ -300,7 +306,7 @@ const breadcrumbSchema = {
       <div class="product-thumbs">
         {gallery.map((image, index) => (
           <button type="button" class:list={{ "is-active": index === 0 }} aria-label={`View image ${index + 1}`}>
-            <img src={image} alt="" width="144" height="144" loading="lazy" />
+            <img src={imageVariant(image, 300)} alt="" width="144" height="144" loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -682,7 +688,7 @@ const breadcrumbSchema = {
         </div>
         <div class="inline-product">
           <div class="inline-product-main">
-            <img src={product.image} alt="" width="160" height="160" loading="lazy" />
+            <img src={imageVariant(product.image, 300)} alt="" width="160" height="160" loading="lazy" decoding="async" />
             <strong>{product.shortTitle}</strong>
           </div>
           <p class="inline-price" data-price-usd={product.price}>{formatMoney(product.price)}</p>
