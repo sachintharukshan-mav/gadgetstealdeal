@@ -1,6 +1,6 @@
 import { curatedProducts, homeCategories, type Category, type Product } from "../data/site";
 
-export const PER_PAGE = 24;
+export const PER_PAGE = 30;
 
 export const categoryBySlug = (slug: string): Category | undefined =>
   homeCategories.find((category) => category.slug === slug);

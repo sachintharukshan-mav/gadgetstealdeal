@@ -8,6 +8,8 @@ export type LongformPick = {
   heading: string;
   id: string;
   slug: string;
+  /** Override the product page link; null hides it for listings removed from the catalogue. */
+  detailsHref?: string | null;
   name: string;
   image: string;
   alt: string;
@@ -214,6 +216,7 @@ export const longformArticles: Record<string, LongformArticle> = {
         "heading": "ONN TVR3 4K Streaming TV Stick — $29.19",
         "id": "3256812845186669",
         "slug": "onn-tvr3-4k-uhd-streaming-tv-stick-android11-allwinner-rk3228a-chip-8128gb-stora-186669",
+        "detailsHref": null,
         "name": "ONN TVR3 4K Streaming TV Stick",
         "image": "https://ae-pic-a1.aliexpress-media.com/kf/S7414f4570d0f4273b06bf78fc295cd150.png",
         "alt": "ONN TVR3 4K Streaming TV Stick product image",

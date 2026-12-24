@@ -146,7 +146,7 @@ These two passed the verified-drop rule and the seller screen, but saved less th
 
 ### ONN TVR3 4K Streaming TV Stick — $29.19
 
-**Verified drop:** $3.00 (9.3%) below the $32.19 we last recorded · **Lowest we've seen** · Drop recorded 15 Dec 2026 · Last checked 16 Dec 2026 · [Product page](/products/onn-tvr3-4k-uhd-streaming-tv-stick-android11-allwinner-rk3228a-chip-8128gb-stora-186669/)
+**Verified drop:** $3.00 (9.3%) below the $32.19 we last recorded · **Lowest we've seen** · Drop recorded 15 Dec 2026 · Last checked 16 Dec 2026 · Listing no longer in the tracked catalogue
 
 - Tracked history: 12 days, 21 checks. Tracked average $31.44 (price is 7.2% below it). 30-day low $29.19.
 - Seller record: 98% positive evaluation, 973 recent orders.

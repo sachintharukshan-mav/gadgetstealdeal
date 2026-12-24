@@ -1,6 +1,6 @@
 # DealProven measurement baseline
 
-Updated 24 December 2026. Use this as the comparison point for the next 7, 14 and 28 days.
+Updated 25 December 2026. Use this as the comparison point for the next 7, 14 and 28 days.
 
 ## What changed on 24 December
 
@@ -34,6 +34,17 @@ Page indexing (24 December export, before pruning):
 - Security Issues: **No issues detected** (checked 24 December)
 - Product snippets: **16 valid, 0 invalid**; requested improvements: missing `availability`, `aggregateRating`, `review` on 16 items. `availability`/`itemCondition` were added to the Offer schema on 24 December; aggregateRating and review remain intentionally absent because we do not collect/fabricate ratings or reviews.
 - Bing: `site:dealproven.com` returned **0 results** on 24 December; IndexNow key file is live (200) and deploy submitted the 361-URL sitemap successfully (HTTP 200). Bing Webmaster Tools must still be verified with the Microsoft account; import from GSC if available and submit `https://dealproven.com/sitemap-index.xml`.
+
+## 25 December indexing audit
+
+GSC Page indexing still shows the pre-curation export ("Last update 12/21/26"; sitemap last read 24 Dec with the old 4,296-page sitemap), so its buckets are stale. Live checks on 25 December:
+
+- Live sitemap: 368 URLs, all 200, indexable, self-canonical, unique titles and descriptions. Local build: 361 indexable pages = sitemap, 3,907 noindex pages, none of them in the sitemap.
+- Crawl buckets are expected: Blocked by robots.txt 887 = `/go/` affiliate links (intentional); 404 53 = removed products; Excluded by noindex 48 = old category `/page/N/` URLs that now return 404; Page with redirect 4 = http/www/no-trailing-slash variants (single-hop redirects verified).
+- Alternate page with proper canonical tag 322: examples checked (`/categories/air-climate/`, `/articles/best-dash-cams-under-100/`) report "Page is indexed" with self as Google-selected canonical. Treat as stale until the recrawl lands.
+- Discovered (2,983) / Crawled-not-indexed (806): old product URLs; the 3,850 uncurated products are now noindex and the sitemap is 368 URLs. Google must recrawl before the report clears; no action beyond waiting and day-7 re-check.
+- Fixed 25 December: the 17 December roundup linked to a removed ONN TVR3 product page (404) in the copy and pick card; link removed. Category page size raised 24 → 30 so CarTech's 26 curated products all appear on the indexable category page (two CarPlay adapters were linked only from a noindex `/page/2/`). Internal links from indexable pages now resolve (only the Cloudflare email-protection artifact remains).
+- Requested indexing in GSC for `/data/`, `/gifts/under-50/`, `/gifts/under-100/`, `/gifts/under-250/` (new or discovered-not-indexed). `/gifts/`, `/`, `/authors/editorial-team/`, `/articles/best-massage-guns-under-50/` and `/categories/air-climate/` inspected as indexed; a sampled curated product was still unknown to Google, so the new sitemap needs Google to re-read it.
 
 ## Weekly checks
 

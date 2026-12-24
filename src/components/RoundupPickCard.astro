@@ -14,23 +14,38 @@ const pickImageSrcSet = imageSrcSet(pick.image, [220, 300, 640]);
 const goParams = new URLSearchParams({ p: pick.placement });
 if (pick.campaign) goParams.set("src", pick.campaign);
 const goHref = `/go/${pick.id}?${goParams.toString()}`;
-const detailsHref = `/products/${pick.slug}/`;
+const detailsHref = pick.detailsHref === undefined ? `/products/${pick.slug}/` : pick.detailsHref;
 const orders = pick.orders.toLocaleString("en-US");
 ---
 
 <div class="roundup-pick-card">
-  <a class="roundup-pick-media" href={detailsHref} tabindex="-1" aria-hidden="true">
-    <img
-      src={pickImage}
-      srcset={pickImageSrcSet}
-      sizes="(min-width: 768px) 240px, 42vw"
-      alt={pick.alt}
-      width="240"
-      height="240"
-      loading="lazy"
-      decoding="async"
-    />
-  </a>
+  {detailsHref ? (
+    <a class="roundup-pick-media" href={detailsHref} tabindex="-1" aria-hidden="true">
+      <img
+        src={pickImage}
+        srcset={pickImageSrcSet}
+        sizes="(min-width: 768px) 240px, 42vw"
+        alt={pick.alt}
+        width="240"
+        height="240"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+  ) : (
+    <div class="roundup-pick-media">
+      <img
+        src={pickImage}
+        srcset={pickImageSrcSet}
+        sizes="(min-width: 768px) 240px, 42vw"
+        alt={pick.alt}
+        width="240"
+        height="240"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  )}
 
   <div class="roundup-pick-copy">
     <div class="roundup-pick-badges">
@@ -80,6 +95,6 @@ const orders = pick.orders.toLocaleString("en-US");
       View deal
       <Icon name="arrow-right" size={16} stroke class="btn-arrow" />
     </a>
-    <a class="roundup-pick-details" href={detailsHref}>Full price history</a>
+    {detailsHref && <a class="roundup-pick-details" href={detailsHref}>Full price history</a>}
   </div>
 </div>
