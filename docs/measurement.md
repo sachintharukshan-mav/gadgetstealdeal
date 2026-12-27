@@ -55,6 +55,14 @@ GSC Page indexing still shows the pre-curation export ("Last update 12/21/26"; s
 - URL Submission: submitted 100 updated URLs (all 75 non-product pages + 25 curated products) on 25 Dec; BWT daily quota is 100 and is now 0 until reset. Request indexing is blocked by the same quota; submit the remaining 268 product URLs when quota resets. Site Scan quota is 0 pages so it was not run.
 - Recheck Bing URL Inspection, Sitemaps and Site Explorer in 3–7 days.
 
+## 28 December update
+
+- GSC Page indexing now updated through 25 Dec: Indexed **2.5K** (was 1.44K); not indexed 5.6K: Blocked by robots.txt 2,422, Alternate page with proper canonical tag 336, Excluded by noindex 118, Not found (404) 98, Page with redirect 68, Discovered – currently not indexed 2,555, Crawled – currently not indexed **4** (was 806). Noindex/404 examples inspected were expected uncurated or removed product URLs.
+- Bing sitemap re-read: `sitemap-index.xml` last crawl 26 Dec, Success, 369 URLs; `sitemap-0.xml` last crawl 24 Dec, Success, 368 URLs. BWT lists both, so its "Total URLs discovered" double-counts; the live sitemap is now 361 URLs (75 non-product + 286 products, after catalogue changes on 27 Dec).
+- Bing URL Submission: 100 more product URLs submitted on 28 Dec. 218 unique URLs are now submitted (75/75 non-product pages, 120 live products, 23 URLs no longer live); **165 live products remain unsent**. The daily quota is 100 and resets at 00:00 UTC.
+- Bing index: `site:dealproven.com` still returns no results (28 Dec); Site Explorer "No data available"; URL Inspection for `/` still shows "Discovered but not crawled" despite crawled sitemaps. Cloudflare logs show Bingbot requests on 24–27 Dec for `/`, the massage-gun guide, robots.txt and both sitemaps (mostly 200; some 301/304). No access block identified.
+- IndexNow continues on every deploy with the current sitemap (361 URLs at the latest deploy on 27 Dec); scheduled syncs deployed several times on 26–27 Dec.
+
 ## Weekly checks
 
 1. `npm run clicks:report` (or `node scripts/click-report.mjs --days=7`) — accepted clicks, placements, countries, recent referrers, D1 fallback count.
@@ -62,7 +70,7 @@ GSC Page indexing still shows the pre-curation export ("Last update 12/21/26"; s
 3. GSC → Indexing → Pages → Export: indexed count, "Why pages aren't indexed" reasons, and submitted sitemap state. Track the 286 curated product URLs, not total indexed count; the total should drop as the 3,850 noindex pages leave.
 4. Check `/go/` responses in Cloudflare analytics or the zone logs: 404 should dominate bot traffic; 302 should be small and accompanied by accepted AE clicks. D1 `clicks` should remain 0.
 5. AliExpress affiliate dashboard: valid clicks and orders for tracking ID configured in sync. Compare with Analytics Engine accepted clicks; discrepancies point to in-app browser or affiliate-side filtering, not to inflate the site metric.
-6. Bing Webmaster Tools (once verified): crawl errors, indexed pages, and IndexNow submissions. IndexNow deploy ping is already returning HTTP 200.
+6. Bing Webmaster Tools: Site Explorer, URL Inspection, sitemaps and IndexNow. URL Submission quota is 100/day (resets 00:00 UTC); calculate unsent live URLs from `sitemap-0.xml` minus the Submitted URLs export and submit the next batch after reset.
 
 Day-7 and day-14 GSC re-export reminders are scheduled for 31 December 2026 and 7 January 2027 (09:00 UTC). Re-run the GSC Performance and Page indexing exports then, update this file, and compare against the 24 December baseline.
 
