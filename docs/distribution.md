@@ -9,8 +9,24 @@ DealProven is a new domain (registered 17 December 2026). On-site fixes cannot r
 | Data study | `/articles/aliexpress-discounts-vs-verified-drops/` | 4,112 active listings; 4,022 (97.8%) showed a discount; 571 (13.9%) had a verified drop vs our recorded price; median banner 52% vs median verified drop 8.3% ($3.87); first 13 days of tracking |
 | Weekly verified drops | `/articles/verified-price-drops-17-december-2026/` | 11 verified drops; 70mai 4K dash cam at $54.99 (down 44.1%); OUKITEL P800 at $239.09; methodology and exclusions |
 | Data & citation hub | `/data/` | Citable summary, methodology, press/editor contact, link to both studies |
+| Study summary data | `/data/aliexpress-discount-study-2026-12-17.csv` | Downloadable CSV: catalogue totals, discount bands, price bands and badge overlap |
+| Discount-band chart | `/data/verified-drop-rate-by-discount.svg` | Chart-ready SVG showing 50–59% off is 62.7% of listings but only 12.1% had a verified drop |
 | Live tracker | `/price-drops/` | 146 verified drops in last 30 days (24 Dec build), paginated; updates with sync |
 | Editorial desk | `/authors/editorial-team/` | Generic byline; how guides are researched, reviewed and corrected (no personal details) |
+
+## Starter target list
+
+Verify current coverage and the right contact before sending anything; do not mass-mail. The point is a relevant story, not a link request.
+
+| Group | Example outlets to research | Angle |
+|---|---|---|
+| Consumer finance and shopping | NerdWallet, The Points Guy, Clark.com, ConsumerAffairs, MoneySavingExpert | What “50% off” actually means on AliExpress; how to check a deal |
+| E-commerce and retail trade | Modern Retail, Retail Dive, Marketplace Pulse, EcommerceBytes, Digital Commerce 360 | Marketplace pricing and seller list-price behaviour, with the tracker as a case study |
+| Consumer tech and home | Tom's Guide, Lifehacker, XDA Developers, Android Police, MakeUseOf, How-To Geek | Data-backed explainer on fake-looking AliExpress discounts and the product categories affected |
+| Deal communities and newsletters | DealNews editorial, Slickdeals editorial, niche deal newsletters | Seasonal angle: which listings really dropped vs banner discounts |
+| Communities (read rules first) | r/Aliexpress, r/Frugal, Hacker News, Indie Hackers, Product Hunt | The tracking build, methodology and open chart/CSV; not an affiliate link drop |
+
+Search operators for building a longer sheet: `"AliExpress" "discount" site:news`, `"fake discount" ecommerce reporter`, `AliExpress price tracking`, `site:reddit.com/r/Aliexpress "discount"`.
 
 ## Angles that do not sound like an affiliate pitch
 
@@ -29,7 +45,7 @@ DealProven is a new domain (registered 17 December 2026). On-site fixes cannot r
 
 ## Pitch template
 
-Subject: Data: 97.8% of AliExpress listings showed a discount, only 13.9% had a real drop
+- **Subject: Data: 97.8% of AliExpress listings showed a discount, only 13.9% had a real drop**
 
 Hi [name],
 
@@ -37,7 +53,7 @@ I track prices on 4,112 AliExpress home-tech listings. In the first 13 days of t
 
 The median banner said 52% off; the median verified drop was 8.3% ($3.87). I separated seller list-price claims from my recorded price history and checked banner width against verified drops. The full method, tables and disclaimer are here: https://dealproven.com/articles/aliexpress-discounts-vs-verified-drops/
 
-If useful for a piece on fake-looking discounts or marketplace pricing, I can provide the dataset summary or a short quote. The citation-ready summary is at https://dealproven.com/data/.
+If useful for a piece on fake-looking discounts or marketplace pricing, I can provide the summary CSV and a chart-ready SVG, or a short quote. The citation-ready page is https://dealproven.com/data/ and the summary CSV is at https://dealproven.com/data/aliexpress-discount-study-2026-12-17.csv.
 
 [Your name]
 DealProven Editorial Team
@@ -59,6 +75,6 @@ hello@dealproven.com
 ## Manual/time-gated checklist
 
 - GSC Performance + Page indexing re-export at day 7 and day 14 (see `docs/measurement.md`); compare against the 24 December baseline.
-- Bing Webmaster Tools: verify the site with the Microsoft account, import from GSC if available, submit `https://dealproven.com/sitemap-index.xml`, and confirm `site:dealproven.com` starts returning pages. IndexNow already submits the 361-URL sitemap on deploy.
+- Bing Webmaster Tools: verified and accessible (site `dealproven.com`). Sitemaps were resubmitted on 25 Dec and re-read; URL Submission batches run on 28–29 Dec to cover all live product URLs. Recheck Site Explorer, URL Inspection and `site:dealproven.com` in 3–7 days. IndexNow submits the current sitemap on deploy.
 - Add a second named reviewer only if a real person takes that responsibility.
 - Optional: R2 mirror for product images (requires enabling R2 bucket/public delivery); Clerk accounts (requires Clerk keys and allowed-origin setup).

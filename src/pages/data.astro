@@ -1,12 +1,37 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+
+const datasetSchema = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: "AliExpress advertised discounts vs verified price drops (17 December 2026)",
+  description:
+    "Summary tables from DealProven's 17 December 2026 snapshot of 4,112 active AliExpress listings: advertised list-price discounts, verified tracked price drops by discount band and price band, and badge overlap.",
+  url: "https://dealproven.com/data/",
+  creator: { "@type": "Organization", name: "DealProven", url: "https://dealproven.com/" },
+  publisher: { "@type": "Organization", name: "DealProven", url: "https://dealproven.com/" },
+  datePublished: "2026-12-17",
+  dateModified: "2026-12-17",
+  temporalCoverage: "2026-12-04/2026-12-17",
+  isAccessibleForFree: true,
+  inLanguage: "en",
+  keywords: ["AliExpress", "price tracking", "advertised discounts", "e-commerce data"],
+  distribution: [
+    {
+      "@type": "DataDownload",
+      encodingFormat: "text/csv",
+      contentUrl: "https://dealproven.com/data/aliexpress-discount-study-2026-12-17.csv",
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title="AliExpress Price Data & Research"
   description="DealProven's tracked-price studies: 97.8% of 4,112 AliExpress listings advertised a discount, but only 13.9% had a verified price drop against our recorded history."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(datasetSchema)} />
   <div class="wrap">
     <div class="page-intro">
       <p class="deal-verdict-eyebrow">Data &amp; research</p>
@@ -40,6 +65,13 @@ import Icon from "../components/Icon.astro";
         <a href="/articles/aliexpress-discounts-vs-verified-drops/">AliExpress discounts vs verified drops</a>
         and the
         <a href="/articles/verified-price-drops-17-december-2026/">17 December verified price drops roundup</a>.
+      </p>
+      <p>
+        <strong>Download the data:</strong>
+        <a href="/data/aliexpress-discount-study-2026-12-17.csv">summary tables (CSV)</a>
+        and
+        <a href="/data/verified-drop-rate-by-discount.svg">discount-band chart (SVG)</a>.
+        Cite the source as DealProven with a link to this page.
       </p>
     </section>
 

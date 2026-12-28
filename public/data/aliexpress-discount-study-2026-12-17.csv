@@ -1,0 +1,19 @@
+table,label,listings,share_pct,verified_drops,drop_rate_pct,median_drop_pct,median_saving_usd,notes
+overview,Active listings,4112,,571,13.9,8.3,3.87,"Snapshot 17 December 2026 06:08 UTC; price history 4-17 December 2026; 24 categories"
+overview,Listings with an advertised list-price discount,4022,97.8,,,,,"Median advertised discount 52% off; middle half 50-56% off; 75.4% advertised 50%+ off"
+overview,Listings with a verified tracked drop,571,13.9,,,,,"At least 3% and $2 below the previous price recorded and still below it at snapshot; mean drop 11.7%; 90th percentile 19.9%"
+discount_band,No discount,90,2.2,1,1.1,79.0,,"One listing had a verified drop"
+discount_band,1-29%,538,13.1,137,25.5,8.7,,
+discount_band,30-49%,385,9.4,58,15.1,8.6,,
+discount_band,50-59%,2578,62.7,311,12.1,6.9,,
+discount_band,60-69%,415,10.1,49,11.8,9.8,,
+discount_band,70%+,106,2.6,15,14.2,12.1,,
+price_band,Under $10,379,9.2,2,0.5,,11.07,"Median saving from two listings"
+price_band,$10-24.99,1315,32.0,76,5.8,,3.21,
+price_band,$25-49.99,1278,31.1,246,19.2,,3.10,
+price_band,$50-99.99,704,17.1,156,22.2,,4.91,
+price_band,$100-249.99,290,7.1,62,21.4,,13.34,
+price_band,$250+,146,3.6,29,19.9,,27.70,
+badge,Lowest we've seen,630,,166,26.3,,,"Badge and verified drop can overlap"
+badge,Good price,715,,103,14.4,,,
+badge,No badge,2767,,302,10.9,,,

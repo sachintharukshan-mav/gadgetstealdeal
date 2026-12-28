@@ -9,8 +9,8 @@ The Cloudflare project, D1 database and GitHub repository retain the original `g
 - Live site: **https://dealproven.com** (production alias of `gadgetstealdeal` Cloudflare Pages project)
 - Domain first registered 17 December 2026; the site is a new domain with no earned backlinks yet
 - **4,136 active products** tracked in D1 (81k+ recorded price checks; 1,674 listings retired)
-- **Curated indexable catalogue: 295 allowlisted IDs, 286 live** — 3,850 other active product pages render with `noindex, follow` and are excluded from sitemap and public listings
-- **361 sitemap URLs**: 286 product pages, 24 category hubs, 25 guides, index and support pages
+- **Curated indexable catalogue: 299 allowlisted IDs, 290 live** — other active product pages render with `noindex, follow` and are excluded from sitemap and public listings
+- **365 sitemap URLs**: 290 product pages, 24 category hubs, 25 guides, index and support pages
 - **146 verified price drops** in the 30-day window (at the 24 December build)
 - **25 buying guides**, including two longform data articles and 15 structured guides with quick answers, comparisons, pros/cons and FAQ schema
 - Image delivery uses AliExpress CDN size variants (`220/300/640/960`) with `srcset`, lazy loading below the fold, and eager/fetch-priority for the LCP image on home, category and product pages; R2 mirroring is not enabled
@@ -81,7 +81,7 @@ Useful `.env` variable names (see `.env.example`): `CF_ACCOUNT_ID`, `CF_D1_DATAB
 
 ### Deploying
 
-GitHub Actions workflow `.github/workflows/sync.yml` is the normal deploy path. It runs hourly, checks whether the six-hour sync is due (`.env`/secrets provide D1 credentials), syncs AliExpress, exports D1 to `src/data/catalog.json`, builds and deploys, then submits the 361 sitemap URLs to IndexNow.
+GitHub Actions workflow `.github/workflows/sync.yml` is the normal deploy path. It runs hourly, checks whether the six-hour sync is due (`.env`/secrets provide D1 credentials), syncs AliExpress, exports D1 to `src/data/catalog.json`, builds and deploys, then submits the current sitemap URLs to IndexNow.
 
 Manual deploy-only dispatch:
 
@@ -95,7 +95,7 @@ Manual deploy-only dispatch:
 - all active GSC-showing product pages (Dec 16–22 export: 99 live products)
 - active editorially referenced products (guide picks and inline product links; 48)
 - top 7 per category (24 categories covered) ranked by verified drop, history depth, orders and seller evaluation
-- total 295 IDs; 286 live active at this baseline
+- total 299 IDs; 290 live active at this baseline
 
 How the flag flows:
 

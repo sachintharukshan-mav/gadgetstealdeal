@@ -4,6 +4,9 @@ import ProductCard from "../../components/ProductCard.astro";
 import Icon from "../../components/Icon.astro";
 import { allProducts, brandsForProduct, curatedProducts, products, formatMoney, formatDate, popularGuides, productSeoTitle, site, type Product } from "../../data/site";
 import { categoryContent } from "../../data/category-content";
+import { guideContent } from "../../data/guide-content";
+import { longformArticles } from "../../data/longform";
+import { picksForGuide } from "../../data/articles";
 import { imageSrcSet, imageVariant } from "../../lib/images";
 
 export const getStaticPaths = () =>
@@ -31,6 +34,13 @@ const categoryGuides = (categoryContent[product.categorySlug]?.guideSlugs ?? [])
     return guide ? [guide] : [];
   },
 );
+const featuredGuides = popularGuides
+  .filter((guide) => {
+    if (Object.prototype.hasOwnProperty.call(longformArticles, guide.slug)) return false;
+    if (guideContent[guide.slug]?.noProducts) return false;
+    return picksForGuide(guide).some((item) => item.id === product.id);
+  })
+  .slice(0, 2);
 const gallery = [product.image, ...(product.images ?? [])]
   .filter((image, index, list) => image && list.indexOf(image) === index)
   .slice(0, 8);
@@ -354,6 +364,18 @@ const breadcrumbSchema = {
           Price accurate as of {checkedDateLong}, {checkedTime}
         </p>
       </div>
+
+      {featuredGuides.length > 0 && (
+        <p class="product-featured-guide">
+          <span>Featured in:</span>{" "}
+          {featuredGuides.map((guide, index) => (
+            <span>
+              {index > 0 && <span aria-hidden="true"> · </span>}
+              <a href={`/articles/${guide.slug}/`}>{guide.title}</a>
+            </span>
+          ))}
+        </p>
+      )}
 
       <div class="product-summary">
         <h2>Why it's a deal <span aria-hidden="true">›</span></h2>

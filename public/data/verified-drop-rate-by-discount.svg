@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Advertised discount vs chance of a verified price drop</title>
+  <desc id="chart-desc">Bar chart of the share of tracked AliExpress listings in each advertised discount band that had a verified price drop. The 50 to 59 percent band contains 2,578 listings, 62.7 percent of the catalogue, and 12.1 percent of them had a verified drop. The 1 to 29 percent band had the highest rate at 25.5 percent from 538 listings.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f172a">Advertised discount vs chance of a verified price drop</text>
+  <text x="40" y="76" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#475569">Share of tracked AliExpress listings in each discount band that had a verified drop. Snapshot: 17 December 2026, 4,112 active listings.</text>
+  <text x="40" y="100" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#c2410c">Highlighted: 50-59% off is 62.7% of the catalogue, but only 12.1% of those listings had a verified drop.</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <line x1="230" y1="122" x2="230" y2="405" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="430" y1="122" x2="430" y2="405" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="630" y1="122" x2="630" y2="405" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="830" y1="122" x2="830" y2="405" stroke="#e2e8f0" stroke-width="1"/>
+
+    <text x="215" y="148" font-size="15" fill="#0f172a" text-anchor="end">No discount</text>
+    <text x="215" y="196" font-size="15" fill="#0f172a" text-anchor="end">1-29%</text>
+    <text x="215" y="244" font-size="15" fill="#0f172a" text-anchor="end">30-49%</text>
+    <text x="215" y="292" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">50-59%</text>
+    <text x="215" y="340" font-size="15" fill="#0f172a" text-anchor="end">60-69%</text>
+    <text x="215" y="388" font-size="15" fill="#0f172a" text-anchor="end">70%+</text>
+
+    <rect x="230" y="126" width="22" height="28" rx="3" fill="#94a3b8"/>
+    <text x="260" y="146" font-size="14" font-weight="700" fill="#0f172a">1.1%</text>
+    <text x="920" y="146" font-size="12" fill="#64748b" text-anchor="end">1 of 90 listings</text>
+
+    <rect x="230" y="174" width="510" height="28" rx="3" fill="#94a3b8"/>
+    <text x="748" y="194" font-size="14" font-weight="700" fill="#0f172a">25.5%</text>
+    <text x="920" y="194" font-size="12" fill="#64748b" text-anchor="end">137 of 538 listings</text>
+
+    <rect x="230" y="222" width="302" height="28" rx="3" fill="#94a3b8"/>
+    <text x="540" y="242" font-size="14" font-weight="700" fill="#0f172a">15.1%</text>
+    <text x="920" y="242" font-size="12" fill="#64748b" text-anchor="end">58 of 385 listings</text>
+
+    <rect x="230" y="270" width="242" height="28" rx="3" fill="#f97316"/>
+    <text x="480" y="290" font-size="14" font-weight="700" fill="#7c2d12">12.1%</text>
+    <text x="920" y="290" font-size="12" font-weight="700" fill="#7c2d12" text-anchor="end">311 of 2,578 listings (62.7% of catalogue)</text>
+
+    <rect x="230" y="318" width="236" height="28" rx="3" fill="#94a3b8"/>
+    <text x="474" y="338" font-size="14" font-weight="700" fill="#0f172a">11.8%</text>
+    <text x="920" y="338" font-size="12" fill="#64748b" text-anchor="end">49 of 415 listings</text>
+
+    <rect x="230" y="366" width="284" height="28" rx="3" fill="#94a3b8"/>
+    <text x="522" y="386" font-size="14" font-weight="700" fill="#0f172a">14.2%</text>
+    <text x="920" y="386" font-size="12" fill="#64748b" text-anchor="end">15 of 106 listings</text>
+
+    <text x="230" y="430" font-size="12" fill="#64748b" text-anchor="middle">0%</text>
+    <text x="430" y="430" font-size="12" fill="#64748b" text-anchor="middle">10%</text>
+    <text x="630" y="430" font-size="12" fill="#64748b" text-anchor="middle">20%</text>
+    <text x="830" y="430" font-size="12" fill="#64748b" text-anchor="middle">30%</text>
+  </g>
+
+  <text x="40" y="486" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Verified drop = current price at least 3% and $2 below the previous price DealProven recorded, and still below it at the snapshot.</text>
+  <text x="40" y="506" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Source: DealProven, 17 December 2026 snapshot. Full data tables: dealproven.com/data/</text>
+</svg>

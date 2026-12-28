@@ -6856,6 +6856,82 @@ button {
   }
 }
 
+/* Top buying-guide links on the homepage */
+.top-guides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.top-guides-label {
+  color: rgb(var(--orange));
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.top-guides ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top-guides a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.65rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: 999px;
+  background: #fff;
+  color: rgb(var(--title));
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.top-guides a:hover {
+  border-color: rgb(var(--orange));
+  color: rgb(var(--orange));
+}
+
+.top-guides a.top-guides-all {
+  border-color: transparent;
+  color: rgb(var(--orange));
+  padding-inline: 0.25rem;
+}
+
+.product-featured-guide {
+  margin: 0.85rem 0 0;
+  color: rgb(var(--muted));
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.product-featured-guide > span:first-child {
+  font-weight: 700;
+  color: rgb(var(--muted));
+}
+
+.product-featured-guide a {
+  color: rgb(var(--title));
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--line));
+  text-underline-offset: 2px;
+}
+
+.product-featured-guide a:hover {
+  color: rgb(var(--orange));
+  text-decoration-color: rgb(var(--orange));
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

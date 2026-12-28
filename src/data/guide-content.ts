@@ -380,9 +380,9 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   "best-air-fryers-small-kitchens": {
-    quickQuestion: "What is the best air fryer for a small kitchen?",
+    quickQuestion: "What is the best air fryer for cooking in small spaces?",
     quickAnswer:
-      "The ROUNY 5L is the best air fryer for a small kitchen in this catalogue. It has a compact footprint, a 5-litre basket and a strong recent order count. If you cook for a family, the 8.5QT model is the next size up; the 18L oven-style model is only worth it if you have the counter space.",
+      "The ROUNY 5L is the best air fryer for a small kitchen or tight counter in this catalogue. It has a compact footprint, a 5-litre basket and a strong recent order count. If you cook for a family, the 8.5QT model is the next size up; the 18L oven-style model is only worth it if you have the counter space.",
     keyTakeaways: [
       "Measure the counter footprint before you look at capacity.",
       "A 5L basket is enough for two people; 8L and above suits families.",
@@ -1714,6 +1714,683 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "How often are prices checked?",
         a: "We re-check prices regularly and each product page shows when that product was last checked. Prices, coupons and shipping can change between checks, so confirm the final amount on AliExpress before you pay.",
+      },
+    ],
+  },
+  "best-desk-gadgets-under-50": {
+    quickQuestion: "What are the best desk gadgets under $50?",
+    quickAnswer:
+      "The LED Desk Lamp with Clamp is the best all-round desk upgrade under $50 in this catalogue: it clamps to the desk edge, has three lighting modes and ten brightness levels, and leaves the work surface clear. The UGREEN 10Gbps USB-C hub is the pick if you need ports; the HTMCK monitor light bar is the budget choice for lighting a screen area.",
+    keyTakeaways: [
+      "A clamp lamp saves the desk space a base lamp takes up.",
+      "For a hub, check USB-C DisplayPort support, HDMI refresh rate and power pass-through.",
+      "A monitor light bar lights the keyboard area, not the whole room.",
+      "Measure your desk edge and monitor before buying a clamp or bar.",
+    ],
+    intro: [
+      "The best desk gadgets are the ones you use every day without thinking about them: light where you need it, ports where your laptop does not have them, and less clutter on the desk.",
+      "We compared the tracked listings in our Home Office catalogue by price, recent order history and seller evaluation. These are the three under $50 we would check first.",
+    ],
+    comparison: [
+      { pick: 0, bestFor: "Best all-round desk lamp", note: "Clamp mount, 3 colour modes, 10 brightness levels" },
+      { pick: 1, bestFor: "Best for extra ports", note: "10Gbps USB-C hub, 4K60 HDMI, 100W PD pass-through" },
+      { pick: 2, bestFor: "Best budget screen light", note: "Dimmable monitor light bar, 33cm or 50cm, USB powered" },
+    ],
+    sections: [
+      {
+        title: "Light first, then ports",
+        paragraphs: [
+          "If you only buy one thing, better light makes the longest difference. A clamp lamp puts light over the work area without a base taking up desk space. Check the clamp opening against your desk thickness and whether the lamp is mains- or USB-powered.",
+          "A monitor light bar is more limited: it lights the area in front of the screen rather than the whole room. The HTMCK bar comes in 33cm or 50cm lengths and is USB-powered, so check you have a free USB port and that the clip fits your monitor.",
+        ],
+      },
+      {
+        title: "What to check on a USB-C hub",
+        paragraphs: [
+          "A hub is only useful if it supports the video signal and power delivery your laptop needs. The UGREEN listing describes a 10Gbps USB-C hub with HDMI at 4K60Hz, USB 3.2 and 100W PD pass-through.",
+          "Check whether your laptop's USB-C port supports DisplayPort video output before expecting an HDMI monitor to work. Also treat PD pass-through as shared power for the hub and laptop, not an extra charger.",
+        ],
+        bullets: [
+          "HDMI 4K60 needs a laptop with DisplayPort alt-mode over USB-C.",
+          "100W PD pass-through shares power with the hub; leave headroom for the laptop.",
+          "A 10Gbps USB port only helps with a matching 10Gbps drive or device.",
+          "Count the ports you actually need before choosing a bigger hub.",
+        ],
+      },
+      {
+        title: "Desk gadgets to skip",
+        paragraphs: [
+          "Skip gadgets that need a wall socket you do not have, or that add an app-controlled light when a simple switch works. A basic stand or cable clip can be useful, but it is rarely worth paying for a branded version that does the same job.",
+        ],
+      },
+    ],
+    pros: [
+      "The clamp lamp keeps the desktop clear and costs well under $50.",
+      "The USB-C hub adds display, data and power pass-through in one device.",
+      "All three work without a dedicated app.",
+      "The monitor light bar is a cheap way to light a keyboard area.",
+    ],
+    cons: [
+      "Clamp lamps need a desk edge thin enough for the clamp.",
+      "USB-C hubs depend on the laptop port supporting video and power delivery.",
+      "Monitor light bars light a local area, not a whole room.",
+      "Prices and stock can change; confirm the variant at checkout.",
+    ],
+    whoFor: [
+      { pick: 0, text: "Anyone who wants a clearer desk with one small light." },
+      { pick: 1, text: "Laptop users who need HDMI and extra USB ports at a desk." },
+      { pick: 2, text: "A small desk or monitor setup that needs less glare at night." },
+    ],
+    howWeChose: [
+      "We started with Home Office products in our tracked catalogue that cost under $50 and had recent order history and a seller evaluation score. We compared what each listing includes: mount type, lighting modes, ports, HDMI support and power delivery.",
+      "We did not run lab tests. Specifications come from the listings, and prices are the ones recorded at the last catalogue check; confirm the current listing before you buy.",
+    ],
+    faq: [
+      {
+        q: "Do I need a USB-C hub with HDMI?",
+        a: "Only if your laptop does not already have the port you need for a monitor. Check that your laptop's USB-C port supports DisplayPort video output first.",
+      },
+      {
+        q: "Will a monitor light bar fit my screen?",
+        a: "Check the bar length (33cm or 50cm), the mounting clip and your monitor thickness. It is USB-powered, so you also need a free USB port.",
+      },
+      {
+        q: "Are clamp lamps better for small desks?",
+        a: "They save the base footprint of a normal lamp, which matters on a small desk. Check that your desk edge is thin enough for the clamp.",
+      },
+      {
+        q: "Are these prices final?",
+        a: "No. Prices and availability change on AliExpress; the current listing at checkout is the one that applies.",
+      },
+    ],
+  },
+  "air-purifiers-small-bedrooms": {
+    quickQuestion: "What should I look for in an air purifier for a small bedroom?",
+    quickAnswer:
+      "For a small bedroom, match the purifier's clean air delivery rate (CADR) to the room size, look for a true HEPA filter if you want particle capture, and check filter cost and noise on the lowest setting. Our tracked AliExpress catalogue does not currently contain enough room air purifiers for a reliable shortlist, so this guide covers what to check rather than inventing picks.",
+    keyTakeaways: [
+      "CADR is the main performance number; room-size labels are only shorthand.",
+      "A true HEPA filter captures fine particles; an ionizer alone does not filter air through a media filter.",
+      "Replacement filters are a recurring cost; check they stay available.",
+      "Noise on the lowest fan speed matters in a bedroom.",
+      "We have no current room-air-purifier shortlist from our tracked catalogue.",
+    ],
+    intro: [
+      "Air purifiers are simple in principle: a fan pushes air through a filter. The differences that matter in a bedroom are how much air the fan moves, how well the filter captures particles, how loud it is at night and what the replacement filters cost.",
+      "We only recommend products from our tracked AliExpress catalogue, and at the moment that catalogue does not have enough room air purifiers to compare fairly. This guide explains the numbers to check so you can judge a listing yourself.",
+    ],
+    comparison: [],
+    noProducts: true,
+    sections: [
+      {
+        title: "Start with CADR, not the room-size label",
+        paragraphs: [
+          "Clean air delivery rate (CADR) estimates how much filtered air the machine moves. The room-size claim on a listing is a rough guide; compare the CADR figure and the filter type instead.",
+          "If a listing does not give a CADR or a filter specification, treat any room-size claim as marketing. A small USB ionizer is not a substitute for a fan-and-filter purifier.",
+        ],
+      },
+      {
+        title: "Filters: HEPA and replacement costs",
+        paragraphs: [
+          "A true HEPA filter, often labelled H12 or H13, is designed to capture fine particles. Many cheap listings say HEPA-like or only mention negative ions; those are not the same thing.",
+          "A purifier is only as good as the filter you can keep buying. Check that replacement filters are listed separately and stay in stock.",
+        ],
+        bullets: [
+          "Look for a stated HEPA grade (H12 or H13) and the filter dimensions.",
+          "Check replacement filters are available before you buy the machine.",
+          "A washable pre-filter can reduce main-filter cleaning, but usually does not replace it.",
+          "Avoid ozone-generating features in a small bedroom; check the listing claims.",
+        ],
+      },
+      {
+        title: "Noise and placement",
+        paragraphs: [
+          "For a bedroom, read the noise figure for the lowest speed, not the maximum airflow setting. Place the purifier where air can reach it and where it does not block a heater, window or walkway.",
+        ],
+      },
+      {
+        title: "Why this guide has no product picks",
+        paragraphs: [
+          "Our catalogue focuses on home products with enough order history and seller data to compare. We do not currently have enough active room air purifier listings to put together a credible shortlist. Adding weak picks just to fill a table would be worse than saying so.",
+        ],
+      },
+    ],
+    pros: [
+      "A HEPA purifier gives you a filter you can inspect and replace.",
+      "CADR and filter grade are figures you can compare across listings.",
+      "A low fan setting can run overnight if the listed noise is low.",
+      "A small bedroom needs less capacity than an open living area.",
+    ],
+    cons: [
+      "Cheap USB ionizers usually have no comparable CADR or HEPA filter.",
+      "Replacement filters can cost as much as the device over time.",
+      "Ozone features can be a concern in a small, closed room.",
+      "Listing claims and prices on AliExpress change often.",
+    ],
+    whoFor: [],
+    howWeChose: [
+      "We track prices and seller history across the DealProven AliExpress catalogue and only build a shortlist when there are enough relevant listings with recent orders and an evaluation score. For this guide, we checked our current Air & Climate products and found no room air purifiers with enough data to recommend.",
+      "These checks are general buying criteria, not hands-on lab results. Confirm product specifications on the listing.",
+    ],
+    faq: [
+      {
+        q: "Are air purifiers worth it for a small bedroom?",
+        a: "They can be if the room has a particle or allergen problem and the machine has adequate CADR and a real filter. They cannot remove odours or gases unless they are designed for that.",
+      },
+      {
+        q: "Do USB ionizers work like air purifiers?",
+        a: "No. Small ionizers are not the same as a fan-and-filter purifier and typically do not publish a CADR or a filter grade.",
+      },
+      {
+        q: "How often should a HEPA filter be replaced?",
+        a: "It depends on use and air quality. Check what the listing or manual says and whether replacements are available before buying.",
+      },
+      {
+        q: "Which number matters most?",
+        a: "Compare CADR alongside filter type, noise on low speed and replacement cost. The room-size label alone is not enough.",
+      },
+    ],
+  },
+  "best-blenders-smoothies-under-60": {
+    quickQuestion: "What is the best blender for smoothies under $60?",
+    quickAnswer:
+      "The 1800W Heavy Duty Commercial Blender is the best pick for thick smoothies under $60 if you have counter space: the listing rates it at 1800W and it has a long order history and a 98% seller evaluation at the last check. If you blend away from the kitchen, the 180W Pink Portable Juicer Blender adds two cups and a travel lid; the To-Go Cup blender is the compact alternative.",
+    keyTakeaways: [
+      "Wattage matters for frozen fruit and ice; portable USB blenders suit soft fruit and shakes.",
+      "A wide-mouth cup is easier to fill and clean than a narrow one.",
+      "Portable blenders run on a battery and are not built for heavy loads.",
+      "Check the plug type, included cups and replacement parts before ordering.",
+    ],
+    intro: [
+      "A smoothie blender under $60 has to make one compromise: power, portability or capacity. A countertop blender can handle frozen fruit, while a rechargeable portable blender is easier to take to work or the gym but has a much smaller motor.",
+      "We compared three blenders with different jobs from the tracked catalogue, checking the listing details, recent order counts, seller evaluation and tracked price.",
+    ],
+    comparison: [
+      { pick: 0, bestFor: "Best for frozen fruit and thick smoothies", note: "1800W countertop blender, stationary mixer, strong order history" },
+      { pick: 1, bestFor: "Best portable for travel", note: "180W USB-rechargeable, two cups and a travel lid" },
+      { pick: 2, bestFor: "Best compact portable", note: "Rechargeable to-go cup design for the gym or office" },
+    ],
+    sections: [
+      {
+        title: "Wattage is the dividing line",
+        paragraphs: [
+          "Countertop blenders plug into the wall and draw much more power. The 1800W model is rated for heavy-duty mixing, which is what you want for frozen fruit, ice and thick protein shakes. Portable blenders run on a rechargeable battery, 180W in the case of the pink pick, and are better for soft fruit, milk and protein powder.",
+          "If a smoothie includes frozen berries every morning, start with the countertop blender. A portable blender is a convenience, not a replacement for a full-size motor.",
+        ],
+      },
+      {
+        title: "Portable blenders: cups, lids and cleanup",
+        paragraphs: [
+          "The two portable picks differ mainly in cup design. The pink 180W model lists two cups and a travel lid; the To-Go Cup model is a simpler single-cup design. Check the cup volume and whether the blade assembly unscrews for cleaning. A lid that seals well matters more than a long accessory list.",
+        ],
+      },
+      {
+        title: "Check the plug and the listing",
+        paragraphs: [
+          "Both portable blenders charge over USB; check whether a cable or plug is included. For the 1800W blender, confirm the voltage and plug type for your country. Prices and stock change, so open the current listing and check shipping before ordering.",
+        ],
+      },
+    ],
+    pros: [
+      "The 1800W model has the power for frozen fruit and ice.",
+      "The pink portable blender includes two cups and a travel lid.",
+      "Portable models take up little space and charge over USB.",
+      "All three were under $60 at the last check.",
+    ],
+    cons: [
+      "The countertop blender takes up counter space and needs a wall socket.",
+      "180W portable models are not built for heavy frozen-fruit loads.",
+      "Battery life and blade speed vary between portable listings.",
+      "Confirm the plug type and included cups before ordering.",
+    ],
+    whoFor: [
+      { pick: 0, text: "Kitchen smoothies with frozen fruit or ice." },
+      { pick: 1, text: "Taking a drink to work, the gym or on a trip." },
+      { pick: 2, text: "A smaller, bag-friendly blender." },
+    ],
+    howWeChose: [
+      "We looked at blenders in the tracked AliExpress catalogue under $60 with recent orders, a seller evaluation score and a clear product type. We separated countertop blenders from portable rechargeable models because they suit different jobs.",
+      "We did not run lab tests. Motor wattages, cup counts and charging claims come from the listings; prices and availability were checked at the last catalogue update.",
+    ],
+    faq: [
+      {
+        q: "Can a portable blender crush ice?",
+        a: "Most rechargeable portable blenders are designed for soft fruit, liquids and powders, not heavy ice. For frozen fruit or ice, choose a countertop blender like the 1800W pick.",
+      },
+      {
+        q: "How many cups do I need?",
+        a: "One cup is enough for a single daily smoothie. Two cups and a travel lid help if you blend for two people or take the cup with you.",
+      },
+      {
+        q: "Are these blenders dishwasher safe?",
+        a: "Check the listing for each part. Blade bases and lids often need hand washing even when the cup is dishwasher safe.",
+      },
+      {
+        q: "Why do the portable blenders cost about the same as the 1800W model?",
+        a: "The countertop model was on a list-price promotion at the last check. Prices move; compare the current listing and shipping.",
+      },
+    ],
+  },
+  "usb-c-chargers-power-banks": {
+    quickQuestion: "What should I look for in a USB-C charger or power bank?",
+    quickAnswer:
+      "Buy a charger that lists USB Power Delivery (USB-PD) and a wattage your devices actually use. The 240W GaN 8-in-1 wall charger covers phones, tablets and many laptops from one socket; the Baseus 67W GaN charger is the travel pick with retractable cables. For charging away from a socket, the 25,000mAh Baseus power bank lists 145W output and dual built-in USB-C cables.",
+    keyTakeaways: [
+      "Look for USB-PD on the charger and check the wattage your laptop needs.",
+      "A charger's maximum wattage is shared across its ports, not available on every port at once.",
+      "Power banks are easier to compare in watt-hours (Wh) than in mAh alone.",
+      "Built-in cables are convenient but cannot be replaced if they wear out.",
+    ],
+    intro: [
+      "USB-C chargers look alike but differ in the details that matter: the supported fast-charging standard, how much power each port can deliver and whether a cable is included. A power bank adds capacity and output limits to the same questions.",
+      "We compared three tracked products with different jobs: a multi-port wall charger, a travel charger with built-in cables and a high-capacity power bank.",
+    ],
+    comparison: [
+      { pick: 0, bestFor: "Best multi-device wall charger", note: "240W GaN, 8 ports, USB-C fast charging" },
+      { pick: 1, bestFor: "Best travel charger", note: "67W GaN, dual retractable cables" },
+      { pick: 2, bestFor: "Best laptop power bank", note: "25,000mAh, 145W output, built-in USB-C cables" },
+    ],
+    sections: [
+      {
+        title: "USB-PD and watts: what the labels mean",
+        paragraphs: [
+          "USB Power Delivery (USB-PD) is the standard that lets a charger and a device negotiate voltage and current. A charger without USB-PD may still charge slowly, but it will not deliver the fastest rate your phone or laptop supports.",
+          "The wattage printed on a multi-port charger is its total maximum across all ports. If the listing says 240W, check how that is split when several devices are connected. GaN is a transistor technology that helps chargers run cooler and smaller; it does not guarantee a particular output.",
+        ],
+      },
+      {
+        title: "Power banks: mAh vs Wh",
+        paragraphs: [
+          "A 25,000mAh power bank stores roughly 92.5Wh at a nominal 3.7V cell voltage. Airlines usually quote limits in watt-hours, so check the Wh figure printed on the pack before flying and confirm the rules with your airline.",
+          "The 145W output on this Baseus model is enough for some USB-C laptops, but capacity limits how long it can run one. Built-in USB-C cables reduce clutter, though they cannot be replaced if damaged.",
+        ],
+      },
+      {
+        title: "Cables and port sharing",
+        paragraphs: [
+          "A high-wattage charger only reaches its full rate with a cable rated for that power. Thin charge-only cables may handle a phone but not a laptop. Check the cable's wattage rating and whether it supports data as well as power.",
+        ],
+        bullets: [
+          "Use a USB-C cable rated for the wattage you need.",
+          "Ports share the charger's total output; a laptop may charge slower when other ports are in use.",
+          "Check that your laptop supports USB-C charging before buying a power bank for it.",
+          "Multi-port listings can change by variant; confirm the plug type and ports at checkout.",
+        ],
+      },
+    ],
+    pros: [
+      "One 240W GaN charger can replace several wall adapters.",
+      "The Baseus travel charger has retractable cables to reduce clutter.",
+      "The Baseus power bank has built-in USB-C cables and 145W listed output.",
+      "All three have recent order history and seller evaluation scores.",
+    ],
+    cons: [
+      "The 240W rating is shared across ports, not per port.",
+      "High-capacity power banks are heavier than smaller packs.",
+      "Built-in cables cannot be replaced if they wear out.",
+      "Confirm your laptop supports USB-C charging and check the variant's plug.",
+    ],
+    whoFor: [
+      { pick: 0, text: "A desk with several devices and one wall socket." },
+      { pick: 1, text: "Travel with a phone, tablet or a small laptop and no spare cables." },
+      { pick: 2, text: "Charging a USB-C laptop away from a wall socket." },
+    ],
+    howWeChose: [
+      "We picked three tracked accessories that cover different jobs and compared their listing claims for USB-PD, port count, output and cables. We also checked recent order history and seller evaluation.",
+      "We did not measure electrical output in a lab. Wattage, port splits and charging claims come from the listings; check the selected variant and plug type before ordering.",
+    ],
+    faq: [
+      {
+        q: "What is USB Power Delivery (USB-PD)?",
+        a: "It is a USB standard that lets a charger and device negotiate power levels so a phone, tablet or laptop can charge at a faster rate when both support it.",
+      },
+      {
+        q: "Will a 240W charger damage my phone?",
+        a: "USB-PD devices normally take only the power they negotiate. Use a charger and cable from a seller you trust, and check that the listing specifies USB-PD.",
+      },
+      {
+        q: "Can I take a 25,000mAh power bank on a plane?",
+        a: "Airline rules vary and are usually based on watt-hours. Check the Wh rating on the power bank and confirm with your airline before you travel.",
+      },
+      {
+        q: "Why is the 240W charger so cheap?",
+        a: "At the last check the listing price was unusually low for a 240W GaN charger. Check the selected variant, the ports you actually get and the seller's recent feedback before ordering.",
+      },
+    ],
+  },
+  "electric-shavers-sensitive-skin": {
+    quickQuestion: "What is the best electric shaver for sensitive skin?",
+    quickAnswer:
+      "There is no single shaver that suits every sensitive face; the right choice depends on head type and whether you shave wet or dry. In this catalogue, the VGR V-353 is the cheapest popular rechargeable option, the ENCHEN Blackstone 3 is the wet-or-dry pick with an IPX7 rating, and the ENCHEN MS003 is a compact foil shaver with a pop-up trimmer.",
+    keyTakeaways: [
+      "Foil and rotary heads cut differently; neither is automatically gentler for every face.",
+      "A wet-and-dry IPX7 shaver is easier to rinse clean, which helps if your skin reacts to trapped hair.",
+      "Light pressure and a clean head matter more than the motor's speed claim.",
+      "Check replacement heads and charging cables before you buy.",
+    ],
+    intro: [
+      "Sensitive skin after shaving is usually caused by friction, pressure or bacteria on a dirty head rather than by one blade type. Still, the head design and how easily you can clean it affect how the shave feels.",
+      "These three tracked shavers cover foil, wet-and-dry and budget rechargeable options. We compared their listed features and seller history rather than lab results.",
+    ],
+    comparison: [
+      { pick: 0, bestFor: "Best budget rechargeable", note: "Portable rechargeable shaver, strong recent order count" },
+      { pick: 1, bestFor: "Best wet-or-dry option", note: "IPX7 waterproof, wet and dry use, digital display" },
+      { pick: 2, bestFor: "Best compact foil shaver", note: "Foil head, pop-up trimmer, Type-C charging, 7,000 rpm motor" },
+    ],
+    sections: [
+      {
+        title: "Foil vs rotary, and why sensitive skin still needs care",
+        paragraphs: [
+          "Foil shavers cut with oscillating blades behind a thin screen; rotary shavers use spinning circular heads. Neither is automatically gentler, despite what listings claim. Shaving with a light touch, softening the beard first and cleaning the head regularly usually matter more.",
+          "If you press hard or shave over dry skin, even a good head can irritate. Let the shaver do the work and rinse the head after each use.",
+        ],
+      },
+      {
+        title: "Wet or dry, and how easy it is to clean",
+        paragraphs: [
+          "The ENCHEN Blackstone 3 is listed as IPX7 waterproof and suitable for wet or dry use, which makes rinsing the head easier. Waterproofing does not make a shave gentler by itself, but a clean head with no trapped hair is less likely to drag on skin.",
+        ],
+      },
+      {
+        title: "What to check in the listing",
+        paragraphs: [
+          "Check whether replacement heads are available and how the shaver charges. A cheap shaver with no replacement head can cost more over a year than a slightly dearer model. Also check the listed battery life and whether a charging cable is included.",
+        ],
+        bullets: [
+          "Replacement heads or foils available and affordable.",
+          "Charging port and cable included in the box.",
+          "Wet-and-dry rating if you want to rinse the head.",
+          "Return policy and seller evaluation history.",
+        ],
+      },
+    ],
+    pros: [
+      "The VGR V-353 has a large recent order count and a 98% seller evaluation at the last check.",
+      "The ENCHEN Blackstone 3 is listed as IPX7 wet-and-dry with a digital display.",
+      "The ENCHEN MS003 is a compact foil shaver with a pop-up trimmer.",
+      "All three cost well under $30 at the last check.",
+    ],
+    cons: [
+      "Foil and rotary heads suit different faces; one may irritate where the other does not.",
+      "The cheapest option has fewer listed features than the wet-and-dry model.",
+      "Replacement heads may be hard to find for budget models.",
+      "Listing claims are not a substitute for patch-testing on your own skin.",
+    ],
+    whoFor: [
+      { pick: 0, text: "A low-cost rechargeable shaver for occasional use or travel." },
+      { pick: 1, text: "Rinsing the head under the tap or shaving in the shower." },
+      { pick: 2, text: "A small foil shaver with a trimmer for touch-ups." },
+    ],
+    howWeChose: [
+      "We looked for shavers in the tracked Personal Care catalogue with recent orders and seller evaluation data. We compared head type, waterproof rating, charging and included features from the listings.",
+      "We did not run lab tests and cannot promise a shaver will suit sensitive skin. Patch-test a new shaver and stop if it irritates.",
+    ],
+    faq: [
+      {
+        q: "Is a foil or rotary shaver better for sensitive skin?",
+        a: "Neither is universally better. Foil heads tend to suit people who shave daily with controlled pressure, while rotary heads follow the contours of the face. Try one and judge by how your skin feels.",
+      },
+      {
+        q: "Can I shave sensitive skin wet?",
+        a: "Many people find warm water and shaving gel reduce drag. Only use a wet shave with a shaver explicitly rated for wet-and-dry use, such as the IPX7 ENCHEN Blackstone 3.",
+      },
+      {
+        q: "How often should I clean an electric shaver?",
+        a: "Rinse or brush the head after each use and clean it more thoroughly weekly. Hair and skin debris trapped in the head increase friction.",
+      },
+      {
+        q: "Are replacement heads available?",
+        a: "Check the listing and the seller's shop for a matching replacement head before buying. Budget shavers do not always keep parts in stock.",
+      },
+    ],
+  },
+  "how-to-read-aliexpress-seller-ratings": {
+    quickQuestion: "How do I read AliExpress seller ratings?",
+    quickAnswer:
+      "A seller's positive evaluation percentage is a track record of a store, not a product review. Read it beside the number of ratings and recent orders: 95% on 40 orders is weaker evidence than 95% on thousands. Then check item-level reviews and whether the listing includes the plug and accessories you expect.",
+    keyTakeaways: [
+      "The seller percentage only means something next to the number of orders and ratings.",
+      "In our 17 December 2026 snapshot, the median seller evaluation was 98% and the median recent order count was 319.",
+      "Check item-level reviews for plug, accessory or quality problems.",
+      "A seller score is not a DealProven product review or a lab test.",
+    ],
+    intro: [
+      "AliExpress shows a positive evaluation percentage on each store, often around 95% to 99%. Because most stores cluster near the top, the percentage alone separates very little. The volume behind it and the reviews on the specific listing do more work.",
+      "This guide explains how to read those numbers together. We do not sell products or run lab tests; our product pages show the same marketplace signals alongside our own tracked price history.",
+    ],
+    comparison: [],
+    noProducts: true,
+    sections: [
+      {
+        title: "What the percentage is measuring",
+        paragraphs: [
+          "The positive evaluation rate is the share of buyer ratings that were positive for the store. It reflects how buyers rated their experience with the seller, which can include shipping speed, packaging and communication, not only product quality.",
+          "A high percentage is a useful baseline, but it is not a guarantee for the item in front of you. The seller may have changed suppliers, and the listing may be a new product with no reviews yet.",
+        ],
+      },
+      {
+        title: "Order count and sample size",
+        paragraphs: [
+          "A 96% rating from 30 orders is a tiny sample. A 96% rating from thousands of orders is harder to earn and more informative. Look at the recent orders figure too; it shows the store has been shipping at volume recently.",
+          "In our 17 December 2026 snapshot of 4,112 active listings, the median seller evaluation was 98% positive and the median recent order count was 319. That is why we show both numbers together on product pages.",
+        ],
+      },
+      {
+        title: "Product reviews are separate",
+        paragraphs: [
+          "Open the item reviews and look for patterns rather than a single angry post. Repeated complaints about the wrong plug, a missing accessory, weak battery life or a different variant are more telling than the store score.",
+          "Reviews can be short, incentivised or about delivery rather than quality. Read the recent ones and check photos where available.",
+        ],
+      },
+      {
+        title: "A quick checklist before ordering",
+        paragraphs: [
+          "Before you pay, read the seller score, recent order count, item reviews and the listing details together. The price history on our product pages shows what we recorded for the listing, not what the seller claims it used to cost.",
+        ],
+        bullets: [
+          "High seller percentage with thousands of recent orders.",
+          "Item reviews that mention your exact variant, plug type and accessories.",
+          "Shipping cost and delivery estimate to your country.",
+          "Return policy and how the seller responds to complaints.",
+        ],
+      },
+    ],
+    pros: [
+      "A high evaluation rate with thousands of orders is a stronger signal than a percentage alone.",
+      "Recent order counts show the store has shipped similar volumes recently.",
+      "Item-level reviews often reveal plug, manual or accessory issues.",
+      "Checking all three together takes less than a minute.",
+    ],
+    cons: [
+      "A 99% score with 10 orders is still a tiny sample.",
+      "A seller rating says little about whether the specific product is good.",
+      "Short or incentivised reviews can make a poor product look fine.",
+      "A listing can change supplier or variant after your last check.",
+    ],
+    whoFor: [],
+    howWeChose: [
+      "This guide is based on our own 17 December 2026 snapshot of 4,112 active AliExpress listings and the marketplace fields we record for every product. It is an explanation of how to read those fields, not a product shortlist.",
+      "We do not treat seller ratings as DealProven review scores. Our editorial policy explains how our picks and price data differ from marketplace metrics.",
+    ],
+    faq: [
+      {
+        q: "Is a 95% seller rating good?",
+        a: "It depends on the sample. Look at how many orders and ratings sit behind it and read the item reviews. In our snapshot the median seller evaluation was 98%, so small differences at the top are not very informative on their own.",
+      },
+      {
+        q: "Why do almost all AliExpress sellers show high scores?",
+        a: "The percentage is compressed near the top: in our snapshot the median was 98%. Use order count, item reviews and our tracked price history alongside the score.",
+      },
+      {
+        q: "Do seller ratings include shipping speed?",
+        a: "Buyer evaluations can reflect the whole buying experience, but the listing will not tell you how the score was calculated. Read the item reviews and shipping estimate for a clearer picture.",
+      },
+      {
+        q: "What is a recent order count?",
+        a: "It is the number of orders AliExpress displays for the listing over a recent period. It helps show whether a product is actively selling, but it is not a quality rating.",
+      },
+    ],
+  },
+  "best-coffee-grinders-under-50": {
+    quickQuestion: "What is the best coffee grinder under $50?",
+    quickAnswer:
+      "The Wancle Electric Burr Coffee Grinder is the best pick under $50 for most people: it is an electric burr grinder with the longest order history of our three picks and sits below its tracked average at the last check. Choose the Havmore manual conical burr grinder for travel, or the 2-in-1 wireless coffee maker only if you want to grind and brew in one device.",
+    keyTakeaways: [
+      "A burr grinder gives more even grounds than a blade chopper.",
+      "Electric grinders suit home counters; manual conical grinders suit travel.",
+      "Check the grind settings and how easy the burrs are to clean.",
+      "The 2-in-1 grinder and brewer has a much smaller order history, so weigh the convenience.",
+    ],
+    intro: [
+      "Coffee tastes more consistent when the grounds are even, and a burr grinder crushes beans between two hard surfaces rather than chopping them with a spinning blade. Under $50, you are choosing between an electric home grinder, a manual travel grinder and a 2-in-1 machine that grinds and brews.",
+      "We compared three tracked coffee grinders in the catalogue using listing details, recent orders, seller evaluation and our recorded price history.",
+    ],
+    comparison: [
+      { pick: 0, bestFor: "Best electric burr grinder", note: "Adjustable electric burr mill, strong recent order history" },
+      { pick: 1, bestFor: "Best manual travel grinder", note: "Stainless steel conical burr, compact hand grinder" },
+      { pick: 2, bestFor: "Best grind-and-brew combo", note: "Wireless portable machine that grinds beans and brews" },
+    ],
+    sections: [
+      {
+        title: "Why burr beats blade",
+        paragraphs: [
+          "A blade grinder chops beans into uneven pieces, from fine dust to large chunks, so your extraction is uneven. A burr grinder crushes beans between two surfaces for a more consistent grind. For pour-over, espresso or even a French press, consistency matters more than extra settings.",
+          "All three picks use burr designs according to their listings. The Wancle is an electric adjustable burr mill; the Havmore is a manual stainless steel conical burr; the portable combo is a small electric grinder and brewer.",
+        ],
+      },
+      {
+        title: "Electric vs manual",
+        paragraphs: [
+          "The Wancle electric model suits a kitchen counter and has the longest order history of the three. Electric grinders are faster and easier for daily use, but check the hopper capacity and whether the grind chamber is easy to brush clean.",
+          "The Havmore manual grinder has no cord or battery, so it packs easily for travel or camping. Manual grinding takes more effort; check the handle and whether the adjustment dial holds its setting.",
+        ],
+      },
+      {
+        title: "The 2-in-1 trade-off",
+        paragraphs: [
+          "The 2-in-1 wireless portable coffee machine grinds beans and brews in one device, which saves packing two items. Its listing has far fewer recent orders than the Wancle or Havmore, so we would treat it as a specialist travel option rather than the default pick.",
+          "If you mostly make one cup at a time and want the simplest setup, the separate Wancle grinder plus your usual brewer is easier to troubleshoot and replace part by part.",
+        ],
+      },
+    ],
+    pros: [
+      "The Wancle electric burr grinder has the longest order history of the three.",
+      "The Havmore manual grinder needs no power and travels easily.",
+      "The 2-in-1 model combines grinding and brewing in one portable device.",
+      "All three were listed under $50 at the last check.",
+    ],
+    cons: [
+      "The 2-in-1 has a small order history compared with the dedicated grinders.",
+      "Manual grinding takes time and effort.",
+      "Budget burr grinders can be noisy and may have coarse adjustment steps.",
+      "Check that replacement parts or a matching charger are available.",
+    ],
+    whoFor: [
+      { pick: 0, text: "Daily home brewing with consistent electric grinding." },
+      { pick: 1, text: "Travel, camping or a small kitchen with no spare socket." },
+      { pick: 2, text: "One-cup travel brewing when you want one device for both jobs." },
+    ],
+    howWeChose: [
+      "We compared the three tracked coffee grinders under $50 using listing descriptions, recent order counts, seller evaluation and our recorded price history. We favoured burr grinders over blade choppers because the grind is more even.",
+      "We did not run lab tests. Grind ranges and motor details come from the listings; prices and stock can change.",
+    ],
+    faq: [
+      {
+        q: "Is a burr grinder worth it under $50?",
+        a: "Yes, if you brew regularly. A budget burr grinder gives more even grounds than a blade chopper, and the Wancle is a practical electric option under $50.",
+      },
+      {
+        q: "Can the Havmore grinder handle espresso?",
+        a: "Check the listing's grind range and whether it has fine enough settings for espresso. Manual conical grinders are generally better suited to medium or coarse grinds at this price.",
+      },
+      {
+        q: "How do I clean a burr grinder?",
+        a: "Brush out loose grounds regularly and follow the manual for a deeper clean. Do not wash electric burr grinders in water.",
+      },
+      {
+        q: "Why is the 2-in-1 ranked below the dedicated grinders?",
+        a: "Its listing has far fewer recent orders, so there is less recent buyer history to judge it by. It is useful if you need one portable device for grinding and brewing.",
+      },
+    ],
+  },
+  "robot-vacuum-maintenance-checklist": {
+    quickQuestion: "How do I maintain a robot vacuum?",
+    quickAnswer:
+      "Empty the dustbin after every run, clear hair from the main brush and wheels weekly, wipe the sensors and charging contacts, and check the filter and mop pads every few weeks. A clean robot with clear sensors picks up more and leaves fewer streaks.",
+    keyTakeaways: [
+      "Empty the dustbin after each run before debris reaches the brush bar.",
+      "Flip the robot weekly to clear hair from the brush, wheels and castor.",
+      "Wipe the bumper, drop sensors and charging contacts with a dry cloth.",
+      "Let a washed filter dry fully before putting it back; replace worn filters.",
+    ],
+    intro: [
+      "Robot vacuums lose performance gradually. A full bin, hair wrapped around the brush or a dusty sensor can make a robot miss a strip of floor or spread dirt around without a clear error message.",
+      "This five-minute routine keeps the common problems away. It applies to most robot vacuums; check your model's manual for parts that are designed to be washed.",
+    ],
+    comparison: [],
+    noProducts: true,
+    sections: [
+      {
+        title: "After every run",
+        paragraphs: [
+          "Empty the dustbin once the job finishes. If your robot has a mop pad and you only vacuumed, remove the pad so it does not spread damp dirt next time.",
+          "Check the side brush for loose cables or tassels in its path; this also stops the robot dragging a sock around the room.",
+        ],
+      },
+      {
+        title: "Weekly: brushes, wheels and sensors",
+        paragraphs: [
+          "Turn the robot over and clear hair from the main brush, the wheel axles and the front castor. A wrapped brush slows the motor and leaves debris behind. Use the cleaning tool that came with the robot or a pair of scissors to cut the hair.",
+          "Wipe the front bumper, the drop sensors on the underside and the charging contacts with a dry or slightly damp cloth. Dust on the drop sensors can make the robot stop at the edge wrongly; dirty charging contacts can stop it docking.",
+        ],
+      },
+      {
+        title: "Every few weeks: filters and mop pads",
+        paragraphs: [
+          "Tap the filter over a bin to remove loose dust. If the manual says the filter is washable, rinse it and let it dry completely before refitting. A damp filter clogs and can smell. Replace disposable filters when they are worn or torn.",
+          "Wash mop pads separately and let them dry fully. Do not put a wet pad back on the robot before storing it.",
+        ],
+      },
+      {
+        title: "Why it keeps smearing dirt",
+        paragraphs: [
+          "A full bin, a clogged filter, a dirty mop pad or a blocked brush are the usual causes. Run the robot on a clean filter and empty bin to see if the problem clears. If it still leaves streaks, check whether the mop pad is over-wet or the water flow setting is too high.",
+        ],
+      },
+    ],
+    pros: [
+      "A weekly routine takes only a few minutes.",
+      "Cleaning the filter and brush restores suction without new parts.",
+      "Wiping the sensors reduces false errors and failed docking.",
+      "Regular checks catch worn brushes before they scratch floors.",
+    ],
+    cons: [
+      "Some parts are not washable; check the manual first.",
+      "A wet filter or mop pad can cause smells or damage.",
+      "Replacement filters and brushes are a running cost.",
+      "Robot vacuums still need cords and small objects cleared from the floor.",
+    ],
+    whoFor: [],
+    howWeChose: [
+      "This checklist is general maintenance advice for robot vacuums. We do not currently have enough tracked robot vacuum listings to recommend a product shortlist.",
+      "Follow your robot's manual where it differs; not every filter or brush is designed to be washed.",
+    ],
+    faq: [
+      {
+        q: "How often should I empty a robot vacuum?",
+        a: "After every run is ideal, especially in homes with pets. Leaving a full bin reduces suction and can push dust back into the brush.",
+      },
+      {
+        q: "Can I wash a HEPA filter?",
+        a: "Only if the manufacturer says it is washable. Rinse it and let it dry completely before refitting; otherwise replace it.",
+      },
+      {
+        q: "Why is my robot vacuum leaving streaks?",
+        a: "Check the mop pad, water flow, bin and filter. A dirty pad or over-wet pad is the most common cause of streaks.",
+      },
+      {
+        q: "How often should I replace brushes and filters?",
+        a: "It depends on use and pets. Replace them when bristles are bent, the brush is frayed or the filter is torn or permanently clogged.",
       },
     ],
   },

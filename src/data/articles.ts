@@ -59,6 +59,21 @@ const featuredPicks: Record<string, string[]> = {
     "3256809167868265",
     "3256810338444975",
   ],
+  "best-desk-gadgets-under-50": [
+    "3256809902947291",
+    "3256807276568007",
+    "3256806809025457",
+  ],
+  "best-blenders-smoothies-under-60": [
+    "3256806943336252",
+    "3256812354645812",
+    "3256811846721649",
+  ],
+  "electric-shavers-sensitive-skin": [
+    "3256806491627096",
+    "3256805466915595",
+    "3256810270105041",
+  ],
 };
 
 const categoryByTag: Record<string, string> = {

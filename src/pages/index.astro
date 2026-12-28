@@ -15,6 +15,7 @@ import {
   hotProducts,
   homeCategories,
   homepageGuides,
+  popularGuides,
   faqs,
   site,
 } from "../data/site";
@@ -26,6 +27,19 @@ const focusOrder = ["projectors", "coffee-makers", "vacuums-floor-care", "tv-aud
 const categoryRows = focusOrder
   .map((slug) => homeCategories.find((category) => category.slug === slug))
   .filter((c): c is NonNullable<typeof c> => Boolean(c));
+const topGuideSlugs = [
+  "coffee-makers-under-100",
+  "best-e-readers-under-150",
+  "best-massage-guns-under-50",
+  "best-mini-projectors-under-150",
+  "best-air-fryers-small-kitchens",
+  "best-dash-cams-under-100",
+  "best-coffee-grinders-under-50",
+];
+const topHomeGuides = topGuideSlugs.flatMap((slug) => {
+  const guide = popularGuides.find((item) => item.slug === slug);
+  return guide ? [guide] : [];
+});
 ---
 
 <BaseLayout
@@ -35,6 +49,20 @@ const categoryRows = focusOrder
   <HeroDeal />
   <GiftBanner />
   <TrendingRail />
+
+  <nav class="wrap top-guides" aria-label="Top buying guides">
+    <span class="top-guides-label">Top guides</span>
+    <ul>
+      {topHomeGuides.map((guide) => (
+        <li>
+          <a href={`/articles/${guide.slug}/`}>{guide.navTitle ?? guide.title}</a>
+        </li>
+      ))}
+      <li>
+        <a class="top-guides-all" href="/articles/">All guides →</a>
+      </li>
+    </ul>
+  </nav>
 
   <section class="wrap section" aria-labelledby="hot-selling-heading">
     <div class="section-head section-head--home">
