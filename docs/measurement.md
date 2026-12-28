@@ -64,6 +64,16 @@ GSC Page indexing still shows the pre-curation export ("Last update 12/21/26"; s
 - Bing index: `site:dealproven.com` still returns no results (28 Dec); Site Explorer "No data available"; URL Inspection for `/` still shows "Discovered but not crawled" despite crawled sitemaps. Cloudflare logs show Bingbot requests on 24–27 Dec for `/`, the massage-gun guide, robots.txt and both sitemaps (mostly 200; some 301/304). No access block identified.
 - IndexNow continues on every deploy with the current sitemap (361 URLs at the latest deploy on 27 Dec); scheduled syncs deployed several times on 26–27 Dec.
 
+## 28 December content and CTR build (deployed)
+
+- GSC export for the 28-day view (data 16–26 Dec): **768 impressions, 4 clicks, 0.5% CTR, average position 14.6**; 129 queries and 163 pages with impressions. Links report: **0 external links**, 64,137 internal links. Queries CSV and Pages CSV saved in the 28 Dec export.
+- Quick-win targets: massage-gun guide 94 impressions / 0 clicks (pos 10.7); coffee-makers 75 / 0 (12.8); smart-speakers-vs-displays 71 / 0 (10.2); mini-projectors 66 / 0 (10.2); e-readers 52 / 1 (8.7); how-to-spot-a-real-deal 17 / 0 (5.4); coffee-grinders 10 / 0 (8.2); mechanical-keyboards 14 / 0 (9.1).
+- Deployed commit `6c4b179` (deployment `0bcf3722`, run `52278759469`): titles/metas rewritten for e-readers, massage guns, coffee makers, projectors, air fryers, how-to-spot-a-deal, mechanical keyboards, smart bulbs, coffee grinders, plus basic-guide metadata; air-fryer quick question now targets “cooking in small spaces”.
+- Eight basic guides upgraded to the structured format with quick answers, comparisons where relevant, FAQ and accurate picks: desk gadgets (lamp, USB-C hub, monitor light bar), blenders (1800W countertop + two portable), USB-C chargers (existing), electric shavers (foil, wet/dry, budget rechargeable), coffee grinders (existing), plus no-product explainers for air purifiers, seller ratings and robot-vacuum maintenance.
+- Curation: allowlist **299 IDs, 290 live** (4 new guide-picked blenders/shavers); sitemap now **365 URLs** (290 products). IndexNow submitted 365 URLs (HTTP 200).
+- Internal links/schema: homepage “Top guides” pills; product pages now show “Featured in” guide links; `ItemList` schema on comparison guides; `Dataset` schema on `/data/`; downloadable CSV (`/data/aliexpress-discount-study-2026-12-17.csv`) and chart SVG (`/data/verified-drop-rate-by-discount.svg`).
+- Live checks: 365 sitemap pages 200; all 382 internal link paths resolve; 65 tests pass; 4,418 pages built. `astro check` still reports the 3 pre-existing category image type errors.
+
 ## Weekly checks
 
 1. `npm run clicks:report` (or `node scripts/click-report.mjs --days=7`) — accepted clicks, placements, countries, recent referrers, D1 fallback count.
