@@ -75,6 +75,14 @@ GSC Page indexing still shows the pre-curation export ("Last update 12/21/26"; s
 - Internal links/schema: homepage “Top guides” pills; product pages now show “Featured in” guide links; `ItemList` schema on comparison guides; `Dataset` schema on `/data/`; downloadable CSV (`/data/aliexpress-discount-study-2026-12-17.csv`) and chart SVG (`/data/verified-drop-rate-by-discount.svg`).
 - Live checks: 365 sitemap pages 200; all 382 internal link paths resolve; 65 tests pass; 4,418 pages built. `astro check` still reports the 3 pre-existing category image type errors.
 
+## 29 December Page indexing browser audit
+
+- GSC Page indexing still shows **Last update 12/25/26** (not refreshed since the crawl): Indexed 2.5K; Not indexed 5.6K — Blocked by robots.txt 2,422, Alternate page with canonical 336, Excluded by noindex 118, Not found (404) 98, Page with redirect 68, Discovered – currently not indexed 2,555, Crawled – currently not indexed 4. Sitemaps: last read 27 Dec, Success, **365 discovered pages**.
+- Browser drilldown audit: Blocked by robots.txt (1,000 shown) = 986 `/go/` links + 14 category `?sort=` URLs (both intentionally disallowed). Alternate canonical (336) = all `www.dealproven.com` URLs (now 301 to apex). Page with redirect (68) = 65 www URLs + `http://dealproven.com/` + 2 no-slash product URLs (expected single-hop redirects). Excluded by noindex = uncurated product URLs + old category pagination and old `/special-offers/page/N/` pages. Crawled – not indexed (4) = one no-slash product URL (now 308), `/categories/toys-hobby/`, and `www` + apex `/rss.xml` (feed, not an HTML page).
+- Not found (404): 98 product URLs; all but one map to removed/uncurated listings, not current sitemap products. The only live-product match was the Anbernic RG40XX H slug rename. From a wider old-URL export, 17 renamed product slugs were found whose current product pages are live. **Deployed commit `f363e38` (deployment `583dff58`): 18 old→new product 301 redirects (36 rules); all 38 `_redirects` rules verified live (301/308 to the expected target).**
+- GSC Request Indexing (9 accepted before the daily quota): `/categories/cleaning-organization/`, `/categories/toys-hobby/`, the two new curated blender product URLs, both new shaver products (already indexed), `best-e-readers-under-150`, `best-massage-guns-under-50`, `coffee-makers-under-100`. `best-mini-projectors-under-150` then returned “Quota Exceeded” (daily limit reached).
+- Remaining 404s are removed listings and are intentionally left as 404. Recheck the 404/redirect/noindex buckets after Google refreshes the report; the 18 redirects cover all avoidable renamed-product 404s found.
+
 ## Weekly checks
 
 1. `npm run clicks:report` (or `node scripts/click-report.mjs --days=7`) — accepted clicks, placements, countries, recent referrers, D1 fallback count.
