@@ -83,6 +83,16 @@ GSC Page indexing still shows the pre-curation export ("Last update 12/21/26"; s
 - GSC Request Indexing (9 accepted before the daily quota): `/categories/cleaning-organization/`, `/categories/toys-hobby/`, the two new curated blender product URLs, both new shaver products (already indexed), `best-e-readers-under-150`, `best-massage-guns-under-50`, `coffee-makers-under-100`. `best-mini-projectors-under-150` then returned “Quota Exceeded” (daily limit reached).
 - Remaining 404s are removed listings and are intentionally left as 404. Recheck the 404/redirect/noindex buckets after Google refreshes the report; the 18 redirects cover all avoidable renamed-product 404s found.
 
+## 30 December clicks and impressions
+
+- GSC Performance export (28-day view, data through 28 Dec): **770 impressions, 4 clicks, 0.5% CTR, average position 14.5**; 130 queries and 163 pages with impressions. Links report still shows **0 external links**, 64,137 internal links.
+- **Daily chart:** 758 of the 770 impressions and all 4 clicks happened **16–22 Dec**; **23–28 Dec produced 12 impressions and 0 clicks** (3, 5, 1, 1, 2, 0 per day). This is an impressions collapse, not a click-tracking failure or a pure snippet-CTR problem.
+- Countries: United States 385 impressions / 0 clicks / position 17.95; Canada 36 / 2 / 11.92; Ukraine 12 / 1 / 8.92; Israel 5 / 1 / 13.8. Devices: Desktop 451 / 3 / 16.98; Mobile 314 / 1 / 10.97. Search appearance: Product snippets 149 / 2 / 1.34% / 10.87.
+- `npm run clicks:report` (last 7 days): **2 accepted clicks**, both the 24 Dec synthetic verification clicks on `/products/demo/` (`product-inline`, LK). D1 `clicks` fallback = 0. Real affiliate clicks = **0**.
+- Googlebot crawl logs 23–30 Dec show continued crawling (1,416 requests on 29 Dec, mostly 200); no access block, no manual actions or security issues; Product snippets 16 valid / 0 invalid; Breadcrumbs 34 valid.
+- Diagnosis: pages are indexed and crawlable, but Google shows them mostly on page 2+ (avg position 14.5; US 17.95), with near-zero new impressions since 22 Dec. The main constraints are **authority (0 external links)** and ranking visibility on a very new domain — not on-page affiliate placement.
+- Next levers: earn real links and referrals from the `/data/` study (CSV + SVG, 5–10 personalized pitches/week), publish/upgrade high-intent guides and accurate product pages, refresh `/data/` monthly, and use Pinterest/community/newsletter distribution. Judge the 28 Dec title/meta changes only after impressions return (14-day window). Do not buy links, mass-generate AI guides or invent ratings.
+
 ## Weekly checks
 
 1. `npm run clicks:report` (or `node scripts/click-report.mjs --days=7`) — accepted clicks, placements, countries, recent referrers, D1 fallback count.
