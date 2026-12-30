@@ -787,7 +787,7 @@ export const guideContent: Record<string, GuideContent> = {
       {
         title: "Power, Wi-Fi and notifications",
         paragraphs: [
-          "Most budget cameras are USB-powered, which means a cable to a nearby outlet. Battery cameras are more flexible but need charging and often reduce recording quality to save power. Check the cable length and the power adapter included.",
+          "Most budget cameras are USB-powered, which means a cable to a nearby outlet. Battery cameras are more flexible but need charging and often reduce recording quality to save power. Check the cable length and the power adapter included. If you can run an Ethernet cable and want a wired PoE camera with an NVR instead of Wi-Fi, see our [4K 8MP PoE IP camera guide](/articles/best-4k-8mp-poe-ip-cameras/).",
           "Motion notifications are useful until they are not. Look for adjustable sensitivity, person detection and a schedule. A camera that alerts you every time a car passes will be muted within a week.",
         ],
       },
@@ -870,7 +870,7 @@ export const guideContent: Record<string, GuideContent> = {
         title: "Size, power and the room",
         paragraphs: [
           "A soundbar should be at least as wide as the TV stand, but not so wide that it blocks the screen or the remote sensor. In a small room, a 60cm bar is usually enough. A 100cm bar can overwhelm a narrow media unit.",
-          "Power ratings are not directly comparable between brands. A 240W bar with a subwoofer will play louder than a 20W USB bar, but the room and the source matter more. For a small living room, clarity at low volume is the real test.",
+          "Power ratings are not directly comparable between brands. A 240W bar with a subwoofer will play louder than a 20W USB bar, but the room and the source matter more. For a small living room, clarity at low volume is the real test. If you only need a compact USB bar for a desk or aux-only TV, our [small soundbar guide](/articles/best-small-soundbars/) compares three smaller options.",
         ],
       },
       {
@@ -2442,7 +2442,7 @@ export const guideContent: Record<string, GuideContent> = {
         title: "USB mini bars vs TV soundbars",
         paragraphs: [
           "The first two picks are USB-powered stereo bars with a 3.5mm input. They suit a desktop, laptop, or a small screen with a headphone/aux output. They do not decode HDMI ARC and will not give you TV dialogue controls or Dolby formats.",
-          "The ULTIMEA Poseidon R3T is a different class: a 240W 2.1-channel TV soundbar listing HDMI and a wireless subwoofer. It is still compact by soundbar standards, but the subwoofer needs somewhere to sit.",
+          "The ULTIMEA Poseidon R3T is a different class: a 240W 2.1-channel TV soundbar listing HDMI and a wireless subwoofer. It is still compact by soundbar standards, but the subwoofer needs somewhere to sit. For more on HDMI ARC, optical inputs and full-size small-room TV soundbars, see our [small living room soundbar guide](/articles/best-soundbars-small-living-rooms/).",
         ],
       },
       {
@@ -2523,7 +2523,7 @@ export const guideContent: Record<string, GuideContent> = {
         title: "PoE means one cable, but not no equipment",
         paragraphs: [
           "PoE carries both power and video over a single Ethernet cable. You still need a PoE switch, a PoE NVR, or a PoE injector at the other end. If you already own a PoE NVR, check that the camera supports ONVIF and the video codecs your recorder expects.",
-          "Plan the cable route before ordering. A cheap camera is not cheap if running cable through a wall is difficult.",
+          "Plan the cable route before ordering. A cheap camera is not cheap if running cable through a wall is difficult. If drilling or running cable is not practical, our [budget security cameras for renters guide](/articles/budget-security-cameras-renters/) covers no-drilling Wi-Fi options.",
         ],
       },
       {
@@ -2612,7 +2612,7 @@ export const guideContent: Record<string, GuideContent> = {
         title: "Dongle vs Android AI box",
         paragraphs: [
           "A simple dongle such as Vyvylabs or OTTOCAST Mini Pico exists to mirror CarPlay or Android Auto wirelessly. An Android AI box such as the VCARLINKPLAY listing runs Android 15 on the car display and can install apps, which is a different product with more setup and more things that can go wrong.",
-          "If you only want wireless CarPlay for navigation, messages and music, start with a dongle. If you specifically want Android apps on the screen, an AI box is the specialist choice.",
+          "If you only want wireless CarPlay for navigation, messages and music, start with a dongle. If you specifically want Android apps on the screen, an AI box is the specialist choice. If you also want a dash cam with a built-in CarPlay screen, our [best dash cams under $100 guide](/articles/best-dash-cams-under-100/) covers the OBDPEAK K9 Max as a separate option.",
         ],
       },
       {

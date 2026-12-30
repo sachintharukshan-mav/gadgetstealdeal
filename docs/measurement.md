@@ -94,6 +94,13 @@ GSC Page indexing still shows the pre-curation export ("Last update 12/21/26"; s
 - Next levers: earn real links and referrals from the `/data/` study (CSV + SVG, 5–10 personalized pitches/week), publish/upgrade high-intent guides and accurate product pages, refresh `/data/` monthly, and use Pinterest/community/newsletter distribution. Judge the 28 Dec title/meta changes only after impressions return (14-day window). Do not buy links, mass-generate AI guides or invent ratings.
 - Deployed 30 Dec content build (`a538fce`, see git log): 3 new high-intent guides (`best-small-soundbars`, `best-4k-8mp-poe-ip-cameras`, `best-wireless-carplay-adapters`), FAQ additions on air fryers, Alexa bulbs, dash cams and e-readers, and data-driven price context plus category checks on product pages; sitemap 368 URLs, 4,421 pages built.
 
+## 30 December internal linking and indexing audit
+
+- Live sitemap: **366 URLs**, 0 duplicates; all 200, indexable, self-canonical, unique title/description/H1; 0 noindex URLs in sitemap.
+- Live internal links: **383 unique internal paths** from sitemap pages; **0 broken (non-200), 0 redirects, 0 orphan indexable pages**. All 366 indexable pages are reachable from the homepage within 2 clicks (depth: 1 root, 91 at depth 1, 274 at depth 2). The 18 noindex-linked paths are intentional pagination (`/products/page/*`, `/price-drops/page/*`, `/special-offers/page/*`) plus `/cart/`.
+- GSC Page indexing report is still dated 25 Dec (counts not refreshed): Not indexed 5.6K — Blocked robots 2,422 (`/go/` and `?sort=`), Alternate canonical 336 (all www URLs), Excluded noindex 118 (uncurated products and old pagination), 404 98 (removed/renamed products; 18 renamed slugs already 301-redirected), Redirect 68 (www/http/no-slash), Discovered 2,555 (mostly legacy URLs), Crawled-not-indexed 4. Enhancements clean: Product snippets 16 valid / 0 invalid, Merchant listings 16 / 0, Breadcrumbs 35 / 0, HTTPS 80 / 0.
+- Actions: resubmitted `sitemap-index.xml` in GSC (success); Request Indexing accepted for the 3 new guides, `/categories/cleaning-organization/`, `/categories/toys-hobby/`, the new blender product page and `best-mini-projectors-under-150`. Confirmed cleaning-organization, toys-hobby and the blender product are now indexed. Added 5 contextual cross-links across the soundbar, security-camera and CarPlay/dash-cam guide clusters.
+
 ## Weekly checks
 
 1. `npm run clicks:report` (or `node scripts/click-report.mjs --days=7`) — accepted clicks, placements, countries, recent referrers, D1 fallback count.
