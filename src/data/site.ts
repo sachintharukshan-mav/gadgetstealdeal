@@ -1242,6 +1242,39 @@ export const popularGuides: Guide[] = [
     image: "/fixtures/articles/survival.jpg",
     author: "Editorial Team",
   },
+  {
+    title: "Best Small Soundbars for Small Rooms",
+    seoTitle: "Best Small Soundbar: 3 Compact Picks Compared",
+    slug: "best-small-soundbars",
+    date: "2026-12-30",
+    tag: "TV & Audio",
+    excerpt:
+      "Three small soundbars compared: two USB-powered mini sound bars for a desk or small TV and a 240W 2.1 model with a wireless subwoofer.",
+    image: "https://ae-pic-a1.aliexpress-media.com/kf/See0cf89db0e24c84ad83caf1233499a32.jpg",
+    author: "Editorial Team",
+  },
+  {
+    title: "Best 4K 8MP PoE IP Cameras on AliExpress",
+    seoTitle: "Best 4K 8MP PoE IP Camera: 3 Picks Compared",
+    slug: "best-4k-8mp-poe-ip-cameras",
+    date: "2026-12-30",
+    tag: "Security",
+    excerpt:
+      "Three tracked PoE IP cameras compared on 4K/8MP options, two-way audio, H.265 and ONVIF support, and seller history, from $23.89 to $39.69.",
+    image: "https://ae-pic-a1.aliexpress-media.com/kf/S023241256ed84c0fb4b00156f3426a552.jpg",
+    author: "Editorial Team",
+  },
+  {
+    title: "Best Wireless CarPlay Adapters for iPhone",
+    seoTitle: "Best Wireless CarPlay Adapter: 3 Picks Compared",
+    slug: "best-wireless-carplay-adapters",
+    date: "2026-12-30",
+    tag: "Car Tech",
+    excerpt:
+      "Three wireless CarPlay adapters compared: a plug-and-play USB/USB-C dongle, a dual CarPlay and Android Auto adapter, and an Android 15 AI box.",
+    image: "https://ae-pic-a1.aliexpress-media.com/kf/S074d7615a04741959de973d9433d616fN.jpg",
+    author: "Editorial Team",
+  },
 ];
 
 const featuredGuideOrder = [
@@ -1259,6 +1292,9 @@ const featuredGuideOrder = [
   "best-massage-guns-under-50",
   "mechanical-keyboards-under-80",
   "best-mini-projectors-under-150",
+  "best-small-soundbars",
+  "best-4k-8mp-poe-ip-cameras",
+  "best-wireless-carplay-adapters",
 ];
 
 export const homepageGuides = [...popularGuides].sort((a, b) => {

@@ -10,9 +10,9 @@ The Cloudflare project, D1 database and GitHub repository retain the original `g
 - Domain first registered 17 December 2026; the site is a new domain with no earned backlinks yet
 - **4,136 active products** tracked in D1 (81k+ recorded price checks; 1,674 listings retired)
 - **Curated indexable catalogue: 299 allowlisted IDs, 290 live** — other active product pages render with `noindex, follow` and are excluded from sitemap and public listings
-- **365 sitemap URLs**: 290 product pages, 24 category hubs, 25 guides, index and support pages
+- **368 sitemap URLs**: 290 product pages, 24 category hubs, 28 guides, index and support pages
 - **146 verified price drops** in the 30-day window (at the 24 December build)
-- **25 buying guides**, including two longform data articles and 15 structured guides with quick answers, comparisons, pros/cons and FAQ schema
+- **28 buying guides**, including two longform data articles and 26 structured guides with quick answers, comparisons, pros/cons and FAQ schema
 - Image delivery uses AliExpress CDN size variants (`220/300/640/960`) with `srcset`, lazy loading below the fold, and eager/fetch-priority for the LCP image on home, category and product pages; R2 mirroring is not enabled
 - `/go/:id` accepts only browser navigations with the JavaScript-set `dp_visit` cookie and same-origin referrer; rejected traffic gets 404. Accepted clicks log to Analytics Engine dataset `gsd_clicks` (D1 fallback is off/empty).
 - Cloudflare WAF rate limit on `/go/`: 5 requests per 10 seconds per IP/colo, 10 second block (zone rule, not stored in git)

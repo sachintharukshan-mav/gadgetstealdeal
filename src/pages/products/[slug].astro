@@ -41,6 +41,7 @@ const featuredGuides = popularGuides
     return picksForGuide(guide).some((item) => item.id === product.id);
   })
   .slice(0, 2);
+const categoryChecks = categoryContent[product.categorySlug]?.checks?.slice(0, 3) ?? [];
 const gallery = [product.image, ...(product.images ?? [])]
   .filter((image, index, list) => image && list.indexOf(image) === index)
   .slice(0, 8);
@@ -91,6 +92,33 @@ const checkedTime = checkedStamp.toLocaleTimeString("en-GB", {
   minute: "2-digit",
   timeZone: "UTC",
 });
+const priceContext = (() => {
+  if (product.price == null) return "";
+  let text = `At the last check (${checkedDate}), this listing was ${formatMoney(product.price)}. `;
+  text +=
+    evaluationPct != null
+      ? `The seller is rated ${evaluationPct}% positive and the listing shows ${orderCount.toLocaleString("en-US")} recent orders.`
+      : `The seller's evaluation score is not shown; the listing shows ${orderCount.toLocaleString("en-US")} recent orders.`;
+  const low = product.lowestPrice;
+  const avg = product.averagePrice30;
+  if (low != null && avg != null) {
+    const position =
+      product.price <= low + 0.01
+        ? "the lowest price we have recorded"
+        : product.price < avg
+          ? "below our tracked average"
+          : "near or above our tracked average";
+    text += ` Our tracked low is ${formatMoney(low)} and our tracked average is ${formatMoney(avg)}, so the current price is ${position}.`;
+  } else if (low != null) {
+    text += ` The lowest price we recorded is ${formatMoney(low)}.`;
+  }
+  if ((product.historyDays ?? 0) >= 1 && (product.historyPoints ?? 0) >= 1) {
+    const days = product.historyDays ?? 1;
+    const checks = product.historyPoints ?? 1;
+    text += ` Tracked across ${days} day${days === 1 ? "" : "s"} and ${checks} price check${checks === 1 ? "" : "s"}.`;
+  }
+  return text;
+})();
 const shareUrl = new URL(`/products/${product.slug}/`, Astro.site ?? "https://dealproven.com").toString();
 const shareText = `${product.shortTitle} — ${product.price != null ? formatMoney(product.price) : "price checked"} on AliExpress.`;
 const shareEncodedUrl = encodeURIComponent(shareUrl);
@@ -606,11 +634,15 @@ const breadcrumbSchema = {
 
       <section class="buy-checklist" aria-labelledby="buy-checklist-heading">
         <h2 id="buy-checklist-heading">Before you buy</h2>
+        {priceContext && <p class="buy-checklist-context">{priceContext}</p>}
         <ul>
           <li><strong>Confirm the variant.</strong> Price can change by color, size, plug, bundle or storage option.</li>
           <li><strong>Check the final total.</strong> Shipping, coupons, VAT/taxes and local fees are shown at AliExpress checkout.</li>
           <li><strong>Check listing signals.</strong> This listing shows {evaluationPct == null ? "an AliExpress marketplace evaluation" : `${evaluationPct}% positive evaluation`} and {orderCount.toLocaleString("en-US")} recent orders; review recent buyer photos and seller details on AliExpress.</li>
           <li><strong>Know the tradeoff.</strong> AliExpress can be good value, but delivery is often slower and returns depend on the seller/policy.</li>
+          {categoryChecks.map((check) => (
+            <li><strong>Category check:</strong> {check}</li>
+          ))}
         </ul>
       </section>
 

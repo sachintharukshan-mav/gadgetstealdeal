@@ -92,6 +92,7 @@ GSC Page indexing still shows the pre-curation export ("Last update 12/21/26"; s
 - Googlebot crawl logs 23–30 Dec show continued crawling (1,416 requests on 29 Dec, mostly 200); no access block, no manual actions or security issues; Product snippets 16 valid / 0 invalid; Breadcrumbs 34 valid.
 - Diagnosis: pages are indexed and crawlable, but Google shows them mostly on page 2+ (avg position 14.5; US 17.95), with near-zero new impressions since 22 Dec. The main constraints are **authority (0 external links)** and ranking visibility on a very new domain — not on-page affiliate placement.
 - Next levers: earn real links and referrals from the `/data/` study (CSV + SVG, 5–10 personalized pitches/week), publish/upgrade high-intent guides and accurate product pages, refresh `/data/` monthly, and use Pinterest/community/newsletter distribution. Judge the 28 Dec title/meta changes only after impressions return (14-day window). Do not buy links, mass-generate AI guides or invent ratings.
+- Deployed 30 Dec content build (`a538fce`, see git log): 3 new high-intent guides (`best-small-soundbars`, `best-4k-8mp-poe-ip-cameras`, `best-wireless-carplay-adapters`), FAQ additions on air fryers, Alexa bulbs, dash cams and e-readers, and data-driven price context plus category checks on product pages; sitemap 368 URLs, 4,421 pages built.
 
 ## Weekly checks
 

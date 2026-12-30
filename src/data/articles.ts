@@ -74,6 +74,21 @@ const featuredPicks: Record<string, string[]> = {
     "3256805466915595",
     "3256810270105041",
   ],
+  "best-small-soundbars": [
+    "3256808917990654",
+    "3256812039047359",
+    "3256811872389256",
+  ],
+  "best-4k-8mp-poe-ip-cameras": [
+    "3256802624432191",
+    "3256808696695926",
+    "3256812541681458",
+  ],
+  "best-wireless-carplay-adapters": [
+    "3256812188143840",
+    "3256811371161275",
+    "3256813224496623",
+  ],
 };
 
 const categoryByTag: Record<string, string> = {

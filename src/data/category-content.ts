@@ -248,7 +248,7 @@ export const categoryContent: Record<string, CategoryContent> = {
         a: "They are audio products that share the same marketplace listings and price-tracking checks. Use the sort and search tools or the filtered cards to compare within the sub-type you want.",
       },
     ],
-    guideSlugs: ["best-soundbars-small-living-rooms", "smart-speakers-vs-displays"],
+    guideSlugs: ["best-soundbars-small-living-rooms", "best-small-soundbars", "smart-speakers-vs-displays"],
     relatedCategories: ["smart-speakers", "home-office", "projectors"],
   },
 
@@ -316,7 +316,7 @@ export const categoryContent: Record<string, CategoryContent> = {
         a: "A Bluetooth speaker can play TV audio if your TV supports Bluetooth output, but it will not decode surround formats like a soundbar. Check the TV's Bluetooth settings and latency before relying on it for films.",
       },
     ],
-    guideSlugs: ["smart-speakers-vs-displays", "best-soundbars-small-living-rooms"],
+    guideSlugs: ["smart-speakers-vs-displays", "best-soundbars-small-living-rooms", "best-small-soundbars"],
     relatedCategories: ["tv-audio", "outdoor-patio", "smart-home"],
   },
 
@@ -355,7 +355,7 @@ export const categoryContent: Record<string, CategoryContent> = {
         a: "Look beyond the resolution number for the sensor, lens, night-vision LEDs, frame rate and recent buyer photos or videos on AliExpress. A 4K label on a low-cost camera matters less than clear daytime and low-light footage. Our card metrics show order history and seller evaluation, not independent lab tests.",
       },
     ],
-    guideSlugs: ["budget-security-cameras-renters", "best-pet-cameras"],
+    guideSlugs: ["budget-security-cameras-renters", "best-4k-8mp-poe-ip-cameras", "best-pet-cameras"],
     relatedCategories: ["smart-home", "pet-tech", "baby-kids"],
   },
 
@@ -525,7 +525,7 @@ export const categoryContent: Record<string, CategoryContent> = {
         a: "Decide whether you want a front-only or front-and-rear camera, check night-vision claims and the sensor used, and confirm how it is powered for parking mode. See our Best Dash Cams Under $100 guide for a starting shortlist.",
       },
     ],
-    guideSlugs: ["best-dash-cams-under-100"],
+    guideSlugs: ["best-dash-cams-under-100", "best-wireless-carplay-adapters"],
     relatedCategories: ["phone-accessories", "outdoor-patio", "toys-hobby"],
   },
 

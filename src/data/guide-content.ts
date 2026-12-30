@@ -108,7 +108,7 @@ export const guideContent: Record<string, GuideContent> = {
         paragraphs: [
           "Some drivers are really shopping for a screen upgrade: wireless CarPlay or Android Auto, GPS navigation and dash-cam recording in one windshield unit. Those models sit above this guide's under-$100 budget, so they are not part of the three picks above.",
           "The [OBDPEAK K9 Max 12.3-inch dash cam with wireless CarPlay and Android Auto](/products/obdpeak-k9-max-123-inch-4k-dash-cam-wireless-carplay-android-auto-gps-navigation-221589/) is the listing we would look at first in that group. Its title describes a 12.3-inch touchscreen with wireless CarPlay, Android Auto, GPS navigation and 4K recording. At our 19 December 2026 check it was $141.59 from a seller rated 98% positive, with 389 orders. That was $19.50 above its own $122.09 tracked low, so it was not a verified drop at that check.",
-          "We have not tested its recording quality or touchscreen, and the specification claims above come from the listing. If a reliable recorder is all you need, the three picks in this guide stay under $100. If you want the CarPlay screen as well, check the K9 Max listing and its tracked price before ordering.",
+          "We have not tested its recording quality or touchscreen, and the specification claims above come from the listing. If a reliable recorder is all you need, the three picks in this guide stay under $100. If you want the CarPlay screen as well, check the K9 Max listing and its tracked price before ordering. If your car already has wired CarPlay and you only want to go wireless, our [wireless CarPlay adapter guide](/articles/best-wireless-carplay-adapters/) compares three simpler options.",
         ],
       },
     ],
@@ -161,6 +161,14 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "What memory card should I use?",
         a: "Use a high-endurance microSD card designed for continuous recording. A cheap card can fail after repeated loop recording. Format the card in the camera before first use and check it every few months.",
+      },
+      {
+        q: "What is the best dash cam under $100?",
+        a: "The 70mai A210 is our best overall pick under $100 for 1080p HDR recording from a seller with a substantial order history. If you want interior coverage, consider the three-camera option; for 2K detail, see the step-up pick in the comparison table.",
+      },
+      {
+        q: "Can I add wireless CarPlay without replacing my car screen?",
+        a: "If your car already has factory wired CarPlay, a plug-and-play wireless CarPlay adapter can add wireless pairing. See our wireless CarPlay adapter guide for three tracked options and compatibility checks.",
       },
     ],
   },
@@ -477,6 +485,14 @@ export const guideContent: Record<string, GuideContent> = {
         q: "Why does my air fryer smell like plastic?",
         a: "A slight smell on the first use is common as manufacturing residue burns off. A strong, persistent chemical smell is not normal. Stop using it, ventilate the room and contact the seller.",
       },
+      {
+        q: "Where can I buy a compact air fryer for small kitchens with discounts?",
+        a: "We track the current AliExpress price and our own recorded price history for each compact air fryer above. Open each product page to see the last checked price, shipping and any seller coupon before you buy.",
+      },
+      {
+        q: "Is there an air fryer for cooking in small spaces?",
+        a: "The ROUNY 5L is our compact pick for a small kitchen or tight counter. Measure the counter footprint and leave clearance around the air vent rather than choosing on basket size alone.",
+      },
     ],
   },
 
@@ -720,6 +736,10 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "What is the difference between E26 and E27?",
         a: "Both are screw fittings with a similar diameter. E26 is the US standard and E27 is the European standard. They are often interchangeable, but check the voltage and the bulb length before ordering.",
+      },
+      {
+        q: "Do Alexa light bulbs need a hub?",
+        a: "Wi-Fi bulbs such as the Yeelight W3 connect directly to your Wi-Fi and work with Alexa without a separate hub. Matter and Zigbee bulbs may need a compatible hub or controller, so check the listing before you buy.",
       },
     ],
   },
@@ -1457,6 +1477,10 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "Are pocket e-readers good for PDFs and comics?",
         a: "They can display them, but a small 3.7-inch or 4.3-inch screen is better suited to text novels than to large PDF pages or comics. If PDFs and comics are your main reading, a larger screen or a tablet is usually a better fit.",
+      },
+      {
+        q: "Are there e-readers under $150?",
+        a: "Yes. The XTEINK X4 Classic and X3 are pocket e-readers in our under-$150 shortlist. Compare screen size, storage and tracked price on each product page before buying.",
       },
     ],
   },
@@ -2391,6 +2415,251 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "How often should I replace brushes and filters?",
         a: "It depends on use and pets. Replace them when bristles are bent, the brush is frayed or the filter is torn or permanently clogged.",
+      },
+    ],
+  },
+  "best-small-soundbars": {
+    quickQuestion: "What is the best small soundbar?",
+    quickAnswer:
+      "The Portable Soundbar USB Wired Stereo Soundbar is the best small soundbar for a desk or compact TV under $25: its listing specifies a 3.5mm input, USB power and a long recent order history. The clip-on mini soundbar is the cheaper alternative. If you want a real TV soundbar with HDMI and a wireless subwoofer, choose the ULTIMEA Poseidon R3T 240W 2.1 model.",
+    keyTakeaways: [
+      "USB mini sound bars need USB power and a 3.5mm audio output; they are not HDMI ARC TV soundbars.",
+      "A clip-on mini bar saves desk space but is still a small-room speaker, not a surround system.",
+      "A compact 2.1 soundbar with a wireless subwoofer gives more bass but needs floor space for the sub.",
+      "Plug type, input cables and seller evaluation matter more than the word surround in a listing title.",
+    ],
+    intro: [
+      "Small soundbar is used for two very different products: a 30cm USB bar for a computer or small TV, and a compact TV soundbar with a separate wireless subwoofer. Buying the wrong type is the most common mistake.",
+      "We compared three tracked listings under $100 with recent order history and seller evaluations, separating USB mini bars from a small-room 2.1 system.",
+    ],
+    comparison: [
+      { pick: 0, bestFor: "Best compact USB mini sound bar", note: "USB power, 3.5mm input, 243 recent orders" },
+      { pick: 1, bestFor: "Best budget clip-on bar", note: "Clip mount, USB wired, 77 recent orders, 95.8% seller evaluation" },
+      { pick: 2, bestFor: "Best small TV soundbar with subwoofer", note: "240W 2.1ch, HDMI, wireless subwoofer, app control" },
+    ],
+    sections: [
+      {
+        title: "USB mini bars vs TV soundbars",
+        paragraphs: [
+          "The first two picks are USB-powered stereo bars with a 3.5mm input. They suit a desktop, laptop, or a small screen with a headphone/aux output. They do not decode HDMI ARC and will not give you TV dialogue controls or Dolby formats.",
+          "The ULTIMEA Poseidon R3T is a different class: a 240W 2.1-channel TV soundbar listing HDMI and a wireless subwoofer. It is still compact by soundbar standards, but the subwoofer needs somewhere to sit.",
+        ],
+      },
+      {
+        title: "Inputs, power and placement",
+        paragraphs: [
+          "Check what your source actually outputs before ordering a mini bar. A 3.5mm cable and a USB port for power are common; some TVs no longer include a 3.5mm audio out, in which case an HDMI soundbar is the simpler route.",
+          "For a desk bar, measure the width against your monitor stand and check whether the clip fits. For a TV soundbar, leave clearance around the subwoofer and check the wall-mount or shelf dimensions in the listing.",
+        ],
+      },
+      {
+        title: "What to skip",
+        paragraphs: [
+          "Be cautious of tiny listings that promise cinema surround or huge wattage from USB power without stating any input or test conditions. Read the listing for the exact connectors, power requirement and return policy rather than relying on the headline.",
+        ],
+      },
+    ],
+    pros: [
+      "The USB 3.5mm bar is cheap, simple and has the strongest recent order history of the mini options.",
+      "The clip-on bar is the smallest and cheapest way to add stereo sound to a desk.",
+      "The ULTIMEA 2.1 listing adds HDMI and a wireless subwoofer for a small living room.",
+      "All three have recent order counts and seller evaluation scores on their product pages.",
+    ],
+    cons: [
+      "Mini USB soundbars do not work with HDMI ARC.",
+      "A wireless subwoofer takes floor space and needs a wall outlet.",
+      "Small bars will not fill a large room like a full-size soundbar.",
+      "Confirm the selected variant and plug type; prices and stock can change.",
+    ],
+    whoFor: [
+      { pick: 0, text: "A desk, laptop or TV with a 3.5mm audio output." },
+      { pick: 1, text: "A tight desk setup where a clip mount helps." },
+      { pick: 2, text: "A small living room TV with HDMI and room for a subwoofer." },
+    ],
+    howWeChose: [
+      "We grouped curated TV and audio listings under $100 into USB mini bars and compact TV soundbars, then compared their listed inputs, power, subwoofer inclusion, recent orders and seller evaluation.",
+      "We did not measure sound quality in a lab. Features come from the listings; confirm the exact variant, cables and checkout price before ordering.",
+    ],
+    faq: [
+      {
+        q: "Do mini USB soundbars work with a TV?",
+        a: "Only if the TV has a 3.5mm headphone/audio output or an adapter that converts its audio output to 3.5mm. Most modern TVs are better served by an HDMI soundbar such as the ULTIMEA 2.1 pick.",
+      },
+      {
+        q: "What is the best soundbar for a small room?",
+        a: "For a desk or aux-only screen, the USB 3.5mm bar is our budget pick. For a small TV room with HDMI and space for a subwoofer, the ULTIMEA Poseidon R3T 240W 2.1 model is the more capable option.",
+      },
+      {
+        q: "Does the ULTIMEA Poseidon R3T include a wireless subwoofer?",
+        a: "Yes, its listing describes a 240W 2.1-channel soundbar with a wireless subwoofer, HDMI and app control. Check the selected variant on AliExpress before ordering.",
+      },
+      {
+        q: "Are these prices final?",
+        a: "No. Prices, coupons and shipping change on AliExpress. Each product page shows the last checked price and our tracked history.",
+      },
+    ],
+  },
+  "best-4k-8mp-poe-ip-cameras": {
+    quickQuestion: "What is the best 4K 8MP PoE IP camera?",
+    quickAnswer:
+      "The New 4K 8MP IP Camera Audio Outdoor POE H.265 Onvif Metal Bullet is our first pick for most PoE setups: its listing specifies 8MP/4MP options, H.265, ONVIF, audio, metal housing and color night vision, with 1,360 recent orders. The ASECAM 8MP POE camera is the other 8MP option; the cheaper CCTV PoE listing is the one to check explicitly for two-way audio.",
+    keyTakeaways: [
+      "PoE sends power and data over one Ethernet cable, but needs a PoE switch, NVR or injector.",
+      "Confirm which resolution variant you are ordering: 4MP, 5MP and 8MP listings can share one product page.",
+      "ONVIF and H.265 matter if the camera will connect to an existing NVR.",
+      "Only the third pick explicitly lists two-way audio in its title; verify audio claims on the listing.",
+    ],
+    intro: [
+      "A PoE IP camera is a wired security camera that runs on Power over Ethernet. Compared with Wi-Fi cameras, it avoids battery charging and wireless dropouts, but you need to run an Ethernet cable to the mounting point.",
+      "We compared three tracked PoE camera listings that mention 4K/8MP options, H.265 or ONVIF, and recent order history. These are listings, not lab-tested surveillance recommendations.",
+    ],
+    comparison: [
+      { pick: 0, bestFor: "Best 4K 8MP metal bullet", note: "H.265, ONVIF, audio, color night vision; 1,360 recent orders" },
+      { pick: 1, bestFor: "Best 8MP 15fps human detection", note: "ASECAM, dual light, ONVIF, audio; 358 recent orders" },
+      { pick: 2, bestFor: "Best budget two-way audio option", note: "4K/5MP/4MP option, waterproof, NVR surveillance; 206 recent orders" },
+    ],
+    sections: [
+      {
+        title: "PoE means one cable, but not no equipment",
+        paragraphs: [
+          "PoE carries both power and video over a single Ethernet cable. You still need a PoE switch, a PoE NVR, or a PoE injector at the other end. If you already own a PoE NVR, check that the camera supports ONVIF and the video codecs your recorder expects.",
+          "Plan the cable route before ordering. A cheap camera is not cheap if running cable through a wall is difficult.",
+        ],
+      },
+      {
+        title: "Resolution variants: 4MP, 5MP, 8MP",
+        paragraphs: [
+          "Several listings here offer 4MP, 5MP or 8MP variants on the same product page. The price shown may correspond to one option only, so confirm that the 8MP variant is selected at checkout if that is what you want.",
+          "The first two listings explicitly mention H.265 and ONVIF, which are useful for NVR compatibility. The ASECAM listing also specifies 15fps at 8MP and human detection.",
+        ],
+      },
+      {
+        title: "Audio, night vision and placement",
+        paragraphs: [
+          "Only the third listing explicitly says two-way audio; the other two mention audio without specifying whether it is two-way. If talking through the camera matters, confirm the exact feature with the seller before buying.",
+          "For outdoor use, check the weatherproof rating and where the cable enters the housing. Color night vision depends on ambient light and the camera's built-in illumination; it is not the same as daylight image quality.",
+        ],
+      },
+    ],
+    pros: [
+      "The first pick has 1,360 recent orders and a 93.8% seller evaluation at the last check.",
+      "The ASECAM listing adds 8MP at 15fps, human detection and dual-light night vision.",
+      "The budget pick explicitly lists two-way audio and 4MP/5MP/4MP options.",
+      "PoE gives a wired power and data connection rather than relying on Wi-Fi.",
+    ],
+    cons: [
+      "You need a PoE switch, NVR or injector and an Ethernet cable run.",
+      "4MP, 5MP and 8MP variants can be mixed on one listing; verify your selection.",
+      "Audio wording is inconsistent across listings; two-way audio is not confirmed on all three.",
+      "Prices and stock can change; confirm the current listing before ordering.",
+    ],
+    whoFor: [
+      { pick: 0, text: "A wired outdoor bullet setup with ONVIF/H.265 compatibility." },
+      { pick: 1, text: "Buyers who want 8MP 15fps and human-detection claims." },
+      { pick: 2, text: "A lower-cost PoE camera where two-way audio is a priority." },
+    ],
+    howWeChose: [
+      "We filtered curated security-camera listings with PoE, 4K or 8MP options, H.265/ONVIF wording and recent order history. We treated the seller's resolution and feature claims as listing specifications, not lab results.",
+      "We did not test video quality, night vision or motion detection. Confirm the selected variant, codec support and return policy on the AliExpress listing.",
+    ],
+    faq: [
+      {
+        q: "Do PoE IP cameras need a PoE switch or NVR?",
+        a: "Yes. PoE cameras receive power over Ethernet, so you need a PoE switch, PoE NVR or a PoE injector plus a network connection. A normal Wi-Fi router port will not power them.",
+      },
+      {
+        q: "Will these cameras work with my existing NVR?",
+        a: "Check that your NVR supports ONVIF and the camera's codec, such as H.265. The first two listings mention both ONVIF and H.265; confirm the exact variant with the seller before buying.",
+      },
+      {
+        q: "Are these cameras really 8MP?",
+        a: "Several listings offer 4MP, 5MP and 8MP options on one product page. Select the 8MP variant explicitly at checkout and confirm the specification rather than assuming the displayed price always refers to 8MP.",
+      },
+      {
+        q: "Do they have two-way audio?",
+        a: "The budget CCTV listing explicitly states two-way audio. The first two listings mention audio without specifying two-way, so check with the seller if talking through the camera is important.",
+      },
+    ],
+  },
+  "best-wireless-carplay-adapters": {
+    quickQuestion: "What is the best wireless CarPlay adapter?",
+    quickAnswer:
+      "The Vyvylabs Wireless Carplay Adapter is our first pick for most iPhone drivers: its listing describes plug-and-play USB/USB-C use and shows 38,330 recent orders with a 98% seller evaluation. Choose the OTTOCAST Mini Pico 2in1 if you need wireless CarPlay and Android Auto; the VCARLINKPLAY AI Box is the low-cost Android 15 option for apps on the car screen.",
+    keyTakeaways: [
+      "Most plug-and-play adapters require the car to already have factory wired CarPlay.",
+      "Check USB-A versus USB-C at the car port before ordering.",
+      "A 2-in-1 adapter covers both iPhone CarPlay and Android Auto; a simple dongle is cheaper if you only use iPhone.",
+      "An Android AI box adds apps, but setup is more complex and streaming while driving is neither safe nor legal in many places.",
+    ],
+    intro: [
+      "A wireless CarPlay adapter turns a factory wired CarPlay port into a wireless connection so you can leave your phone in your pocket. They are different from CarPlay AI boxes, which run Android apps on the car screen.",
+      "We compared three tracked adapters with recent order history and seller evaluations, separating simple plug-and-play dongles from an Android AI box.",
+    ],
+    comparison: [
+      { pick: 0, bestFor: "Best simple plug-and-play dongle", note: "USB/USB-C, wired CarPlay to wireless; 38,330 recent orders" },
+      { pick: 1, bestFor: "Best for iPhone and Android Auto", note: "2-in-1 wireless CarPlay/Android Auto, WiFi 6, plug and play" },
+      { pick: 2, bestFor: "Best budget Android AI box", note: "Android 15, 2GB+16GB, streaming apps; 98% seller evaluation" },
+    ],
+    sections: [
+      {
+        title: "First check: does your car already have wired CarPlay?",
+        paragraphs: [
+          "Plug-and-play CarPlay adapters usually pair with a car that already supports wired CarPlay through USB. They do not add CarPlay to a head unit that never had it. Check your vehicle manual for CarPlay support and note whether the port is USB-A or USB-C.",
+          "The Vyvylabs listing explicitly mentions USB and USB-C interfaces. If your car uses a different port or an aftermarket screen, ask the seller before ordering.",
+        ],
+      },
+      {
+        title: "Dongle vs Android AI box",
+        paragraphs: [
+          "A simple dongle such as Vyvylabs or OTTOCAST Mini Pico exists to mirror CarPlay or Android Auto wirelessly. An Android AI box such as the VCARLINKPLAY listing runs Android 15 on the car display and can install apps, which is a different product with more setup and more things that can go wrong.",
+          "If you only want wireless CarPlay for navigation, messages and music, start with a dongle. If you specifically want Android apps on the screen, an AI box is the specialist choice.",
+        ],
+      },
+      {
+        title: "Pairing, latency and power",
+        paragraphs: [
+          "Wireless CarPlay adds a brief connection step when you start the car and depends on Bluetooth and Wi-Fi. Real-world reliability varies by phone, car head unit and cable port; read recent item reviews for your vehicle model where possible.",
+          "Check whether the adapter draws power from the car USB port, what is in the box, and the seller's return policy if pairing fails in your car.",
+        ],
+      },
+    ],
+    pros: [
+      "The Vyvylabs dongle has 38,330 recent orders and a 98% seller evaluation at the last check.",
+      "The OTTOCAST Mini Pico 2in1 covers both wireless CarPlay and wireless Android Auto.",
+      "The VCARLINKPLAY AI box adds Android 15 and 2GB+16GB for app use at a low listed price.",
+      "All three have product pages with tracked prices and seller signals.",
+    ],
+    cons: [
+      "Most adapters still need factory wired CarPlay in the car.",
+      "Wireless pairing can be less reliable than a cable in some vehicles.",
+      "AI boxes add complexity and are not necessary for plain CarPlay.",
+      "Streaming video or interacting with apps while driving is unsafe and may be illegal; the OTTOCAST price varies by variant.",
+    ],
+    whoFor: [
+      { pick: 0, text: "iPhone drivers who want a simple wireless CarPlay dongle." },
+      { pick: 1, text: "Households with both iPhone and Android Auto users." },
+      { pick: 2, text: "Drivers who specifically want Android apps on a compatible car screen, used only when parked." },
+    ],
+    howWeChose: [
+      "We compared curated wireless CarPlay listings by product type, listed interfaces, recent order counts and seller evaluation. We did not test pairing or latency in specific vehicles.",
+      "Compatibility claims such as 98% of cars come from seller listings. Check your vehicle's wired CarPlay support and the seller's return policy before ordering.",
+    ],
+    faq: [
+      {
+        q: "Will a wireless CarPlay adapter work in my car?",
+        a: "Most plug-and-play adapters require your car to already have factory wired CarPlay over USB. Check your vehicle manual for CarPlay support and whether the port is USB-A or USB-C before buying.",
+      },
+      {
+        q: "Can one adapter do both CarPlay and Android Auto?",
+        a: "Yes, the OTTOCAST Mini Pico 2in1 listing supports wireless CarPlay and wireless Android Auto, which suits households using both iPhone and Android phones.",
+      },
+      {
+        q: "What is the difference between a CarPlay dongle and an AI box?",
+        a: "A dongle mirrors your phone's CarPlay or Android Auto wirelessly. An AI box such as the VCARLINKPLAY listing runs Android apps on the car screen itself, with more setup and more complexity.",
+      },
+      {
+        q: "Can I watch video on a CarPlay AI box?",
+        a: "The VCARLINKPLAY listing mentions apps such as Netflix and YouTube, but screens and controls should only be used for video when parked somewhere safe and legal. Never watch video while driving.",
       },
     ],
   },
