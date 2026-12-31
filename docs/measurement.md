@@ -118,7 +118,7 @@ Compared with the 24 Dec baseline (758 impressions, 4 clicks, 836/4,296 submitte
 
 - Pulled live Google Autocomplete suggestions for the weak and zero-click guide clusters; added **22 FAQs** to the air-fryer (10 total), smart-bulb (11), soundbar (7), small-soundbar (8), PoE camera (7), dash-cam (9), projector (7) and e-reader (9) guides using the actual query variants (e.g. tiny kitchen / smallest air fryer, Alexa bulbs without a hub / not responding, small soundbar for bedroom TV / PC / 32-inch TV, front-and-rear dash cam, PoE without NVR, non-Kindle e-readers, bedroom projector).
 - Removed stale hard-coded prices from the projector, e-reader and coffee-maker copy and replaced them with pointers to the live tracked price/history on each product page; removed the fixed price range from the PoE guide meta description. Updated the modified guides' `date` to 2027-01-01 so `lastmod` and visible “Updated” dates are accurate.
-- Sitemap remains **368 URLs**; 4,421 pages built; 65/65 tests pass.
+- Live sitemap after the deploy: **365 URLs** (deploy export: 4,237 active products, 287 curated indexable); 4,421 pages built; 65/65 tests pass; IndexNow submitted 365 URLs (HTTP 200). Deployed commit `672ae16` → deployment `40adfaba`.
 
 ## Weekly checks
 

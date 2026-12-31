@@ -9,8 +9,8 @@ The Cloudflare project, D1 database and GitHub repository retain the original `g
 - Live site: **https://dealproven.com** (production alias of `gadgetstealdeal` Cloudflare Pages project)
 - Domain first registered 17 December 2026; the site is a new domain with no earned backlinks yet
 - **4,136 active products** tracked in D1 (81k+ recorded price checks; 1,674 listings retired)
-- **Curated indexable catalogue: 299 allowlisted IDs, 290 live** — other active product pages render with `noindex, follow` and are excluded from sitemap and public listings
-- **368 sitemap URLs**: 290 product pages, 24 category hubs, 28 guides, index and support pages
+- **Curated indexable catalogue: 299 allowlisted IDs, 287 live** — other active product pages render with `noindex, follow` and are excluded from sitemap and public listings
+- **365 sitemap URLs**: 287 product pages, 24 category hubs, 28 guides, index and support pages
 - **146 verified price drops** in the 30-day window (at the 24 December build)
 - **28 buying guides**, including two longform data articles and 26 structured guides with quick answers, comparisons, pros/cons and FAQ schema
 - Image delivery uses AliExpress CDN size variants (`220/300/640/960`) with `srcset`, lazy loading below the fold, and eager/fetch-priority for the LCP image on home, category and product pages; R2 mirroring is not enabled
