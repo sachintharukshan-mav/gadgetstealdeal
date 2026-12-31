@@ -114,6 +114,12 @@ Compared with the 24 Dec baseline (758 impressions, 4 clicks, 836/4,296 submitte
 - **`npm run clicks:report`:** 2 accepted clicks in the last 7 days — both the 24 Dec synthetic verification clicks on `/products/demo/` (`product-inline`, LK); D1 fallback 0; real clicks **0**.
 - **Assessment:** legacy-index cleanup is working (discovered 2,983 → 101, noindex 48 → 479, sitemap 367 Success), but impressions have not recovered since 22 Dec and there are still 0 external links. Ranking visibility/authority, not technical indexing, is the remaining click bottleneck. Day-14 re-export remains scheduled for 7 Jan 2027.
 
+## 1 January 2027 content expansion (autocomplete-led)
+
+- Pulled live Google Autocomplete suggestions for the weak and zero-click guide clusters; added **22 FAQs** to the air-fryer (10 total), smart-bulb (11), soundbar (7), small-soundbar (8), PoE camera (7), dash-cam (9), projector (7) and e-reader (9) guides using the actual query variants (e.g. tiny kitchen / smallest air fryer, Alexa bulbs without a hub / not responding, small soundbar for bedroom TV / PC / 32-inch TV, front-and-rear dash cam, PoE without NVR, non-Kindle e-readers, bedroom projector).
+- Removed stale hard-coded prices from the projector, e-reader and coffee-maker copy and replaced them with pointers to the live tracked price/history on each product page; removed the fixed price range from the PoE guide meta description. Updated the modified guides' `date` to 2027-01-01 so `lastmod` and visible “Updated” dates are accurate.
+- Sitemap remains **368 URLs**; 4,421 pages built; 65/65 tests pass.
+
 ## Weekly checks
 
 1. `npm run clicks:report` (or `node scripts/click-report.mjs --days=7`) — accepted clicks, placements, countries, recent referrers, D1 fallback count.

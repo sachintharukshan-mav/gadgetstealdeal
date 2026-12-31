@@ -170,6 +170,14 @@ export const guideContent: Record<string, GuideContent> = {
         q: "Can I add wireless CarPlay without replacing my car screen?",
         a: "If your car already has factory wired CarPlay, a plug-and-play wireless CarPlay adapter can add wireless pairing. See our wireless CarPlay adapter guide for three tracked options and compatibility checks.",
       },
+      {
+        q: "What is the best front and rear dash cam under $100?",
+        a: "For front and rear coverage, confirm the kit includes a rear camera and a cable long enough for your car. Our three-lens pick is aimed at cabin coverage, while the 70mai A210 and M310 Plus are single-camera listings unless you select a rear-camera bundle. Check the selected variant before ordering.",
+      },
+      {
+        q: "Is a 2K dash cam worth it over 1080p?",
+        a: "2K helps read plates and signs when light is good, but night footage depends more on the sensor and lens. For daytime use, a good 1080p camera can be enough; choose the 2K step-up if you drive at night or want extra detail.",
+      },
     ],
   },
 
@@ -493,6 +501,18 @@ export const guideContent: Record<string, GuideContent> = {
         q: "Is there an air fryer for cooking in small spaces?",
         a: "The ROUNY 5L is our compact pick for a small kitchen or tight counter. Measure the counter footprint and leave clearance around the air vent rather than choosing on basket size alone.",
       },
+      {
+        q: "What is the most compact air fryer for a tiny kitchen?",
+        a: "Among the three picks here, the ROUNY 5L has the smallest basket. For a tiny kitchen, measure the counter footprint and leave clearance around the air vent; a smaller 2–4L basket may fit but cooks less food at once.",
+      },
+      {
+        q: "What sizes do air fryers come in?",
+        a: "Basket air fryers commonly come in 2–10L sizes, while oven-style models are measured in litres or quarts and can be much larger. Our picks include a 5L basket, an 8.5QT (about 8L) family basket and an 18L oven-style model. Check the usable basket or rack size, not just the outside dimensions.",
+      },
+      {
+        q: "Is a compact air fryer toaster oven good for a small kitchen?",
+        a: "An oven-style air fryer can bake and toast as well as air-fry, but it needs more counter depth and height than a basket model. The 18L oven-style pick here is only worthwhile if you have the space and will use the extra functions.",
+      },
     ],
   },
 
@@ -618,7 +638,7 @@ export const guideContent: Record<string, GuideContent> = {
       },
       {
         q: "Can I get a capsule machine under $100?",
-        a: "Yes. The HiBREW H4A was $96.39 at our last check and its listing says it fits Nespresso-style capsules and ground coffee. Prices change often, so confirm the current price and capsule format on the listing before buying.",
+        a: "Yes. The HiBREW H4A is the capsule-compatible pick in this shortlist, and its listing says it fits Nespresso-style capsules and ground coffee. Prices change often, so confirm the current price and capsule format on the listing before buying.",
       },
       {
         q: "Is a pod machine cheaper than a drip brewer?",
@@ -740,6 +760,26 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "Do Alexa light bulbs need a hub?",
         a: "Wi-Fi bulbs such as the Yeelight W3 connect directly to your Wi-Fi and work with Alexa without a separate hub. Matter and Zigbee bulbs may need a compatible hub or controller, so check the listing before you buy.",
+      },
+      {
+        q: "How do Alexa light bulbs work?",
+        a: "A Wi-Fi smart bulb joins your home Wi-Fi network and is paired with the Alexa app. Once connected, you can turn it on or off, dim it or change colour with voice commands, the Alexa app or routines. Zigbee and some Matter bulbs need a compatible hub or controller.",
+      },
+      {
+        q: "What smart bulbs work with Alexa without a hub?",
+        a: "Wi-Fi bulbs that explicitly list Alexa support work without a separate hub, such as the Yeelight W3 in this guide. Zigbee bulbs need a Zigbee hub, and some Matter bulbs need a Matter controller or Thread border router; check the listing for the exact requirement.",
+      },
+      {
+        q: "Why are my Alexa light bulbs not responding?",
+        a: "Check that the bulb still has power and is connected to a 2.4GHz Wi-Fi signal your router reaches. Power-cycle the bulb, re-open the Alexa app and check for firmware updates; if it still fails, reset and re-pair it. A bulb that drops off often is usually at the edge of Wi-Fi range.",
+      },
+      {
+        q: "How many smart bulbs can Alexa control?",
+        a: "There is no single universal limit in Alexa; practical limits depend on your Wi-Fi coverage, router and Echo devices. Each Wi-Fi bulb adds a client to your network, so add bulbs gradually and check signal strength in the rooms where you use them.",
+      },
+      {
+        q: "Are dimmable smart bulbs compatible with Alexa?",
+        a: "If the listing says the bulb is dimmable for Alexa or the app, yes: you can ask Alexa to set a brightness percentage or use routines. A standard wall dimmer may not work well with a smart bulb, so check the listing and leave the wall switch on if needed.",
       },
     ],
   },
@@ -949,6 +989,14 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "Can I use a soundbar without a TV?",
         a: "Yes, for music and podcasts over Bluetooth or AUX. A soundbar is a speaker, but its shape is designed for a TV. A dedicated speaker may sound better for music at the same price.",
+      },
+      {
+        q: "What is the best soundbar for a small apartment?",
+        a: "For a small apartment, dialogue clarity at low volume matters more than maximum power. A compact bar without a separate subwoofer is the neighbour-friendly choice; if you want more bass, choose a 2.1 model with a wireless subwoofer you can turn down at night.",
+      },
+      {
+        q: "Is a soundbar with a subwoofer worth it in a small room?",
+        a: "A subwoofer adds weight to music and action scenes, but it can boom in a small room and may disturb neighbours. A bar with adjustable sub level helps; if you mostly watch dialogue at night, the sub is optional.",
       },
     ],
   },
@@ -1258,7 +1306,7 @@ export const guideContent: Record<string, GuideContent> = {
   "best-mini-projectors-under-150": {
     quickQuestion: "What is the best portable projector under $150?",
     quickAnswer:
-      "The Magcubic L018 is the best portable projector under $150 for most people: it lists native 1080p resolution, 650 ANSI lumens, Android 14 and auto keystone, and has the longest recent order history of the three. The XGODY Gimbal 3 Pro is the low-price compact alternative at $41.24; the Magcubic HY350Max is the brighter 900 ANSI step-up with autofocus and was at its lowest tracked price at our last check.",
+      "The Magcubic L018 is the best portable projector under $150 for most people: it lists native 1080p resolution, 650 ANSI lumens, Android 14 and auto keystone, and has the longest recent order history of the three. The XGODY Gimbal 3 Pro is the low-price compact alternative; the Magcubic HY350Max is the brighter 900 ANSI step-up with autofocus. Check each product page for current pricing and tracked history.",
     keyTakeaways: [
       "Native resolution matters more than the '8K supported' label.",
       "ANSI lumens are the number to compare; marketing lumens are not.",
@@ -1362,7 +1410,11 @@ export const guideContent: Record<string, GuideContent> = {
       },
       {
         q: "Which projector is best under $150?",
-        a: "For most people, the Magcubic L018 is the best balance: it lists native 1080p resolution, 650 ANSI lumens and Android 14, and it has the longest recent order history of our three picks. If you want the lowest price, the XGODY Gimbal 3 Pro is $41.24; if you need more brightness, the 900 ANSI Magcubic HY350Max is $88.14 at our last check.",
+        a: "For most people, the Magcubic L018 is the best balance: it lists native 1080p resolution, 650 ANSI lumens and Android 14, and it has the longest recent order history of our three picks. Choose the XGODY Gimbal 3 Pro if you want the lowest price, or the 900 ANSI Magcubic HY350Max if you need more brightness. Check each product page for the current price and tracked history.",
+      },
+      {
+        q: "What is the best mini projector for a bedroom under $150?",
+        a: "For a dark bedroom, the Magcubic L018 is our main pick and the XGODY Gimbal 3 Pro is the cheapest option. Check the throw distance and projector placement: a bedside projector needs enough space to reach the screen size you want.",
       },
     ],
   },
@@ -1412,8 +1464,8 @@ export const guideContent: Record<string, GuideContent> = {
       {
         title: "Price history: what you pay today",
         paragraphs: [
-          "At our last check the X4 Classic was $116.59, the X3 was $77.09 and the X4 was $63.39. All three are under the $150 ceiling, but none was flagged as a verified drop or a tracked low. The lowest prices we have recorded for them in the tracked window were $76.39, $56.99 and $60.69 respectively, so the first two in particular were well above their tracked lows.",
-          "That does not make them bad devices; it does mean the current prices are not unusually good. Check each product page for the price history and tracked average, and if you are not in a hurry, wait for a drop that clears our 3% and $2 rule. The X4 at $63.39 is closest to its tracked low of the three.",
+          "All three XTEINK models are listed under the $150 ceiling, but being under the ceiling does not make the current price a good deal. Each product page shows the current checked price, the tracked average and the lowest price we have recorded; compare the current price with that history before ordering.",
+          "Prices on AliExpress move often. If you are not in a hurry, wait for a price that is at or near its tracked low or that clears our 3% and $2 verified-drop rule. Do not rely on the seller's list-price banner alone.",
         ],
       },
       {
@@ -1471,8 +1523,8 @@ export const guideContent: Record<string, GuideContent> = {
         a: "Yes for most people. Text ebooks are small files, and the X3 listing includes a 16GB microSD card. Comics, PDFs and audiobooks take much more space, so check whether you need more storage if those are part of your reading.",
       },
       {
-        q: "Why is the X4 Classic price higher than its tracked low?",
-        a: "Prices on AliExpress move. At our last check the X4 Classic was $116.59 against a tracked low of $76.39, so it was not at a low or a verified drop. Check the product page history and wait if you are not in a hurry.",
+        q: "Is the X4 Classic a good deal right now?",
+        a: "Check its product page for the current checked price, tracked low and tracked average. If the current price is near the tracked low or below the tracked average, it is a better time to buy; otherwise wait for a drop that clears our 3% and $2 rule.",
       },
       {
         q: "Are pocket e-readers good for PDFs and comics?",
@@ -1481,6 +1533,14 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "Are there e-readers under $150?",
         a: "Yes. The XTEINK X4 Classic and X3 are pocket e-readers in our under-$150 shortlist. Compare screen size, storage and tracked price on each product page before buying.",
+      },
+      {
+        q: "Are there good e-readers under $150 that are not Kindle?",
+        a: "Yes. The XTEINK X4 Classic, X3 and X4 in this guide are pocket e-readers that are not Kindles. They have small 3.7- or 4.3-inch screens; check the listing for supported file formats and stores before buying.",
+      },
+      {
+        q: "What is the best pocket e-reader for 2026?",
+        a: "For most readers who want a pocket-size screen, the XTEINK X4 Classic is our pick: it has a 4.3-inch screen, a strong order history and a 98.4% seller evaluation at the last check. The X3 is the smaller 3.7-inch option.",
       },
     ],
   },
@@ -2421,7 +2481,7 @@ export const guideContent: Record<string, GuideContent> = {
   "best-small-soundbars": {
     quickQuestion: "What is the best small soundbar?",
     quickAnswer:
-      "The Portable Soundbar USB Wired Stereo Soundbar is the best small soundbar for a desk or compact TV under $25: its listing specifies a 3.5mm input, USB power and a long recent order history. The clip-on mini soundbar is the cheaper alternative. If you want a real TV soundbar with HDMI and a wireless subwoofer, choose the ULTIMEA Poseidon R3T 240W 2.1 model.",
+      "The Portable Soundbar USB Wired Stereo Soundbar is the best small soundbar for a desk or compact TV on a budget: its listing specifies a 3.5mm input, USB power and a long recent order history. The clip-on mini soundbar is the cheaper alternative. If you want a real TV soundbar with HDMI and a wireless subwoofer, choose the ULTIMEA Poseidon R3T 240W 2.1 model.",
     keyTakeaways: [
       "USB mini sound bars need USB power and a 3.5mm audio output; they are not HDMI ARC TV soundbars.",
       "A clip-on mini bar saves desk space but is still a small-room speaker, not a surround system.",
@@ -2496,6 +2556,22 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "Are these prices final?",
         a: "No. Prices, coupons and shipping change on AliExpress. Each product page shows the last checked price and our tracked history.",
+      },
+      {
+        q: "What is the best small soundbar for a bedroom TV?",
+        a: "For a bedroom TV, check whether the TV has a 3.5mm/headphone audio output or HDMI before choosing. The USB mini bar is the cheapest option if the TV has a 3.5mm output; for a TV with HDMI, the ULTIMEA 2.1 soundbar is the more capable pick and needs room for its subwoofer.",
+      },
+      {
+        q: "What is the best small soundbar for a PC?",
+        a: "For a PC, a USB-powered bar with a 3.5mm input is the simplest setup: it plugs into the PC's headphone jack and a USB port for power. The Portable Soundbar USB and the clip-on mini bar are both built for close-up listening; confirm the connector on the listing before buying.",
+      },
+      {
+        q: "What soundbar size suits a 32-inch TV?",
+        a: "Measure the width of your TV stand and look for a compact bar that sits in front of the screen without blocking the remote sensor. A 32-inch TV is roughly 73cm wide; the USB mini bars here are desk-sized, while the ULTIMEA 2.1 is a compact TV soundbar with a separate subwoofer.",
+      },
+      {
+        q: "Does a small soundbar with a subwoofer sound better?",
+        a: "A subwoofer adds bass, not automatically clearer dialogue. Dialogue clarity comes from the centre channel and the bar's tuning; in a small apartment, a compact bar without a sub is often easier to live with.",
       },
     ],
   },
@@ -2578,6 +2654,18 @@ export const guideContent: Record<string, GuideContent> = {
       {
         q: "Do they have two-way audio?",
         a: "The budget CCTV listing explicitly states two-way audio. The first two listings mention audio without specifying two-way, so check with the seller if talking through the camera is important.",
+      },
+      {
+        q: "Can I use a PoE IP camera without an NVR?",
+        a: "It depends on the camera. Some PoE cameras support a microSD card, app viewing or cloud recording without an NVR; others need a recorder. Check the listing for local storage or app support before buying, and remember you still need a PoE switch or injector to power the camera.",
+      },
+      {
+        q: "Do I need a PoE switch or is a PoE injector enough?",
+        a: "A single camera can be powered by one PoE injector. For several cameras, a PoE switch or a PoE NVR is usually simpler and tidier. Check the camera's PoE standard and power draw against the switch or injector you plan to use.",
+      },
+      {
+        q: "Can I use a PoE camera with a Wi-Fi router?",
+        a: "The PoE camera connects by Ethernet to a PoE switch or NVR. That switch or NVR can connect to your router by one Ethernet cable, so the cameras do not use Wi-Fi. A single camera can instead use a PoE injector connected to your router or switch.",
       },
     ],
   },

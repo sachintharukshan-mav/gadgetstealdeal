@@ -980,7 +980,7 @@ export const latestGuides: Guide[] = [
     title: "Best Dash Cams Under $100",
     seoTitle: "Best Dash Cams Under $100: 1080p, 2K and 3-Camera Picks",
     slug: "best-dash-cams-under-100",
-    date: "2026-12-23",
+    date: "2027-01-01",
     published: "2026-12-05",
     tag: "Car Tech",
     excerpt:
@@ -1004,7 +1004,7 @@ export const latestGuides: Guide[] = [
     title: "Best Air Fryers for Small Kitchens",
     seoTitle: "Best Air Fryer for Small Spaces: 3 Compact Picks",
     slug: "best-air-fryers-small-kitchens",
-    date: "2026-12-28",
+    date: "2027-01-01",
     tag: "Air Fryers",
     excerpt:
       "Cooking in a small space? We compare the ROUNY 5L, an 8.5QT family air fryer and an 18L oven-style model on footprint, capacity and price.",
@@ -1020,7 +1020,7 @@ export const popularGuides: Guide[] = [
     title: "Best Coffee Makers Under $100",
     seoTitle: "Best Coffee Maker Under $100: Espresso & Capsule Picks",
     slug: "coffee-makers-under-100",
-    date: "2026-12-28",
+    date: "2027-01-01",
     published: "2026-11-26",
     tag: "Coffee",
     excerpt:
@@ -1055,7 +1055,7 @@ export const popularGuides: Guide[] = [
     title: "Best Smart Bulbs for Alexa",
     seoTitle: "Best Smart Bulbs for Alexa: Wi-Fi, Matter or Zigbee?",
     slug: "smart-bulbs-that-work-everywhere",
-    date: "2026-12-28",
+    date: "2027-01-01",
     tag: "Smart Home",
     excerpt:
       "Yeelight W3, a budget Tuya colour bulb and an Ewelink Matter bulb compared on Alexa setup, hubs, colour and price.",
@@ -1067,7 +1067,7 @@ export const popularGuides: Guide[] = [
     title: "Best Soundbars for Small Living Rooms",
     seoTitle: "Best Soundbar for a Small Living Room: 3 Picks Compared",
     slug: "best-soundbars-small-living-rooms",
-    date: "2026-12-28",
+    date: "2027-01-01",
     published: "2026-11-29",
     tag: "TV & Audio",
     excerpt:
@@ -1115,7 +1115,7 @@ export const popularGuides: Guide[] = [
     title: "Best Portable Projectors Under $150",
     seoTitle: "Best Projector Under $150: 3 Portable Picks Compared",
     slug: "best-mini-projectors-under-150",
-    date: "2026-12-28",
+    date: "2027-01-01",
     published: "2026-11-24",
     tag: "Projectors",
     excerpt:
@@ -1140,7 +1140,7 @@ export const popularGuides: Guide[] = [
     title: "Best E-Readers Under $150",
     seoTitle: "Best E-Reader Under $150: 3 Pocket Picks for 2026",
     slug: "best-e-readers-under-150",
-    date: "2026-12-28",
+    date: "2027-01-01",
     published: "2026-11-08",
     tag: "Reading",
     excerpt:
@@ -1246,7 +1246,7 @@ export const popularGuides: Guide[] = [
     title: "Best Small Soundbars for Small Rooms",
     seoTitle: "Best Small Soundbar: 3 Compact Picks Compared",
     slug: "best-small-soundbars",
-    date: "2026-12-30",
+    date: "2027-01-01",
     tag: "TV & Audio",
     excerpt:
       "Three small soundbars compared: two USB-powered mini sound bars for a desk or small TV and a 240W 2.1 model with a wireless subwoofer.",
@@ -1257,10 +1257,10 @@ export const popularGuides: Guide[] = [
     title: "Best 4K 8MP PoE IP Cameras on AliExpress",
     seoTitle: "Best 4K 8MP PoE IP Camera: 3 Picks Compared",
     slug: "best-4k-8mp-poe-ip-cameras",
-    date: "2026-12-30",
+    date: "2027-01-01",
     tag: "Security",
     excerpt:
-      "Three tracked PoE IP cameras compared on 4K/8MP options, two-way audio, H.265 and ONVIF support, and seller history, from $23.89 to $39.69.",
+      "Three tracked PoE IP cameras compared on 4K/8MP options, two-way audio, H.265 and ONVIF support, plus seller history and what to check before buying.",
     image: "https://ae-pic-a1.aliexpress-media.com/kf/S023241256ed84c0fb4b00156f3426a552.jpg",
     author: "Editorial Team",
   },
